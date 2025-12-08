@@ -1,0 +1,281 @@
+.page-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("https://images.unsplash.com/photo-1746039076766-1dba68ccaff0?q=80&w=1103&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center fixed no-repeat;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.page-header p {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto 1rem auto;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.content-section {
+    background: white;
+    margin: -3rem auto 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    padding: 4rem;
+}
+
+.mission-section {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.mission-section h2 {
+    font-size: 2.5rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.mission-section p {
+    font-size: 16px;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.values-section {
+    margin: 5rem 0;
+}
+
+.values-section h2 {
+    font-size: 2.5rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.value-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.value-icon svg {
+    width: 40px;
+    height: 40px;
+    color: var(--primary-color);
+}
+
+.value-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.value-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.story-section {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    padding: 3rem;
+    border-radius: 12px;
+    margin: 4rem 0;
+}
+
+.story-section h2 {
+    font-size: 2.5rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.story-section p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+.team-section {
+    margin: 5rem 0 3rem;
+}
+
+.team-section h2 {
+    font-size: 2.5rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.team-card {
+    text-align: center;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.team-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.team-card h3 {
+    font-size: 1.2rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    color: #333;
+}
+
+.team-card .role {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.team-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.cta-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 12px;
+    color: white;
+    margin-top: 4rem;
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    font-family: "Prata", sans-serif;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.cta-section p {
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.btn {
+    width: fit-content;
+    padding: 0.7rem 1.8rem;
+    border: 2px solid white;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+.btn-white {
+    background: white;
+    color: var(--primary-color);
+}
+
+.btn-white:hover {
+    opacity: 90%;
+}

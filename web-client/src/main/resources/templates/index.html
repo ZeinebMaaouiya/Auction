@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Online Auction System</title>
+    <link rel="stylesheet" th:href="@{/styles/global.css}" />
+    <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
+    <link rel="stylesheet" th:href="@{/styles/home.css}" />
+    <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-content">
+        <div class="logo">
+            <img th:src="@{/assets/images/Logo.svg}" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/marketplace">Marketplace</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>AuctionHub: Where Treasures Find <br> New Homes.</h1>
+    <p>Beyond bidding—it's the thrill of the chase and the joy of the win. Discover a curated world <br> of extraordinary items and timeless collectibles.</p>
+
+    <div class="cta-buttons">
+        <a href="/marketplace" class="btn btn-primary">Explore the Collection</a>
+        <a href="/register" class="btn btn-secondary">Join the Auction</a>
+    </div>
+</section>
+
+<!-- Latest Auctions -->
+<section class="latest-auctions-section">
+    <div class="container">
+        <div class="auction-header">
+            <h2 class="section-title">Latest Auctions</h2>
+            <a href="/marketplace">
+                <span>Browse Auctions</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="auction-grid">
+            <div class="auction-card">
+                    <a href="#">
+                        <div class="auction-cover">
+                            <img class="auction-image" src="https://images.unsplash.com/photo-1459603677915-a62079ffd002?q=80&w=2134&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
+                            <span class="auction-time">Live</span>
+                        </div>
+                    </a>
+                <div class="auction-content">
+                    <div class="auction-title">
+                        <h3>1987 Stratos Phoenix "Silver Ghost" Coupe</h3>
+                        <div>
+                            $<span>50</span>
+                        </div>
+                    </div>
+                    <div class="auction-info">
+                        <span><span>0</span> bids</span>
+                    </div>
+                </div>
+            </div>
+            <div class="auction-card">
+                <a href="#">
+                    <div class="auction-cover">
+                        <img class="auction-image" src="https://images.unsplash.com/photo-1648808693168-5d7ec2a63800?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
+                        <span class="auction-time">Live</span>
+                    </div>
+                </a>
+                <div class="auction-content">
+                    <div class="auction-title">
+                        <h3>"Oceana" Dive Watch</h3>
+                        <div>
+                            $<span>80</span>
+                        </div>
+                    </div>
+                    <div class="auction-info">
+                        <span><span>0</span> bids</span>
+                    </div>
+                </div>
+            </div>
+            <div class="auction-card">
+                <a href="#">
+                    <div class="auction-cover">
+                        <img class="auction-image" src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=728&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
+                        <span class="auction-time">Live</span>
+                    </div>
+                </a>
+                <div class="auction-content">
+                    <div class="auction-title">
+                        <h3>Vintage "Golden Hour" Aviator Sunglasses</h3>
+                        <div>
+                            $<span>120</span>
+                        </div>
+                    </div>
+                    <div class="auction-info">
+                        <span><span>0</span> bids</span>
+                    </div>
+                </div>
+            </div>
+            <div class="auction-card">
+                <a href="#">
+                    <div class="auction-cover">
+                        <img class="auction-image" src="https://images.unsplash.com/photo-1629412087846-690101649e68?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
+                        <span class="auction-time">Live</span>
+                    </div>
+                </a>
+                <div class="auction-content">
+                    <div class="auction-title">
+                        <h3>Antique "Celestial" Globe on Mahogany Stand</h3>
+                        <div>
+                            $<span>99</span>
+                        </div>
+                    </div>
+                    <div class="auction-info">
+                        <span><span>0</span> bids</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Why Choose AuctionHub?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                    </svg>
+                </div>
+                <h3>Real-Time Bidding</h3>
+                <p>Experience live auction excitement with instant bid updates</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                    </svg>
+                </div>
+                <h3>Secure Transactions</h3>
+                <p>Your data and payments are protected with enterprise-grade security</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12.75 3.03v.568c0 .334.148.65.405.864l1.068.89c.442.369.535 1.01.216 1.49l-.51.766a2.25 2.25 0 0 1-1.161.886l-.143.048a1.107 1.107 0 0 0-.57 1.664c.369.555.169 1.307-.427 1.605L9 13.125l.423 1.059a.956.956 0 0 1-1.652.928l-.679-.906a1.125 1.125 0 0 0-1.906.172L4.5 15.75l-.612.153M12.75 3.031a9 9 0 0 0-8.862 12.872M12.75 3.031a9 9 0 0 1 6.69 14.036m0 0-.177-.529A2.25 2.25 0 0 0 17.128 15H16.5l-.324-.324a1.453 1.453 0 0 0-2.328.377l-.036.073a1.586 1.586 0 0 1-.982.816l-.99.282c-.55.157-.894.702-.8 1.267l.073.438c.08.474.49.821.97.821.846 0 1.598.542 1.865 1.345l.215.643m5.276-3.67a9.012 9.012 0 0 1-5.276 3.67m0 0a9 9 0 0 1-10.275-4.835M15.75 9c0 .896-.393 1.7-1.016 2.25" />
+                    </svg>
+                </div>
+                <h3>Global Marketplace</h3>
+                <p>Connect with buyers and sellers from around the world</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                    </svg>
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>Bid on the go with our responsive design</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How do I start bidding on AuctionHub?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>Getting started is easy! Simply create a free account, browse our active auctions, and click "Place Bid" on any item you're interested in. You'll need to verify your payment method before placing your first bid.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What happens if I win an auction?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>Congratulations! You'll receive an email notification and can proceed to checkout. Payment is processed securely, and the seller will ship your item within 2-3 business days. You'll receive tracking information once shipped.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Are there any fees for buyers?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>Creating an account and browsing auctions is completely free. We charge a small buyer's premium (typically 5-10%) on winning bids, which covers transaction processing and buyer protection services.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How secure is the bidding process?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>We use enterprise-grade encryption and distributed ledger technology to ensure every bid is secure, verifiable, and tamper-proof. All transactions are protected by industry-standard security protocols.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I sell items on AuctionHub?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! Register as a seller, create your listing with photos and descriptions, and set your starting bid and auction duration. Our team reviews listings within 24 hours to ensure quality and authenticity.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What if I have issues during an auction?</h3>
+                    <span class="faq-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="size-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our 24/7 support team is here to help! Contact us immediately via live chat, email at support@auctionhub.com, or call +1 (555) 123-4567 for urgent assistance during active auctions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Top Section -->
+        <div class="footer-top">
+
+            <!-- Logo + Description -->
+            <div class="footer-about">
+                <a href="/">
+                    <img th:src="@{/assets/images/Logo.svg}" alt="Logo" class="footer-logo" />
+                </a>
+
+                <p class="footer-text">
+                    This Distributed Online Auction System provides a secure, scalable, and real-time environment for users to participate in online auctions. Our platform ensures transparency, efficiency, and reliability in every transaction, offering a seamless experience for buyers and sellers.
+                </p>
+            </div>
+
+            <!-- Pages / Social / Contact -->
+            <div class="footer-links">
+
+                <!-- Pages -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Pages</h3>
+                    <ul>
+                        <li><a href="/static">Home</a></li>
+                        <li><a href="/marketplace">Marketplace</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/privacy_policy">Privacy Policy</a></li>
+                        <li><a href="/terms_and_conditions">Terms and conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Social Media</h3>
+                    <ul>
+                        <li>
+                            <a href="/static" class="icon-link">
+                                <span>Instagram</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/static" class="icon-link">
+                                <span>Facebook</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/static" class="icon-link">
+                                <span>Tik Tok</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul>
+                        <li><a href="/static">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                </svg>
+                            </span> +1 (123) 456-7890</a>
+                        </li>
+                        <li><a href="/static">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                                </svg>
+                            </span> support@doas.com</a>
+                        </li>
+                        <li><a href="/static">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                            </span> 123 EST, Agadir City, Morocco</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p id="copy-text"></p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    // FAQ Toggle Functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Open clicked item if it wasn't already active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        });
+    });
+</script>
+
+<script>
+    document.getElementById("copy-text").innerHTML =
+        "© " + new Date().getFullYear() + " - Distributed Online Auction System - All Rights Reserved";
+</script>
+</body>
+</html>

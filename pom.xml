@@ -1,0 +1,14 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.auction</groupId>
+    <artifactId>distributed-auction</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>commons</module>
+        <module>auth-server</module>
+        <module>user-server</module>
+        <module>auction-server</module>
+    </modules>
+</project>

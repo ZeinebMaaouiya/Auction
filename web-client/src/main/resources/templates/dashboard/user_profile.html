@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - LuxeAuction Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { blackPearl: '#0D0D0D', luxuryGold: '#C5A253', ivory: '#FAF7F2', deepGreen: '#1E5631', burgundy: '#7A1E1E', darkSlate: '#2B2F38', softGray: '#F2F2F2' }, fontFamily: { sans: ['Inter','sans-serif'], serif: ['Playfair Display','serif'] } } }
+        }
+    </script>
+    <link th:href="@{/styles/dashboard/dashboard.css}" rel="stylesheet" />
+</head>
+<body class="bg-ivory text-darkSlate font-sans antialiased">
+<div class="flex h-screen overflow-hidden">
+    <aside class="w-64 bg-blackPearl flex-shrink-0 hidden md:flex flex-col shadow-2xl relative z-20">
+        <div class="h-20 flex items-center justify-center border-b border-white/10">
+            <h1 class="font-serif text-2xl font-bold text-white tracking-wider">
+                <span class="text-luxuryGold">LUXE</span>AUCTION
+            </h1>
+        </div>
+        <nav class="flex-1 py-6 space-y-2 overflow-y-auto">
+            <a th:href="@{/dashboard}" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-chart-line w-6"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-gavel w-6"></i>
+                <span class="font-medium">Auctions</span>
+            </a>
+            <a th:href="@{/dashboard/users}" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-users w-6"></i>
+                <span class="font-medium">Users</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10 bg-blackPearl">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=C5A253&color=0D0D0D" alt="Admin" class="w-10 h-10 rounded-full border border-luxuryGold">
+                <div>
+                    <p class="text-sm font-semibold text-white">Alexander V.</p>
+                    <p class="text-xs text-luxuryGold">Super Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <header class="h-20 bg-blackPearl flex items-center justify-between px-8 shadow-md z-10">
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-ivory p-8">
+            <div class="mb-6 flex items-center gap-6">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold"> 
+                    <span th:text="${user.name != null ? user.name.substring(0,1) : 'U'}">U</span>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-serif text-3xl font-bold text-blackPearl" th:text="${user.name}">User Name</h2>
+                    <p class="text-darkSlate mt-1" th:text="${user.email}">email@example.com</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a th:href="@{/dashboard/users/edit/{id}(id=${user.id})}" class="px-4 py-2 border border-gray-300 rounded-sm text-sm inline-flex items-center"><i class="fa-solid fa-pen mr-2"></i>Edit</a>
+                    <a th:href="@{/dashboard/users}" class="px-4 py-2 bg-gray-100 rounded-sm text-sm">Back</a>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-sm shadow-sm border border-gray-100 max-w-3xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <div>
+                        <p class="text-xs text-gray-500">Full name</p>
+                        <p class="font-medium text-blackPearl" th:text="${user.name}">Name</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Email</p>
+                        <p class="font-medium text-blackPearl" th:text="${user.email}">email@example.com</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Role</p>
+                        <p class="font-medium text-blackPearl" th:text="${user.role}">bidder</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Status</p>
+                        <p class="font-medium text-blackPearl" th:text="${user.status}">active</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Phone</p>
+                        <p class="font-medium text-blackPearl" th:text="${user.phoneNumber}">+1 555-1234</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/script_admin.js}"></script>
+</body>
+</html>

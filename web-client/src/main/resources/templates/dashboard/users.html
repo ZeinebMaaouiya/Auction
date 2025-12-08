@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users - LuxeAuction Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blackPearl: '#0D0D0D',
+                        luxuryGold: '#C5A253',
+                        ivory: '#FAF7F2',
+                        deepGreen: '#1E5631',
+                        burgundy: '#7A1E1E',
+                        darkSlate: '#2B2F38',
+                        softGray: '#F2F2F2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link th:href="@{/styles/dashboard/dashboard.css}" rel="stylesheet" />
+</head>
+<body class="bg-ivory text-darkSlate font-sans antialiased">
+
+<div class="flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-blackPearl flex-shrink-0 hidden md:flex flex-col shadow-2xl relative z-20">
+        <div class="h-20 flex items-center justify-center border-b border-white/10">
+            <h1 class="font-serif text-2xl font-bold text-white tracking-wider">
+                <span class="text-luxuryGold">LUXE</span>AUCTION
+            </h1>
+        </div>
+
+        <nav class="flex-1 py-6 space-y-2 overflow-y-auto">
+            <a th:href="@{/dashboard}" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-chart-line w-6"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-gavel w-6"></i>
+                <span class="font-medium">Auctions</span>
+            </a>
+            <a th:href="@{/dashboard/users}" class="flex items-center px-6 py-3 bg-white/5 border-l-4 border-luxuryGold text-white group transition-colors">
+                <i class="fa-solid fa-users w-6 text-luxuryGold"></i>
+                <span class="font-medium">Users</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-wallet w-6"></i>
+                <span class="font-medium">Financials</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-gear w-6"></i>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-white/10 bg-blackPearl">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=C5A253&color=0D0D0D" alt="Admin" class="w-10 h-10 rounded-full border border-luxuryGold">
+                <div>
+                    <p class="text-sm font-semibold text-white">Alexander V.</p>
+                    <p class="text-xs text-luxuryGold">Super Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+
+        <header class="h-20 bg-blackPearl flex items-center justify-between px-8 shadow-md z-10">
+            <button class="md:hidden text-white text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="hidden md:flex items-center relative w-96">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 text-gray-400 z-10"></i>
+                <input type="text" placeholder="Search auctions, users, or IDs..."
+                       class="w-full bg-white/10 text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-sm border border-transparent focus:border-luxuryGold focus:outline-none transition-all focus:bg-white/20">
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button class="relative text-white hover:text-luxuryGold transition-colors">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-burgundy rounded-full border border-blackPearl"></span>
+                </button>
+
+                <button class="hidden md:block bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20">
+                    <i class="fa-solid fa-plus mr-2"></i> Create Auction
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-ivory p-8">
+
+            <div class="mb-6 flex justify-between items-center">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold text-blackPearl">All Users <span class="text-sm text-gray-500">(<span th:text="${#lists.size(users)}">0</span>)</span></h2>
+                    <p class="text-darkSlate mt-1">Manage platform users and status.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:block w-80 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400 z-10"></i>
+                        <input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2 rounded-md border border-gray-200 bg-white text-darkSlate focus:outline-none">
+                    </div>
+                    <a th:href="@{/dashboard/users/add}" class="bg-luxuryGold text-blackPearl px-4 py-2 rounded-sm font-semibold shadow-md inline-flex items-center"><i class="fa-solid fa-plus mr-2"></i> Add User</a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-sm shadow-sm border border-gray-100 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                    <tr class="bg-softGray text-xs text-darkSlate uppercase tracking-wider">
+                        <th class="p-4 font-semibold border-b">Avatar</th>
+                        <th class="p-4 font-semibold border-b">Name</th>
+                        <th class="p-4 font-semibold border-b">Email</th>
+                        <th class="p-4 font-semibold border-b">Status</th>
+                        <th class="p-4 font-semibold border-b">Phone Number</th>
+                        <th class="p-4 font-semibold border-b">Role</th>
+                        <th class="p-4 font-semibold border-b text-right">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody class="text-sm text-darkSlate">
+                    <tr th:each="user : ${users}" class="border-b border-gray-100 hover:bg-ivory transition-colors">
+                        <td class="p-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white">
+                                <span th:text="${user.name != null ? user.name.substring(0,1) : 'U'}"></span>
+                            </div>
+                        </td>
+                        <td class="p-4 font-medium" th:text="${user.name}">Name</td>
+                        <td class="p-4 text-gray-500" th:text="${user.email}">email@example.com</td>
+                        <td class="p-4">
+                            <span th:switch="${user.status}">
+                                <span th:case="'active'" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-deepGreen/10 text-deepGreen border border-deepGreen/20">Active</span>
+                                <span th:case="'blocked'" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-burgundy/10 text-burgundy border border-burgundy/20">Blocked</span>
+                                <span th:case="*" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700">Unknown</span>
+                            </span>
+                        </td>
+                        <td class="p-4 text-gray-700" th:text="${user.phoneNumber}">+1 (000) 000-0000</td>
+                        <td class="p-4"><span class="inline-block px-3 py-1 rounded-sm bg-blue-100 text-blue-700 text-sm" th:text="${user.role}">User</span></td>
+                        <td class="p-4 text-right text-gray-500">
+                            <a th:href="@{/dashboard/users/{id}(id=${user.id})}" class="mr-2 hover:text-blackPearl"><i class="fa-regular fa-eye"></i></a>
+                            <a th:href="@{/dashboard/users/edit/{id}(id=${user.id})}" class="mr-2 hover:text-blackPearl"><i class="fa-solid fa-pen"></i></a>
+                            <button type="button" th:attr="data-id=${user.id}" class="delete-btn hover:text-burgundy"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Delete confirmation modal -->
+            <div id="deleteModal" class="fixed inset-0 bg-blackPearl/60 hidden items-center justify-center z-50">
+                <div class="bg-white rounded-sm shadow-lg max-w-md w-full p-6">
+                    <h3 class="text-lg font-semibold text-blackPearl mb-2">Delete user</h3>
+                    <p class="text-sm text-gray-600 mb-4">Are you sure you want to delete this user? This action cannot be undone.</p>
+                    <div class="flex justify-end gap-2">
+                        <button id="cancelDelete" class="px-4 py-2 border border-gray-300 rounded-sm">Cancel</button>
+                        <form id="deleteForm" th:action="@{/dashboard/users/delete/0}" method="post">
+                            <input th:if="${_csrf != null}" type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                            <button type="submit" class="bg-burgundy text-white px-4 py-2 rounded-sm">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="mt-8 text-sm text-gray-500">
+                Showing <span th:text="${#lists.size(users)}">0</span> users
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+</script>
+<script>
+    // Delete modal handling
+    (function(){
+        const modal = document.getElementById('deleteModal');
+        const deleteForm = document.getElementById('deleteForm');
+        const cancelBtn = document.getElementById('cancelDelete');
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function(){
+                const id = this.getAttribute('data-id');
+                // set form action to correct id
+                deleteForm.setAttribute('action', '/dashboard/users/delete/' + id);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        });
+        cancelBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+    })();
+</script>
+<script th:src="@{/js/script_admin.js}"></script>
+</body>
+</html>
