@@ -1,106 +1,165 @@
 package com.auction.web.controller.Dashboard;
 
+import com.auction.commons.models.User;
+import com.auction.web.service.UserFacade;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.rmi.RemoteException;
 import java.time.LocalDateTime;
-import com.auction.web.repository.UserRepository;
-import com.auction.web.model.User;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Logger;
 
 @Controller
+@CrossOrigin(origins = "*")
 public class UserController {
 
-    @Autowired
-    private UserRepository userRepository;
+    private static final Logger LOGGER = Logger.getLogger(UserController.class.getName());
 
-    @RequestMapping("/dashboard/users")
-    public String usersPage(Model model) {
-        model.addAttribute("users", userRepository.findAll());
+    @Autowired
+    private UserFacade userFacade;
+
+    // ===== MVC endpoints for dashboard pages =====
+    @GetMapping("/dashboard/users")
+    public String listPage(Model model) {
+        try {
+            model.addAttribute("users", userFacade.listUsers());
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to list users: " + e.getMessage());
+            model.addAttribute("users", null);
+            model.addAttribute("error", "Failed to load users: " + e.getMessage());
+        }
         return "dashboard/users";
     }
 
     @GetMapping("/dashboard/users/add")
-    public String addUserForm(Model model) {
+    public String addForm() {
         return "dashboard/add_user";
     }
 
     @PostMapping("/dashboard/users")
-    public String createUser(@RequestParam String name,
-                             @RequestParam String email,
-                             @RequestParam String password,
-                             @RequestParam(defaultValue = "bidder") String role,
-                             @RequestParam(defaultValue = "active") String status,
-                             @RequestParam(name = "phone_number", required = false) String phoneNumber) {
+    public String create(@RequestParam String name,
+                         @RequestParam String email,
+                         @RequestParam String password,
+                         @RequestParam(defaultValue = "bidder") String role,
+                         @RequestParam(defaultValue = "active") String status,
+                         @RequestParam(name = "phone_number", required = false) String phoneNumber,
+                         RedirectAttributes redirectAttributes) {
+        User user = new User();
+        user.setName(name);
+        user.setEmail(email);
+        user.setPassword(password);
+        user.setRole(role);
+        user.setStatus(status);
+        user.setPhoneNumber(phoneNumber);
+        user.setCreatedAt(LocalDateTime.now());
+        user.setUpdatedAt(LocalDateTime.now());
 
-        User u = new User();
-        u.setName(name);
-        u.setEmail(email);
-        u.setPassword(password);
-        u.setRole(role);
-        u.setStatus(status);
-        u.setPhoneNumber(phoneNumber);
-        LocalDateTime now = LocalDateTime.now();
-        u.setCreatedAt(now);
-        u.setUpdatedAt(now);
-
-        userRepository.save(u);
-
-        return "redirect:/dashboard/users";
-    }
-
-    @GetMapping("/dashboard/users/edit/{id}")
-    public String editUserForm(@org.springframework.web.bind.annotation.PathVariable Long id, Model model) {
-        var userOpt = userRepository.findById(id);
-        if (userOpt.isEmpty()) {
-            return "redirect:/dashboard/users";
+        try {
+            userFacade.createUser(user);
+            redirectAttributes.addFlashAttribute("success", "User created successfully.");
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to create user: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "Failed to create user: " + e.getMessage());
         }
-        model.addAttribute("user", userOpt.get());
-        return "dashboard/edit_user";
-    }
-
-    @PostMapping("/dashboard/users/update")
-    public String updateUser(@RequestParam Long id,
-                             @RequestParam String name,
-                             @RequestParam String email,
-                             @RequestParam(required = false) String password,
-                             @RequestParam String role,
-                             @RequestParam String status,
-                             @RequestParam(name = "phone_number", required = false) String phoneNumber) {
-
-        var userOpt = userRepository.findById(id);
-        if (userOpt.isEmpty()) return "redirect:/dashboard/users";
-        var u = userOpt.get();
-        u.setName(name);
-        u.setEmail(email);
-        if (password != null && !password.isBlank()) {
-            u.setPassword(password);
-        }
-        u.setRole(role);
-        u.setStatus(status);
-        u.setPhoneNumber(phoneNumber);
-        u.setUpdatedAt(LocalDateTime.now());
-        userRepository.save(u);
-        return "redirect:/dashboard/users";
-    }
-
-    @PostMapping("/dashboard/users/delete/{id}")
-    public String deleteUser(@org.springframework.web.bind.annotation.PathVariable Long id) {
-        userRepository.deleteById(id);
         return "redirect:/dashboard/users";
     }
 
     @GetMapping("/dashboard/users/{id}")
-    public String viewUser(@PathVariable Long id, Model model) {
-        var userOpt = userRepository.findById(id);
-        if (userOpt.isEmpty()) {
+    public String view(@PathVariable int id, Model model, RedirectAttributes redirectAttributes) {
+        try {
+            User user = userFacade.getUserById(id);
+            if (user == null) {
+                redirectAttributes.addFlashAttribute("error", "User not found.");
+                return "redirect:/dashboard/users";
+            }
+            model.addAttribute("user", user);
+            return "dashboard/user_profile";
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to load user: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "Failed to load user: " + e.getMessage());
             return "redirect:/dashboard/users";
         }
-        model.addAttribute("user", userOpt.get());
-        return "dashboard/user_profile";
+    }
+
+    @GetMapping("/dashboard/users/edit/{id}")
+    public String editForm(@PathVariable int id, Model model, RedirectAttributes redirectAttributes) {
+        try {
+            User user = userFacade.getUserById(id);
+            if (user == null) {
+                redirectAttributes.addFlashAttribute("error", "User not found.");
+                return "redirect:/dashboard/users";
+            }
+            model.addAttribute("user", user);
+            return "dashboard/edit_user";
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to load user: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "Failed to load user: " + e.getMessage());
+            return "redirect:/dashboard/users";
+        }
+    }
+
+    @PostMapping("/dashboard/users/update")
+    public String update(@RequestParam Long id,
+                         @RequestParam String name,
+                         @RequestParam String email,
+                         @RequestParam(required = false) String password,
+                         @RequestParam(defaultValue = "bidder") String role,
+                         @RequestParam(defaultValue = "active") String status,
+                         @RequestParam(name = "phone_number", required = false) String phoneNumber,
+                         RedirectAttributes redirectAttributes) {
+        try {
+            User existing = userFacade.getUserById(id.intValue());
+            if (existing == null) {
+                redirectAttributes.addFlashAttribute("error", "User not found.");
+                return "redirect:/dashboard/users";
+            }
+
+            existing.setName(name);
+            existing.setEmail(email);
+            if (password != null && !password.isBlank()) {
+                existing.setPassword(password);
+            }
+            existing.setRole(role);
+            existing.setStatus(status);
+            existing.setPhoneNumber(phoneNumber);
+            existing.setUpdatedAt(LocalDateTime.now());
+
+            userFacade.updateUser(existing);
+            redirectAttributes.addFlashAttribute("success", "User updated successfully.");
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to update user: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "Failed to update user: " + e.getMessage());
+        }
+        return "redirect:/dashboard/users";
+    }
+
+    @PostMapping("/dashboard/users/delete/{id}")
+    public String delete(@PathVariable int id, RedirectAttributes redirectAttributes) {
+        try {
+            boolean deleted = userFacade.deleteUser(id);
+            redirectAttributes.addFlashAttribute(deleted ? "success" : "error",
+                    deleted ? "User deleted successfully." : "Failed to delete user.");
+        } catch (RemoteException e) {
+            LOGGER.severe("Failed to delete user: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "Failed to delete user: " + e.getMessage());
+        }
+        return "redirect:/dashboard/users";
+    }
+
+    // Helper method to build error responses
+    private ResponseEntity<Map<String, Object>> buildErrorResponse(String title, String message) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", false);
+        response.put("error", title);
+        response.put("message", message);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 }
