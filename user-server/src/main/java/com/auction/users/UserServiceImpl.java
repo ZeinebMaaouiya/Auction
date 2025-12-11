@@ -2,7 +2,8 @@ package com.auction.users;
 
 import com.auction.commons.interfaces.UserService;
 import com.auction.commons.models.User;
-
+import com.auction.commons.models.Wallet;
+import com.auction.commons.models.WalletTransaction;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.sql.*;
@@ -28,6 +29,8 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
         super();
     }
 
+    // ==================== USER METHODS ====================
+
     @Override
     public List<User> listUsers() throws RemoteException {
         String sql = "SELECT * FROM user WHERE deleted_at IS NULL";
@@ -37,7 +40,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
 
             List<User> users = new ArrayList<>();
             while (rs.next()) {
-                users.add(mapRow(rs));
+                users.add(mapRowToUser(rs));
             }
             return users;
         } catch (SQLException e) {
@@ -54,7 +57,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return mapRow(rs);
+                    return mapRowToUser(rs);
                 }
                 return null;
             }
@@ -80,8 +83,8 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
             ps.setString(2, user.getEmail());
             ps.setString(3, user.getPassword());
             ps.setTimestamp(4, toTimestamp(user.getEmailVerifiedAt()));
-            ps.setString(5, user.getRole());
-            ps.setString(6, user.getStatus());
+            ps.setString(5, user.getRole() != null ? user.getRole() : "bidder");
+            ps.setString(6, user.getStatus() != null ? user.getStatus() : "active");
             ps.setString(7, user.getPhoneNumber());
             ps.setTimestamp(8, toTimestamp(now));
             ps.setTimestamp(9, toTimestamp(now));
@@ -91,7 +94,11 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
-                    user.setId(keys.getLong(1));
+                    long userId = keys.getLong(1);
+                    user.setId(userId);
+
+                    // Auto-create wallet for new user
+                    createWallet(userId);
                 }
             }
             user.setCreatedAt(now);
@@ -155,6 +162,370 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
         }
     }
 
+    // ==================== WALLET METHODS ====================
+
+    @Override
+    public Wallet getWalletByUserId(Long userId) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+
+        String sql = "SELECT * FROM wallet WHERE owner_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRowToWallet(rs);
+                }
+                throw new RemoteException("Wallet not found for user: " + userId);
+            }
+        } catch (SQLException e) {
+            throw new RemoteException("Failed to fetch wallet for user: " + userId, e);
+        }
+    }
+
+    @Override
+    public List<WalletTransaction> getTransactions() throws RemoteException {
+        String sql = "SELECT * FROM wallet_transaction ORDER BY created_at DESC";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            List<WalletTransaction> transactions = new ArrayList<>();
+            while (rs.next()) {
+                transactions.add(mapRowToWalletTransaction(rs));
+            }
+            return transactions;
+        } catch (SQLException e) {
+            throw new RemoteException("Failed to fetch transactions", e);
+        }
+    }
+
+    @Override
+    public List<WalletTransaction> getWalletTransactions(Long walletId) throws RemoteException {
+        if (walletId == null || walletId <= 0) {
+            throw new RemoteException("Invalid wallet ID");
+        }
+
+        String sql = "SELECT * FROM wallet_transaction WHERE wallet_id = ? ORDER BY created_at DESC";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, walletId);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<WalletTransaction> transactions = new ArrayList<>();
+                while (rs.next()) {
+                    transactions.add(mapRowToWalletTransaction(rs));
+                }
+                return transactions;
+            }
+        } catch (SQLException e) {
+            throw new RemoteException("Failed to fetch transactions for wallet: " + walletId, e);
+        }
+    }
+
+    @Override
+    public List<WalletTransaction> getWalletTransactions(Long walletId, int limit) throws RemoteException {
+        if (walletId == null || walletId <= 0) {
+            throw new RemoteException("Invalid wallet ID");
+        }
+        if (limit <= 0) {
+            throw new RemoteException("Limit must be greater than 0");
+        }
+
+        String sql = "SELECT * FROM wallet_transaction WHERE wallet_id = ? ORDER BY created_at DESC LIMIT ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, walletId);
+            ps.setInt(2, limit);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<WalletTransaction> transactions = new ArrayList<>();
+                while (rs.next()) {
+                    transactions.add(mapRowToWalletTransaction(rs));
+                }
+                return transactions;
+            }
+        } catch (SQLException e) {
+            throw new RemoteException("Failed to fetch transactions for wallet: " + walletId, e);
+        }
+    }
+
+    @Override
+    public WalletTransaction createTransaction(Long walletId, Float amount, String type, String comment) throws RemoteException {
+        if (walletId == null || walletId <= 0) {
+            throw new RemoteException("Invalid wallet ID");
+        }
+        if (amount == null || amount <= 0) {
+            throw new RemoteException("Amount must be greater than 0");
+        }
+        if (type == null || type.isEmpty()) {
+            throw new RemoteException("Transaction type is required");
+        }
+
+        // Validate transaction type
+        String[] validTypes = {"deposit", "withdrawal", "adjustment", "bid_hold", "bid_release", "payment"};
+        boolean isValidType = false;
+        for (String validType : validTypes) {
+            if (validType.equals(type)) {
+                isValidType = true;
+                break;
+            }
+        }
+        if (!isValidType) {
+            throw new RemoteException("Invalid transaction type: " + type);
+        }
+
+        String sql = "INSERT INTO wallet_transaction (wallet_id, amount, type, comment, created_at) VALUES (?, ?, ?, ?, ?)";
+        LocalDateTime now = LocalDateTime.now();
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setLong(1, walletId);
+            ps.setFloat(2, amount);
+            ps.setString(3, type);
+            ps.setString(4, comment);
+            ps.setTimestamp(5, toTimestamp(now));
+
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    WalletTransaction transaction = new WalletTransaction();
+                    transaction.setId(keys.getLong(1));
+                    transaction.setWalletId(walletId);
+                    transaction.setAmount(amount);
+                    transaction.setType(type);
+                    transaction.setComment(comment);
+                    transaction.setCreatedAt(now);
+                    return transaction;
+                }
+            }
+            return null;
+        } catch (SQLException e) {
+            throw new RemoteException("Failed to create transaction", e);
+        }
+    }
+
+    @Override
+    public Wallet fundWallet(Long userId, Float amount, String comment) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+        if (amount == null || amount <= 0) {
+            throw new RemoteException("Amount must be greater than 0");
+        }
+
+        try {
+            // Get user's wallet
+            Wallet wallet = getWalletByUserId(userId);
+
+            // Update balance
+            wallet.setBalance(wallet.getBalance() + amount);
+            wallet.setUpdatedAt(LocalDateTime.now());
+            updateWallet(wallet);
+
+            // Create transaction record
+            String txComment = comment != null ? comment : "Wallet funding";
+            createTransaction(wallet.getId(), amount, "deposit", txComment);
+
+            return wallet;
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error funding wallet for user: " + userId, e);
+        }
+    }
+
+    @Override
+    public Wallet withdrawFromWallet(Long userId, Float amount, String comment) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+        if (amount == null || amount <= 0) {
+            throw new RemoteException("Amount must be greater than 0");
+        }
+
+        try {
+            // Get user's wallet
+            Wallet wallet = getWalletByUserId(userId);
+
+            // Check sufficient balance
+            if (wallet.getBalance() < amount) {
+                throw new RemoteException("Insufficient balance. Available: " + wallet.getBalance() + ", Requested: " + amount);
+            }
+
+            // Update balance
+            wallet.setBalance(wallet.getBalance() - amount);
+            wallet.setUpdatedAt(LocalDateTime.now());
+            updateWallet(wallet);
+
+            // Create transaction record
+            String txComment = comment != null ? comment : "Wallet withdrawal";
+            createTransaction(wallet.getId(), amount, "withdrawal", txComment);
+
+            return wallet;
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error withdrawing from wallet for user: " + userId, e);
+        }
+    }
+
+    @Override
+    public Wallet holdBalanceForBid(Long userId, Float amount, Long auctionId) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+        if (amount == null || amount <= 0) {
+            throw new RemoteException("Amount must be greater than 0");
+        }
+
+        try {
+            // Get user's wallet
+            Wallet wallet = getWalletByUserId(userId);
+
+            // Check sufficient available balance
+            if (wallet.getBalance() < amount) {
+                throw new RemoteException("Insufficient balance for bid. Available: " + wallet.getBalance() + ", Required: " + amount);
+            }
+
+            // Hold the balance
+            wallet.setBalance(wallet.getBalance() - amount);
+            wallet.setHeldBalance(wallet.getHeldBalance() + amount);
+            wallet.setUpdatedAt(LocalDateTime.now());
+            updateWallet(wallet);
+
+            // Create transaction record
+            String txComment = "Held for auction " + auctionId;
+            createTransaction(wallet.getId(), amount, "bid_hold", txComment);
+
+            return wallet;
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error holding balance for bid", e);
+        }
+    }
+
+    @Override
+    public Wallet releaseHeldBalance(Long userId, Float amount, Long auctionId) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+        if (amount == null || amount <= 0) {
+            throw new RemoteException("Amount must be greater than 0");
+        }
+
+        try {
+            // Get user's wallet
+            Wallet wallet = getWalletByUserId(userId);
+
+            // Check sufficient held balance
+            if (wallet.getHeldBalance() < amount) {
+                throw new RemoteException("Insufficient held balance. Available: " + wallet.getHeldBalance() + ", Requested: " + amount);
+            }
+
+            // Release the held balance
+            wallet.setHeldBalance(wallet.getHeldBalance() - amount);
+            wallet.setBalance(wallet.getBalance() + amount);
+            wallet.setUpdatedAt(LocalDateTime.now());
+            updateWallet(wallet);
+
+            // Create transaction record
+            String txComment = "Released from auction " + auctionId;
+            createTransaction(wallet.getId(), amount, "bid_release", txComment);
+
+            return wallet;
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error releasing held balance", e);
+        }
+    }
+
+    @Override
+    public Float getAvailableBalance(Long userId) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+
+        try {
+            Wallet wallet = getWalletByUserId(userId);
+            return wallet.getBalance();
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error fetching available balance", e);
+        }
+    }
+
+    @Override
+    public Float getHeldBalance(Long userId) throws RemoteException {
+        if (userId == null || userId <= 0) {
+            throw new RemoteException("Invalid user ID");
+        }
+
+        try {
+            Wallet wallet = getWalletByUserId(userId);
+            return wallet.getHeldBalance();
+        } catch (RemoteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RemoteException("Error fetching held balance", e);
+        }
+    }
+
+    // ==================== HELPER METHODS ====================
+
+    private Wallet updateWallet(Wallet wallet) throws SQLException {
+        String sql = "UPDATE wallet SET balance = ?, held_balance = ?, updated_at = ? WHERE id = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setFloat(1, wallet.getBalance());
+            ps.setFloat(2, wallet.getHeldBalance());
+            ps.setTimestamp(3, toTimestamp(wallet.getUpdatedAt()));
+            ps.setLong(4, wallet.getId());
+
+            ps.executeUpdate();
+        }
+        return wallet;
+    }
+
+    private Wallet createWallet(Long userId) throws SQLException {
+        String sql = "INSERT INTO wallet (owner_id, balance, held_balance, created_at, updated_at) VALUES (?, 0, 0, ?, ?)";
+        LocalDateTime now = LocalDateTime.now();
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setLong(1, userId);
+            ps.setTimestamp(2, toTimestamp(now));
+            ps.setTimestamp(3, toTimestamp(now));
+
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    Wallet wallet = new Wallet();
+                    wallet.setId(keys.getLong(1));
+                    wallet.setOwnerId(userId);
+                    wallet.setBalance(0F);
+                    wallet.setHeldBalance(0F);
+                    wallet.setCreatedAt(now);
+                    wallet.setUpdatedAt(now);
+                    return wallet;
+                }
+            }
+        }
+        return null;
+    }
+
     private Connection getConnection() throws SQLException {
         String url = System.getenv().getOrDefault("DB_URL", DEFAULT_URL);
         String user = System.getenv().getOrDefault("DB_USER", DEFAULT_USER);
@@ -170,7 +541,7 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
         return timestamp == null ? null : timestamp.toLocalDateTime();
     }
 
-    private static User mapRow(ResultSet rs) throws SQLException {
+    private static User mapRowToUser(ResultSet rs) throws SQLException {
         User user = new User();
         user.setId(rs.getLong("id"));
         user.setName(rs.getString("name"));
@@ -184,5 +555,27 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
         user.setUpdatedAt(toLocalDateTime(rs.getTimestamp("updated_at")));
         user.setDeletedAt(toLocalDateTime(rs.getTimestamp("deleted_at")));
         return user;
+    }
+
+    private static Wallet mapRowToWallet(ResultSet rs) throws SQLException {
+        Wallet wallet = new Wallet();
+        wallet.setId(rs.getLong("id"));
+        wallet.setOwnerId(rs.getLong("owner_id"));
+        wallet.setBalance(rs.getFloat("balance"));
+        wallet.setHeldBalance(rs.getFloat("held_balance"));
+        wallet.setCreatedAt(toLocalDateTime(rs.getTimestamp("created_at")));
+        wallet.setUpdatedAt(toLocalDateTime(rs.getTimestamp("updated_at")));
+        return wallet;
+    }
+
+    private static WalletTransaction mapRowToWalletTransaction(ResultSet rs) throws SQLException {
+        WalletTransaction transaction = new WalletTransaction();
+        transaction.setId(rs.getLong("id"));
+        transaction.setWalletId(rs.getLong("wallet_id"));
+        transaction.setAmount(rs.getFloat("amount"));
+        transaction.setType(rs.getString("type"));
+        transaction.setComment(rs.getString("comment"));
+        transaction.setCreatedAt(toLocalDateTime(rs.getTimestamp("created_at")));
+        return transaction;
     }
 }

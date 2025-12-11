@@ -1,133 +1,39 @@
-2025-12-10T15:52:51.316+01:00  INFO 16892 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 16892 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T15:52:51.317+01:00 DEBUG 16892 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T15:52:51.318+01:00  INFO 16892 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T15:52:51.359+01:00  INFO 16892 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2025-12-10T15:52:51.360+01:00  INFO 16892 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2025-12-10T15:52:51.932+01:00  INFO 16892 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T15:52:51.940+01:00  INFO 16892 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T15:52:51.940+01:00  INFO 16892 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T15:52:51.966+01:00  INFO 16892 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 605 ms
-2025-12-10T15:52:52.010+01:00 ERROR 16892 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✗ Failed to connect to UserService: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-2025-12-10T15:52:52.011+01:00  WARN 16892 --- [web-client] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'userFacade': Error creating bean with name 'userFacade': Unsatisfied dependency expressed through field 'userService': Error creating bean with name 'userService' defined in class path resource [com/auction/web/config/RmiConfig.class]: Failed to instantiate [com.auction.commons.interfaces.UserService]: Factory method 'userService' threw exception with message: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-2025-12-10T15:52:52.012+01:00  INFO 16892 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
-2025-12-10T15:52:52.018+01:00  INFO 16892 --- [web-client] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+2025-12-11T13:49:21.987+01:00  INFO 12772 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 12772 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-11T13:49:21.992+01:00 DEBUG 12772 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-11T13:49:21.992+01:00  INFO 12772 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-11T13:49:22.039+01:00  INFO 12772 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-11T13:49:22.040+01:00  INFO 12772 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-11T13:49:22.682+01:00  INFO 12772 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-11T13:49:22.697+01:00  INFO 12772 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-11T13:49:22.697+01:00  INFO 12772 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-11T13:49:22.725+01:00  INFO 12772 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 685 ms
+2025-12-11T13:49:22.780+01:00  INFO 12772 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-11T13:49:22.808+01:00  INFO 12772 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-11T13:49:23.001+01:00  INFO 12772 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-11T13:49:23.004+01:00  INFO 12772 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.349 seconds (process running for 1.857)
+2025-12-11T13:49:30.119+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-11T13:49:30.119+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-11T13:49:30.120+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-11T13:49:36.148+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T13:50:11.909+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Creating new user: qixoc@mailinator.com
+2025-12-11T13:50:11.988+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T13:50:38.138+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching user with id: 10
+2025-12-11T13:50:47.798+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching user with id: 10
+2025-12-11T13:50:49.716+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T13:50:50.686+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching user with id: 10
+2025-12-11T13:50:56.903+01:00  INFO 12772 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T13:51:27.338+01:00  INFO 12772 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-11T13:51:27.342+01:00  INFO 12772 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-11T17:13:20.614+01:00  INFO 33916 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 33916 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-11T17:13:20.615+01:00 DEBUG 33916 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-11T17:13:20.616+01:00  INFO 33916 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-11T17:13:21.165+01:00  INFO 33916 --- [web-client] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-11T17:13:21.183+01:00  INFO 33916 --- [web-client] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 0 JPA repository interfaces.
+2025-12-11T17:13:21.416+01:00  WARN 33916 --- [web-client] [main] o.s.w.c.s.GenericWebApplicationContext   : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Failed to determine a suitable driver class
+2025-12-11T17:13:21.434+01:00  INFO 33916 --- [web-client] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
 
 Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2025-12-10T15:52:52.026+01:00 ERROR 16892 --- [web-client] [restartedMain] o.s.boot.SpringApplication               : Application run failed
-
-org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController': Unsatisfied dependency expressed through field 'userFacade': Error creating bean with name 'userFacade': Unsatisfied dependency expressed through field 'userService': Error creating bean with name 'userService' defined in class path resource [com/auction/web/config/RmiConfig.class]: Failed to instantiate [com.auction.commons.interfaces.UserService]: Factory method 'userService' threw exception with message: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:766) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:747) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:492) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1218) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1184) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1121) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:983) ~[spring-context-7.0.1.jar:7.0.1]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:620) ~[spring-context-7.0.1.jar:7.0.1]
-	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.0.jar:4.0.0]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:765) ~[spring-boot-4.0.0.jar:4.0.0]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:454) ~[spring-boot-4.0.0.jar:4.0.0]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.0.jar:4.0.0]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1374) ~[spring-boot-4.0.0.jar:4.0.0]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363) ~[spring-boot-4.0.0.jar:4.0.0]
-	at com.auction.web.WebClientApplication.main(WebClientApplication.java:10) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.0.jar:4.0.0]
-Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userFacade': Unsatisfied dependency expressed through field 'userService': Error creating bean with name 'userService' defined in class path resource [com/auction/web/config/RmiConfig.class]: Failed to instantiate [com.auction.commons.interfaces.UserService]: Factory method 'userService' threw exception with message: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:766) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:747) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:492) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:763) ~[spring-beans-7.0.1.jar:7.0.1]
-	... 25 common frames omitted
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userService' defined in class path resource [com/auction/web/config/RmiConfig.class]: Failed to instantiate [com.auction.commons.interfaces.UserService]: Factory method 'userService' threw exception with message: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:763) ~[spring-beans-7.0.1.jar:7.0.1]
-	... 39 common frames omitted
-Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.auction.commons.interfaces.UserService]: Factory method 'userService' threw exception with message: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.0.1.jar:7.0.1]
-	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.0.1.jar:7.0.1]
-	... 52 common frames omitted
-Caused by: java.rmi.ConnectException: Connection refused to host: localhost; nested exception is: 
-	java.net.ConnectException: Connection refused: connect
-	at java.rmi/sun.rmi.transport.tcp.TCPEndpoint.newSocket(TCPEndpoint.java:615) ~[na:na]
-	at java.rmi/sun.rmi.transport.tcp.TCPChannel.createConnection(TCPChannel.java:150) ~[na:na]
-	at java.rmi/sun.rmi.transport.tcp.TCPChannel.newConnection(TCPChannel.java:137) ~[na:na]
-	at java.rmi/sun.rmi.server.UnicastRef.newCall(UnicastRef.java:341) ~[na:na]
-	at java.rmi/sun.rmi.registry.RegistryImpl_Stub.lookup(RegistryImpl_Stub.java:116) ~[na:na]
-	at com.auction.web.config.RmiConfig.userService(RmiConfig.java:28) ~[classes/:na]
-	at com.auction.web.config.RmiConfig$$SpringCGLIB$$0.CGLIB$userService$0(<generated>) ~[classes/:na]
-	at com.auction.web.config.RmiConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
-	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-7.0.1.jar:7.0.1]
-	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:398) ~[spring-context-7.0.1.jar:7.0.1]
-	at com.auction.web.config.RmiConfig$$SpringCGLIB$$0.userService(<generated>) ~[classes/:na]
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
-	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.0.1.jar:7.0.1]
-	... 55 common frames omitted
-Caused by: java.net.ConnectException: Connection refused: connect
-	at java.base/sun.nio.ch.Net.connect0(Native Method) ~[na:na]
-	at java.base/sun.nio.ch.Net.connect(Net.java:546) ~[na:na]
-	at java.base/sun.nio.ch.Net.connect(Net.java:535) ~[na:na]
-	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:585) ~[na:na]
-	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:659) ~[na:na]
-	at java.base/java.net.Socket.connect(Socket.java:597) ~[na:na]
-	at java.base/java.net.Socket.<init>(Socket.java:464) ~[na:na]
-	at java.base/java.net.Socket.<init>(Socket.java:276) ~[na:na]
-	at java.rmi/sun.rmi.transport.tcp.TCPDirectSocketFactory.createSocket(TCPDirectSocketFactory.java:40) ~[na:na]
-	at java.rmi/sun.rmi.transport.tcp.TCPEndpoint.newSocket(TCPEndpoint.java:609) ~[na:na]
-	... 68 common frames omitted
-
-2025-12-10T15:53:46.819+01:00  INFO 23048 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 23048 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T15:53:46.820+01:00 DEBUG 23048 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T15:53:46.820+01:00  INFO 23048 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T15:53:47.360+01:00  INFO 23048 --- [web-client] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-12-10T15:53:47.381+01:00  INFO 23048 --- [web-client] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 0 JPA repository interfaces.
-2025-12-10T15:53:47.607+01:00  WARN 23048 --- [web-client] [main] o.s.w.c.s.GenericWebApplicationContext   : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Failed to determine a suitable driver class
-2025-12-10T15:53:47.621+01:00  INFO 23048 --- [web-client] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2025-12-10T15:53:47.637+01:00 ERROR 23048 --- [web-client] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+2025-12-11T17:13:21.446+01:00 ERROR 33916 --- [web-client] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
 
 ***************************
 APPLICATION FAILED TO START
@@ -146,9 +52,9 @@ Consider the following:
 	If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.
 	If you have database settings to be loaded from a particular profile you may need to activate it (no profiles are currently active).
 
-2025-12-10T15:53:47.640+01:00  WARN 23048 --- [web-client] [main] o.s.test.context.TestContextManager      : Caught exception while allowing TestExecutionListener [org.springframework.test.context.web.ServletTestExecutionListener] to prepare test instance [com.auction.web.WebClientApplicationTests@252ec02e]
+2025-12-11T17:13:21.447+01:00  WARN 33916 --- [web-client] [main] o.s.test.context.TestContextManager      : Caught exception while allowing TestExecutionListener [org.springframework.test.context.web.ServletTestExecutionListener] to prepare test instance [com.auction.web.WebClientApplicationTests@6222391a]
 
-java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@5a592c70 testClass = com.auction.web.WebClientApplicationTests, locations = [], classes = [com.auction.web.WebClientApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true"], contextCustomizers = [org.springframework.boot.test.context.PropertyMappingContextCustomizer@0, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@649725e3, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@55795845, org.springframework.boot.test.autoconfigure.OnFailureConditionReportContextCustomizerFactory$OnFailureConditionReportContextCustomizer@1a1da881, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@0, org.springframework.boot.webmvc.test.autoconfigure.WebDriverContextCustomizer@1c98290c, org.springframework.boot.web.server.context.SpringBootTestRandomPortContextCustomizerFactory$Customizer@71e5f61d, org.springframework.boot.test.context.SpringBootTestAnnotation@831c9a04], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
+java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@2f2e4bde testClass = com.auction.web.WebClientApplicationTests, locations = [], classes = [com.auction.web.WebClientApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true"], contextCustomizers = [org.springframework.boot.test.context.PropertyMappingContextCustomizer@0, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@649725e3, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@55795845, org.springframework.boot.test.autoconfigure.OnFailureConditionReportContextCustomizerFactory$OnFailureConditionReportContextCustomizer@1a1da881, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@0, org.springframework.boot.webmvc.test.autoconfigure.WebDriverContextCustomizer@1c98290c, org.springframework.boot.web.server.context.SpringBootTestRandomPortContextCustomizerFactory$Customizer@71e5f61d, org.springframework.boot.test.context.SpringBootTestAnnotation@831c9a04], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
 	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:195) ~[spring-test-7.0.1.jar:7.0.1]
 	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:172) ~[spring-test-7.0.1.jar:7.0.1]
 	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:160) ~[spring-test-7.0.1.jar:7.0.1]
@@ -300,109 +206,185 @@ Caused by: org.springframework.boot.jdbc.autoconfigure.DataSourceProperties$Data
 	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.0.1.jar:7.0.1]
 	... 128 common frames omitted
 
-2025-12-10T15:54:55.351+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 29280 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T15:54:55.353+01:00 DEBUG 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T15:54:55.353+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T15:54:55.377+01:00  INFO 29280 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2025-12-10T15:54:55.377+01:00  INFO 29280 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2025-12-10T15:54:55.825+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T15:54:55.832+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T15:54:55.833+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T15:54:55.860+01:00  INFO 29280 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 483 ms
-2025-12-10T15:54:55.916+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
-2025-12-10T15:54:55.938+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
-2025-12-10T15:54:56.108+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2025-12-10T15:54:56.111+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.969 seconds (process running for 1.347)
-2025-12-10T15:55:42.876+01:00  INFO 29280 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 11 class path changes (0 additions, 10 deletions, 1 modification)
-2025-12-10T15:55:42.879+01:00  INFO 29280 --- [web-client] [Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2025-12-10T15:55:42.885+01:00  INFO 29280 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2025-12-10T15:55:42.950+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 29280 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T15:55:42.950+01:00 DEBUG 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T15:55:42.950+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T15:55:43.087+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T15:55:43.088+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T15:55:43.088+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T15:55:43.106+01:00  INFO 29280 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 153 ms
-2025-12-10T15:55:43.122+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
-2025-12-10T15:55:43.168+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2025-12-10T15:55:43.170+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.242 seconds (process running for 48.407)
-2025-12-10T15:55:43.172+01:00  INFO 29280 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
-2025-12-10T15:55:44.295+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-12-10T15:55:44.296+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-12-10T15:55:44.297+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-12-10T15:55:44.587+01:00  INFO 29280 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 10 class path changes (10 additions, 0 deletions, 0 modifications)
-2025-12-10T15:55:44.588+01:00  INFO 29280 --- [web-client] [Thread-5] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2025-12-10T15:55:44.593+01:00  INFO 29280 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2025-12-10T15:55:44.667+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 29280 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T15:55:44.667+01:00 DEBUG 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T15:55:44.668+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T15:55:44.799+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T15:55:44.799+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T15:55:44.799+01:00  INFO 29280 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T15:55:44.817+01:00  INFO 29280 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 148 ms
-2025-12-10T15:55:44.837+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
-2025-12-10T15:55:44.845+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
-2025-12-10T15:55:44.887+01:00  INFO 29280 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2025-12-10T15:55:44.890+01:00  INFO 29280 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.244 seconds (process running for 50.126)
-2025-12-10T15:55:44.890+01:00  INFO 29280 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
-2025-12-10T15:55:44.935+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-12-10T15:55:44.935+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-12-10T15:55:44.936+01:00  INFO 29280 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-12-10T16:07:15.765+01:00  INFO 29280 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2025-12-10T16:07:15.771+01:00  INFO 29280 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2025-12-10T16:07:20.009+01:00  INFO 31936 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 31936 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T16:07:20.011+01:00 DEBUG 31936 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T16:07:20.011+01:00  INFO 31936 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T16:07:20.037+01:00  INFO 31936 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2025-12-10T16:07:20.037+01:00  INFO 31936 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2025-12-10T16:07:20.513+01:00  INFO 31936 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T16:07:20.523+01:00  INFO 31936 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T16:07:20.523+01:00  INFO 31936 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T16:07:20.545+01:00  INFO 31936 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 508 ms
-2025-12-10T16:07:20.594+01:00  INFO 31936 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
-2025-12-10T16:07:20.614+01:00  INFO 31936 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
-2025-12-10T16:07:20.761+01:00  INFO 31936 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2025-12-10T16:07:20.764+01:00  INFO 31936 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.986 seconds (process running for 1.387)
-2025-12-10T16:07:27.043+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-12-10T16:07:27.043+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-12-10T16:07:27.044+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-12-10T16:07:27.070+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:07:43.085+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Creating new user: sukelywoh@mailinator.com
-2025-12-10T16:07:43.167+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:08:12.264+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching user with id: 2
-2025-12-10T16:08:13.492+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:08:15.861+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching user with id: 9
-2025-12-10T16:08:20.157+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching user with id: 9
-2025-12-10T16:08:20.176+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Updating user with id: 9
-2025-12-10T16:08:20.200+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:08:23.518+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching user with id: 9
-2025-12-10T16:08:29.561+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching user with id: 9
-2025-12-10T16:08:29.574+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Updating user with id: 9
-2025-12-10T16:08:29.593+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:08:34.488+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Deleting user with id: 9
-2025-12-10T16:08:34.513+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:08:35.875+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:14:54.887+01:00  INFO 31936 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching user with id: 5
-2025-12-10T16:15:59.581+01:00  INFO 31936 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2025-12-10T16:15:59.584+01:00  INFO 31936 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2025-12-10T16:47:24.294+01:00  INFO 11012 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 11012 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
-2025-12-10T16:47:24.296+01:00 DEBUG 11012 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
-2025-12-10T16:47:24.296+01:00  INFO 11012 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-12-10T16:47:24.325+01:00  INFO 11012 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2025-12-10T16:47:24.326+01:00  INFO 11012 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2025-12-10T16:47:24.828+01:00  INFO 11012 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2025-12-10T16:47:24.838+01:00  INFO 11012 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-12-10T16:47:24.843+01:00  INFO 11012 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
-2025-12-10T16:47:24.868+01:00  INFO 11012 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 541 ms
-2025-12-10T16:47:24.923+01:00  INFO 11012 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
-2025-12-10T16:47:24.944+01:00  INFO 11012 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
-2025-12-10T16:47:25.128+01:00  INFO 11012 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2025-12-10T16:47:25.131+01:00  INFO 11012 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.103 seconds (process running for 1.586)
-2025-12-10T16:47:28.997+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-12-10T16:47:28.997+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-12-10T16:47:28.998+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-12-10T16:47:29.034+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching user with id: 5
-2025-12-10T16:47:32.012+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
-2025-12-10T16:47:34.517+01:00  INFO 11012 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching user with id: 1
-2025-12-10T16:49:37.301+01:00  INFO 11012 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2025-12-10T16:49:37.305+01:00  INFO 11012 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-11T17:15:32.532+01:00  INFO 33180 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 33180 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-11T17:15:32.533+01:00 DEBUG 33180 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-11T17:15:32.533+01:00  INFO 33180 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-11T17:15:33.216+01:00  INFO 33180 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-11T17:15:33.288+01:00  INFO 33180 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-11T17:15:33.551+01:00  INFO 33180 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.24 seconds (process running for 2.114)
+2025-12-11T17:15:45.445+01:00  INFO 384 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 384 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-11T17:15:45.447+01:00 DEBUG 384 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-11T17:15:45.447+01:00  INFO 384 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-11T17:15:45.476+01:00  INFO 384 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-11T17:15:45.476+01:00  INFO 384 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-11T17:15:45.966+01:00  INFO 384 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-11T17:15:45.974+01:00  INFO 384 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-11T17:15:45.974+01:00  INFO 384 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-11T17:15:45.994+01:00  INFO 384 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 518 ms
+2025-12-11T17:15:46.049+01:00  INFO 384 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-11T17:15:46.073+01:00  INFO 384 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-11T17:15:46.217+01:00  INFO 384 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-11T17:15:46.220+01:00  INFO 384 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.024 seconds (process running for 1.434)
+2025-12-11T17:15:51.924+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-11T17:15:51.925+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-11T17:15:51.926+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-11T17:15:51.952+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:17:23.713+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:17:23.747+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:18:05.288+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:05.314+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching wallet for user: 6
+2025-12-11T17:18:05.342+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 6
+2025-12-11T17:18:18.320+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:18.337+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching wallet for user: 1
+2025-12-11T17:18:18.352+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 1
+2025-12-11T17:18:21.781+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:21.796+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:18:21.810+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:18:29.092+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Withdrawing from wallet for user: 10
+2025-12-11T17:18:29.113+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Error withdrawing wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Insufficient balance. Available: 0.0, Requested: 50.0
+2025-12-11T17:18:29.113+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-6] c.a.w.c.Dashboard.WalletController       : Failed to withdraw: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Insufficient balance. Available: 0.0, Requested: 50.0
+2025-12-11T17:18:29.137+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:29.155+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:18:29.167+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:18:33.236+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:33.248+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:18:33.264+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:18:40.783+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:40.798+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching wallet for user: 2
+2025-12-11T17:18:40.811+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 2
+2025-12-11T17:18:44.151+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:44.170+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:18:44.182+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:18:54.378+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Funding wallet for user: 10
+2025-12-11T17:18:54.441+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:18:54.454+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:18:54.466+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:19:43.159+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Withdrawing from wallet for user: 10
+2025-12-11T17:19:43.202+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:19:43.214+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:19:43.226+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:20:19.789+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:20:19.853+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching wallet for user: 2
+2025-12-11T17:20:19.869+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 2
+2025-12-11T17:37:30.945+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:38:32.186+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:38:32.199+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:38:45.610+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:38:52.757+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:07.203+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:33.385+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:35.028+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:35.040+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:39:37.599+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:51.297+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:52.125+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:52.135+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:39:53.912+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:39:56.550+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:19.446+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:21.228+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:21.244+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:40:23.097+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:30.042+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:34.729+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:40:34.739+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:40:57.731+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:41:02.789+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:41:03.396+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:41:03.409+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:41:04.414+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:41:07.136+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:02.509+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:03.551+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:03.562+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:42:06.478+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:16.930+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:16.940+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:42:29.204+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:29.213+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching wallet for user: 7
+2025-12-11T17:42:29.224+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Error fetching wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:29.225+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-9] c.a.w.c.Dashboard.WalletController       : Failed to load wallet data: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:33.461+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:33.473+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching wallet for user: 7
+2025-12-11T17:42:33.481+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Error fetching wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:33.482+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-2] c.a.w.c.Dashboard.WalletController       : Failed to load wallet data: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:43.322+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:43.331+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching wallet for user: 7
+2025-12-11T17:42:43.347+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Error fetching wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:43.347+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-1] c.a.w.c.Dashboard.WalletController       : Failed to load wallet data: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:46.316+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:46.327+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:42:48.810+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:48.824+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching wallet for user: 2
+2025-12-11T17:42:48.835+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 2
+2025-12-11T17:42:51.266+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:51.276+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching wallet for user: 6
+2025-12-11T17:42:51.292+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 6
+2025-12-11T17:42:53.275+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:53.283+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching wallet for user: 7
+2025-12-11T17:42:53.292+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Error fetching wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:53.292+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-7] c.a.w.c.Dashboard.WalletController       : Failed to load wallet data: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:54.805+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:42:54.817+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching wallet for user: 7
+2025-12-11T17:42:54.824+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Error fetching wallet: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:42:54.824+01:00 ERROR 384 --- [web-client] [http-nio-8080-exec-9] c.a.w.c.Dashboard.WalletController       : Failed to load wallet data: RemoteException occurred in server thread; nested exception is: 
+	java.rmi.RemoteException: Wallet not found for user: 7
+2025-12-11T17:43:11.613+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:43:14.735+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Deleting user with id: 7
+2025-12-11T17:43:14.756+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:43:23.599+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:43:23.609+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:43:29.813+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:43:30.755+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:43:30.768+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:44:46.856+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:44:46.880+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:44:49.667+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:44:49.676+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching wallet for user: 10
+2025-12-11T17:44:49.702+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 7
+2025-12-11T17:44:51.772+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:44:51.781+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching wallet for user: 6
+2025-12-11T17:44:51.789+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 6
+2025-12-11T17:44:56.668+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:44:56.684+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching wallet for user: 5
+2025-12-11T17:44:56.693+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 5
+2025-12-11T17:44:59.141+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:44:59.149+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching wallet for user: 4
+2025-12-11T17:44:59.163+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 4
+2025-12-11T17:45:01.132+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:45:01.145+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching wallet for user: 1
+2025-12-11T17:45:01.153+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-5] com.auction.web.service.UserFacade       : Fetching last 20 transactions for wallet: 1
+2025-12-11T17:45:06.348+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-10] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:45:08.231+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-6] com.auction.web.service.UserFacade       : Fetching user with id: 10
+2025-12-11T17:45:12.251+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-1] com.auction.web.service.UserFacade       : Fetching user with id: 10
+2025-12-11T17:45:15.029+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:45:23.158+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:45:23.924+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:45:23.932+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:47:34.030+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:47:57.993+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-7] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:47:58.946+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:47:58.961+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Fetching all wallet transactions
+2025-12-11T17:48:02.033+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-2] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:50:08.113+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Fetching user with id: 1
+2025-12-11T17:50:13.072+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Fetching all users from User Server
+2025-12-11T17:50:14.656+01:00  INFO 384 --- [web-client] [http-nio-8080-exec-8] com.auction.web.service.UserFacade       : Fetching user with id: 1
+2025-12-11T17:50:21.787+01:00  INFO 384 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-11T17:50:21.791+01:00  INFO 384 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-11T17:50:34.410+01:00  INFO 22476 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 22476 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-11T17:50:34.410+01:00 DEBUG 22476 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-11T17:50:34.411+01:00  INFO 22476 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-11T17:50:35.028+01:00  INFO 22476 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-11T17:50:35.103+01:00  INFO 22476 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-11T17:50:35.327+01:00  INFO 22476 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.159 seconds (process running for 2.126)
