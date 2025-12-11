@@ -10,5 +10,6 @@
         <module>auth-server</module>
         <module>user-server</module>
         <module>auction-server</module>
+        <module>web-client</module>
     </modules>
 </project>

@@ -4,6 +4,8 @@ import com.auction.commons.interfaces.UserService;
 import com.auction.commons.models.User;
 import com.auction.commons.models.Wallet;
 import com.auction.commons.models.WalletTransaction;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.sql.*;
@@ -24,6 +26,8 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
     private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/doas_db";
     private static final String DEFAULT_USER = "root";
     private static final String DEFAULT_PASSWORD = "";
+    
+    private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     protected UserServiceImpl() throws RemoteException {
         super();
@@ -81,7 +85,9 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
 
             ps.setString(1, user.getName());
             ps.setString(2, user.getEmail());
-            ps.setString(3, user.getPassword());
+            // Hash password before storing
+            String hashedPassword = passwordEncoder.encode(user.getPassword());
+            ps.setString(3, hashedPassword);
             ps.setTimestamp(4, toTimestamp(user.getEmailVerifiedAt()));
             ps.setString(5, user.getRole() != null ? user.getRole() : "bidder");
             ps.setString(6, user.getStatus() != null ? user.getStatus() : "active");
@@ -125,7 +131,16 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
 
             ps.setString(1, user.getName());
             ps.setString(2, user.getEmail());
-            ps.setString(3, user.getPassword());
+            
+            // Hash password if provided (not empty or null)
+            String passwordToStore;
+            if (user.getPassword() != null && !user.getPassword().trim().isEmpty()) {
+                passwordToStore = passwordEncoder.encode(user.getPassword());
+            } else {
+                // If no password provided, get existing password from DB
+                passwordToStore = getExistingPassword(conn, user.getId());
+            }
+            ps.setString(3, passwordToStore);
             ps.setTimestamp(4, toTimestamp(user.getEmailVerifiedAt()));
             ps.setString(5, user.getRole());
             ps.setString(6, user.getStatus());
@@ -143,6 +158,22 @@ public class UserServiceImpl extends UnicastRemoteObject implements UserService 
         } catch (SQLException e) {
             throw new RemoteException("Failed to update user with id " + user.getId(), e);
         }
+    }
+    
+    /**
+     * Helper method to get existing password from database
+     */
+    private String getExistingPassword(Connection conn, Long userId) throws SQLException {
+        String sql = "SELECT password FROM user WHERE id = ? AND deleted_at IS NULL";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("password");
+                }
+            }
+        }
+        return null;
     }
 
     @Override
