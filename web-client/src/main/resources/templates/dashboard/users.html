@@ -135,7 +135,7 @@
                     <tr th:each="user : ${users}" class="border-b border-gray-100 hover:bg-ivory transition-colors">
                         <td class="p-4">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white">
-                                <span th:text="${user.name != null ? user.name.substring(0,1) : 'U'}"></span>
+                                <span th:text="${user.name != null && user.name.length() > 0 ? user.name.substring(0,1) : 'U'}"></span>
                             </div>
                         </td>
                         <td class="p-4 font-medium" th:text="${user.name}">Name</td>
@@ -182,7 +182,6 @@
     </div>
 </div>
 
-</script>
 <script>
     // Delete modal handling
     (function(){
