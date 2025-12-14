@@ -22,15 +22,17 @@ public class RmiConfig {
     private int userPort;
 
     @Bean
-    public UserService userService() throws RemoteException, NotBoundException {
+    public UserService userService() {
         try {
             Registry registry = LocateRegistry.getRegistry(userHost, userPort);
             UserService service = (UserService) registry.lookup("UserService");
             LOGGER.info("✓ Connected to UserService at " + userHost + ":" + userPort);
             return service;
         } catch (RemoteException | NotBoundException e) {
-            LOGGER.severe("✗ Failed to connect to UserService: " + e.getMessage());
-            throw e;
+            LOGGER.warning("⚠ Failed to connect to UserService at " + userHost + ":" + userPort + " - " + e.getMessage());
+            LOGGER.warning("⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.");
+            // Return null - UserFacade will need to handle null checks
+            return null;
         }
     }
 }

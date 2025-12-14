@@ -53,14 +53,15 @@ public class UserController {
                          @RequestParam(name = "phone_number", required = false) String phoneNumber,
                          RedirectAttributes redirectAttributes) {
         User user = new User();
-        user.setName(name);
+        // Split name into firstName and lastName
+        String[] nameParts = name.split(" ", 2);
+        user.setFirstName(nameParts[0]);
+        user.setLastName(nameParts.length > 1 ? nameParts[1] : "");
         user.setEmail(email);
-        user.setPassword(password);
+        user.setPasswordHash(password); // Will be hashed by the service
         user.setRole(role);
-        user.setStatus(status);
-        user.setPhoneNumber(phoneNumber);
+        user.setPhone(phoneNumber);
         user.setCreatedAt(LocalDateTime.now());
-        user.setUpdatedAt(LocalDateTime.now());
 
         try {
             userFacade.createUser(user);
@@ -122,15 +123,16 @@ public class UserController {
                 return "redirect:/dashboard/users";
             }
 
-            existing.setName(name);
+            // Split name into firstName and lastName
+            String[] nameParts = name.split(" ", 2);
+            existing.setFirstName(nameParts[0]);
+            existing.setLastName(nameParts.length > 1 ? nameParts[1] : "");
             existing.setEmail(email);
             if (password != null && !password.isBlank()) {
-                existing.setPassword(password);
+                existing.setPasswordHash(password); // Will be hashed by the service
             }
             existing.setRole(role);
-            existing.setStatus(status);
-            existing.setPhoneNumber(phoneNumber);
-            existing.setUpdatedAt(LocalDateTime.now());
+            existing.setPhone(phoneNumber);
 
             userFacade.updateUser(existing);
             redirectAttributes.addFlashAttribute("success", "User updated successfully.");

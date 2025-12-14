@@ -24,11 +24,14 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
 
     @Override
     public synchronized boolean register(User user) throws RemoteException {
-        // #region agent log
-        try (java.io.FileWriter fw = new java.io.FileWriter("/Users/zeinebmaaouiya/git/Auction/.cursor/debug.log", true)) {
-            fw.write("{\"location\":\"AuthServiceImpl.java:27\",\"message\":\"Register called via RMI\",\"data\":{\"email\":\"" + (user.getEmail() != null ? user.getEmail() : "null") + "\"},\"timestamp\":" + System.currentTimeMillis() + ",\"sessionId\":\"debug-session\",\"runId\":\"run1\",\"hypothesisId\":\"RMI\"}\n");
-        } catch (Exception e) {}
-        // #endregion
+        // Validate input
+        if (user == null) {
+            throw new RemoteException("User cannot be null");
+        }
+        if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
+            throw new RemoteException("Email cannot be null or empty");
+        }
+        
         String email = user.getEmail().toLowerCase().trim();
         try (Connection conn = DBConnection.getConnection()) {
             // check exists
@@ -72,11 +75,6 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                         String storedHash = rs.getString("password_hash");
                         if (storedHash != null && storedHash.equals(hash(password))) {
                             // build user (do not set passwordHash)
-                            // #region agent log
-                            try (java.io.FileWriter fw = new java.io.FileWriter("/Users/zeinebmaaouiya/git/Auction/.cursor/debug.log", true)) {
-                                fw.write("{\"location\":\"AuthServiceImpl.java:69\",\"message\":\"Password match, building user\",\"data\":{\"email\":\"" + email + "\"},\"timestamp\":" + System.currentTimeMillis() + ",\"sessionId\":\"debug-session\",\"runId\":\"run1\",\"hypothesisId\":\"LOGIN\"}\n");
-                            } catch (Exception e) {}
-                            // #endregion
                             User u = new User();
                             u.setId(rs.getLong("id"));
                             u.setFirstName(rs.getString("first_name"));
@@ -86,11 +84,6 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                             u.setRole(rs.getString("role"));
                             Timestamp t = rs.getTimestamp("created_at");
                             if (t != null) u.setCreatedAt(t.toLocalDateTime());
-                            // #region agent log
-                            try (java.io.FileWriter fw = new java.io.FileWriter("/Users/zeinebmaaouiya/git/Auction/.cursor/debug.log", true)) {
-                                fw.write("{\"location\":\"AuthServiceImpl.java:81\",\"message\":\"User built successfully\",\"data\":{\"userId\":\"" + u.getId() + "\",\"email\":\"" + u.getEmail() + "\"},\"timestamp\":" + System.currentTimeMillis() + ",\"sessionId\":\"debug-session\",\"runId\":\"run1\",\"hypothesisId\":\"LOGIN\"}\n");
-                            } catch (Exception e) {}
-                            // #endregion
                             return u;
                         }
                     }
