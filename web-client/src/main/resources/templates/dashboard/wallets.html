@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallets - LuxeAuction Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              blackPearl: "#0D0D0D",
+              luxuryGold: "#C5A253",
+              ivory: "#FAF7F2",
+              deepGreen: "#1E5631",
+              burgundy: "#7A1E1E",
+              darkSlate: "#2B2F38",
+              softGray: "#F2F2F2",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link th:href="@{/styles/dashboard/dashboard.css}" rel="stylesheet" />
+  </head>
+  <body class="bg-ivory text-darkSlate font-sans antialiased">
+    <div class="flex h-screen overflow-hidden">
+      <aside
+        class="w-64 bg-blackPearl flex-shrink-0 hidden md:flex flex-col shadow-2xl relative z-20"
+      >
+        <div
+          class="h-20 flex items-center justify-center border-b border-white/10"
+        >
+          <h1 class="font-serif text-2xl font-bold text-white tracking-wider">
+            <span class="text-luxuryGold">LUXE</span>AUCTION
+          </h1>
+        </div>
+        <nav class="flex-1 py-6 space-y-2 overflow-y-auto">
+          <a
+            th:href="@{/dashboard}"
+            class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200"
+          >
+            <i class="fa-solid fa-chart-line w-6"></i>
+            <span class="font-medium">Dashboard</span>
+          </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+                <i class="fa-solid fa-gavel w-6"></i>
+                <span class="font-medium">Auctions</span>
+            </a>
+          <a
+            th:href="@{/dashboard/users}"
+            class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200"
+          >
+            <i class="fa-solid fa-users w-6"></i>
+            <span class="font-medium">Users</span>
+          </a>
+          <a
+            th:href="@{/dashboard/wallets}"
+            class="flex items-center px-6 py-3 bg-white/5 border-l-4 border-luxuryGold text-white group transition-colors"
+          >
+            <i class="fa-solid fa-wallet w-6 text-luxuryGold"></i>
+            <span class="font-medium">Wallets</span>
+          </a>
+        </nav>
+
+          <div class="p-4 border-t border-white/10 bg-blackPearl">
+              <div class="flex items-center gap-3">
+                  <img src="https://ui-avatars.com/api/?name=Admin+User&background=C5A253&color=0D0D0D" alt="Admin" class="w-10 h-10 rounded-full border border-luxuryGold">
+                  <div>
+                      <p class="text-sm font-semibold text-white">Alexander V.</p>
+                      <p class="text-xs text-luxuryGold">Super Admin</p>
+                  </div>
+              </div>
+          </div>
+      </aside>
+
+      <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+          <header class="h-20 bg-blackPearl flex items-center justify-between px-8 shadow-md z-10">
+              <button class="md:hidden text-white text-xl">
+                  <i class="fa-solid fa-bars"></i>
+              </button>
+
+              <div class="hidden md:flex items-center relative w-96">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 text-gray-400 z-10"></i>
+                  <input type="text" placeholder="Search auctions, users, or IDs..."
+                         class="w-full bg-white/10 text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-sm border border-transparent focus:border-luxuryGold focus:outline-none transition-all focus:bg-white/20">
+              </div>
+
+              <div class="flex items-center gap-6">
+                  <button class="relative text-white hover:text-luxuryGold transition-colors">
+                      <i class="fa-regular fa-bell text-xl"></i>
+                      <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-burgundy rounded-full border border-blackPearl"></span>
+                  </button>
+
+                  <button class="hidden md:block bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20">
+                      <i class="fa-solid fa-plus mr-2"></i> Create Auction
+                  </button>
+              </div>
+          </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-ivory p-8">
+          <div class="mb-6 flex justify-between items-center">
+            <div>
+              <h2 class="font-serif text-3xl font-bold text-blackPearl">
+                Wallets
+              </h2>
+              <p class="text-darkSlate mt-1">
+                Manage balances and view transactions.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div
+              class="bg-white p-6 rounded-sm shadow-sm border border-gray-100"
+            >
+              <h3 class="text-lg font-semibold mb-4 text-blackPearl">
+                Select User
+              </h3>
+              <form
+                method="get"
+                th:action="@{/dashboard/wallets}"
+                class="space-y-3"
+              >
+                <select
+                  name="userId"
+                  required
+                  class="w-full border border-gray-200 rounded-sm px-3 py-2"
+                >
+                  <option
+                    th:each="u : ${users}"
+                    th:value="${u.id}"
+                    th:selected="${selectedUserId == u.id}"
+                    th:text="${u.name}"
+                  ></option>
+                </select>
+                <button
+                  type="submit"
+                  class="w-full bg-luxuryGold text-blackPearl py-2 rounded-sm font-semibold"
+                >
+                  Load Wallet
+                </button>
+              </form>
+
+              <div th:if="${wallet != null}" class="mt-6 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-600">Available</span>
+                  <span
+                    class="text-xl font-bold text-blackPearl"
+                    th:text="${wallet.balance}"
+                    >0</span
+                  >
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-600">Held</span>
+                  <span
+                    class="text-xl font-bold text-darkSlate"
+                    th:text="${wallet.heldBalance}"
+                    >0</span
+                  >
+                </div>
+                <div
+                  class="text-xs text-gray-500"
+                  th:if="${wallet.updatedAt != null}"
+                  th:text="'Updated at: ' + ${wallet.updatedAt}"
+                ></div>
+              </div>
+            </div>
+
+            <div
+              th:if="${wallet != null}"
+              class="bg-white p-6 rounded-sm shadow-sm border border-gray-100"
+            >
+              <h3 class="text-lg font-semibold mb-4 text-blackPearl">
+                Fund Wallet
+              </h3>
+              <form
+                th:action="@{/dashboard/wallets/fund}"
+                method="post"
+                class="space-y-3"
+              >
+                <input
+                  th:if="${_csrf != null}"
+                  type="hidden"
+                  th:name="${_csrf.parameterName}"
+                  th:value="${_csrf.token}"
+                />
+                <input
+                  type="hidden"
+                  name="userId"
+                  th:value="${selectedUserId}"
+                />
+                <div>
+                  <label class="block text-sm text-gray-700">Amount</label>
+                  <input
+                    name="amount"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    class="mt-1 w-full border border-gray-200 rounded-sm px-3 py-2"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-700">Comment</label>
+                  <input
+                    name="comment"
+                    class="mt-1 w-full border border-gray-200 rounded-sm px-3 py-2"
+                    placeholder="Optional note"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-deepGreen text-white py-2 rounded-sm font-semibold"
+                >
+                  Fund
+                </button>
+              </form>
+            </div>
+
+            <div
+              th:if="${wallet != null}"
+              class="bg-white p-6 rounded-sm shadow-sm border border-gray-100"
+            >
+              <h3 class="text-lg font-semibold mb-4 text-blackPearl">
+                Withdraw
+              </h3>
+              <form
+                th:action="@{/dashboard/wallets/withdraw}"
+                method="post"
+                class="space-y-3"
+              >
+                <input
+                  th:if="${_csrf != null}"
+                  type="hidden"
+                  th:name="${_csrf.parameterName}"
+                  th:value="${_csrf.token}"
+                />
+                <input
+                  type="hidden"
+                  name="userId"
+                  th:value="${selectedUserId}"
+                />
+                <div>
+                  <label class="block text-sm text-gray-700">Amount</label>
+                  <input
+                    name="amount"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                    class="mt-1 w-full border border-gray-200 rounded-sm px-3 py-2"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-700">Comment</label>
+                  <input
+                    name="comment"
+                    class="mt-1 w-full border border-gray-200 rounded-sm px-3 py-2"
+                    placeholder="Optional note"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-burgundy text-white py-2 rounded-sm font-semibold"
+                >
+                  Withdraw
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 bg-white rounded-sm shadow-sm border border-gray-100"
+          >
+            <div class="p-4 border-b">
+              <h3 class="text-lg font-semibold text-blackPearl">
+                <span
+                  th:text="${wallet != null} ? 'Recent Transactions' : 'All Transactions'"
+                  >Transactions</span
+                >
+              </h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-softGray text-xs text-darkSlate uppercase tracking-wider"
+                  >
+                    <th class="p-4 font-semibold border-b">ID</th>
+                    <th class="p-4 font-semibold border-b">Wallet</th>
+                    <th class="p-4 font-semibold border-b">Amount</th>
+                    <th class="p-4 font-semibold border-b">Type</th>
+                    <th class="p-4 font-semibold border-b">Comment</th>
+                    <th class="p-4 font-semibold border-b">Created</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm text-darkSlate">
+                  <tr
+                    th:each="tx : ${transactions}"
+                    class="border-b border-gray-100"
+                  >
+                    <td class="p-4" th:text="${tx.id}">1</td>
+                    <td class="p-4" th:text="${tx.walletId}">10</td>
+                    <td class="p-4 font-semibold" th:text="${tx.amount}">0</td>
+                    <td class="p-4">
+                      <span
+                        class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700"
+                        th:text="${tx.type}"
+                        >type</span
+                      >
+                    </td>
+                    <td class="p-4" th:text="${tx.comment}">-</td>
+                    <td class="p-4" th:text="${tx.createdAt}">2024-01-01</td>
+                  </tr>
+                  <tr
+                    th:if="${transactions == null or #lists.isEmpty(transactions)}"
+                  >
+                    <td colspan="6" class="p-4 text-center text-gray-500">
+                      No transactions found.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script th:src="@{/js/script_admin.js}"></script>
+  </body>
+</html>
