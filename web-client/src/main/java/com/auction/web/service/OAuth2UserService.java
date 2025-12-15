@@ -18,7 +18,7 @@ import java.util.Map;
 public class OAuth2UserService extends DefaultOAuth2UserService {
 
     @Autowired
-    private AuthServiceClient authServiceClient;
+    private AuthFacade authFacade;
 
     @Override
     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
@@ -71,24 +71,28 @@ public class OAuth2UserService extends DefaultOAuth2UserService {
         
         // Create or get user from database via RMI
         if (email != null) {
-            User user = authServiceClient.getUserByEmail(email);
-            if (user == null) {
-                // Create new user via OAuth
-                user = new User();
-                user.setEmail(email);
-                user.setFirstName(firstName != null ? firstName : "OAuth");
-                user.setLastName(lastName != null ? lastName : "User");
-                user.setRole("USER");
-                // For OAuth users, set a random password hash (they won't use it)
-                // The auth service will hash it
-                user.setPasswordHash("OAUTH_" + System.currentTimeMillis());
-                // Register via RMI
-                boolean registered = authServiceClient.register(user);
-                if (registered) {
-                    // Get the created user
-                    user = authServiceClient.getUserByEmail(email);
+            try {
+                User user = authFacade.getUserByEmail(email);
+                if (user == null) {
+                    // Create new user via OAuth
+                    user = new User();
+                    user.setEmail(email);
+                    user.setName(firstName != null ? firstName : "OAuth" + " " + lastName != null ? lastName : "User");
+                    user.setRole("bidder");
+                    // For OAuth users, set a random password hash (they won't use it)
+                    // The auth service will hash it
+                    user.setPassword("OAUTH_" + System.currentTimeMillis());
+                    // Register via RMI
+                    boolean registered = authFacade.register(user);
+                    if (registered) {
+                        // Get the created user
+                        user = authFacade.getUserByEmail(email);
+                    }
                 }
+            } catch (Exception ex) {
+                ex.printStackTrace();
             }
+
         }
         
         Collection<? extends GrantedAuthority> authorities = Collections.singletonList(

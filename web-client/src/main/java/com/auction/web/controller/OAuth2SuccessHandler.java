@@ -1,7 +1,7 @@
 package com.auction.web.controller;
 
 import com.auction.commons.models.User;
-import com.auction.web.service.AuthServiceClient;
+import com.auction.web.service.AuthFacade;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -19,7 +19,7 @@ import java.util.Map;
 public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
     @Autowired
-    private AuthServiceClient authServiceClient;
+    private AuthFacade authFacade;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
@@ -38,7 +38,7 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         
         if (email != null) {
             // Get user from database via RMI
-            User user = authServiceClient.getUserByEmail(email);
+            User user = authFacade.getUserByEmail(email);
             if (user != null) {
                 // Store user in session
                 HttpSession session = request.getSession();

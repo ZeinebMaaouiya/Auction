@@ -11,7 +11,7 @@ public class DBConnection {
     // Default matches web-client configuration (empty password)
     private static final String DB_URL = System.getProperty("db.url", 
         System.getenv("DB_URL") != null ? System.getenv("DB_URL") : 
-        "jdbc:mysql://localhost:3306/distributed_auction?useSSL=false&serverTimezone=UTC");
+        "jdbc:mysql://localhost:3306/doas_db?useSSL=false&serverTimezone=UTC");
     private static final String DB_USER = System.getProperty("db.user", 
         System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "root");
     private static final String DB_PASS = System.getProperty("db.pass", 

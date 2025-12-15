@@ -1,6 +1,5 @@
-package com.auction.auth.server;
+package com.auction.auth;
 
-import com.auction.auth.impl.AuthServiceImpl;
 import com.auction.commons.interfaces.AuthService;
 
 import java.rmi.registry.LocateRegistry;

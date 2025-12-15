@@ -1,14 +1,14 @@
-package com.auction.auth.impl;
+package com.auction.auth;
 
+import com.auction.auth.utils.DBConnection;
 import com.auction.commons.interfaces.AuthService;
 import com.auction.commons.models.User;
-import com.auction.auth.utils.DBConnection;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.security.MessageDigest;
 import java.sql.*;
 import java.time.LocalDateTime;
-import java.security.MessageDigest;
 
 /**
  * Simple AuthServiceImpl using JDBC.
@@ -18,72 +18,86 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
 
     private static final long serialVersionUID = 1L;
 
+    // Table and column names are aligned with commons User entity (`user` table).
+    private static final String TABLE = "user";
+
     public AuthServiceImpl() throws RemoteException {
         super();
     }
 
     @Override
     public synchronized boolean register(User user) throws RemoteException {
-        // Validate input
-        if (user == null) {
-            throw new RemoteException("User cannot be null");
-        }
-        if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
-            throw new RemoteException("Email cannot be null or empty");
-        }
-        
+        if (user == null) throw new RemoteException("User cannot be null");
+        if (isBlank(user.getEmail())) throw new RemoteException("Email cannot be null or empty");
+        if (isBlank(user.getPassword())) throw new RemoteException("Password cannot be null or empty");
+        if (isBlank(user.getName())) throw new RemoteException("Name cannot be null or empty");
+
         String email = user.getEmail().toLowerCase().trim();
+        String role = user.getRole() != null ? user.getRole() : "bidder";
+        String status = user.getStatus() != null ? user.getStatus() : "active";
+        String passwordHash = hash(user.getPassword());
+        LocalDateTime now = LocalDateTime.now();
+
+        String checkSql = "SELECT id FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
+        String insertSql = "INSERT INTO " + TABLE + " (name, email, password, phone_number, role, status, created_at, updated_at, deleted_at) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL)";
+
         try (Connection conn = DBConnection.getConnection()) {
-            // check exists
-            String checkSql = "SELECT id FROM users WHERE email = ?";
+            // Check existence
             try (PreparedStatement ps = conn.prepareStatement(checkSql)) {
                 ps.setString(1, email);
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
-                        return false; // already exists
+                        return false;
                     }
                 }
             }
 
-            String insertSql = "INSERT INTO users (first_name, last_name, email, password_hash, phone, role, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)";
+            // Insert
             try (PreparedStatement ps = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
-                ps.setString(1, user.getFirstName());
-                ps.setString(2, user.getLastName());
-                ps.setString(3, email);
-                ps.setString(4, hash(user.getPasswordHash())); // passwordHash temporarily contains raw password when called by register
-                ps.setString(5, user.getPhone());
-                ps.setString(6, user.getRole() != null ? user.getRole() : "USER");
-                ps.setTimestamp(7, Timestamp.valueOf(LocalDateTime.now()));
+                ps.setString(1, user.getName());
+                ps.setString(2, email);
+                ps.setString(3, passwordHash);
+                ps.setString(4, user.getPhoneNumber());
+                ps.setString(5, role);
+                ps.setString(6, status);
+                ps.setTimestamp(7, Timestamp.valueOf(now));
+                ps.setTimestamp(8, Timestamp.valueOf(now));
                 int affected = ps.executeUpdate();
                 return affected == 1;
             }
         } catch (SQLException ex) {
-            ex.printStackTrace();
             throw new RemoteException("Database error", ex);
         }
     }
 
     @Override
     public User login(String email, String password) throws RemoteException {
+        if (isBlank(email) || isBlank(password)) {
+            return null;
+        }
+
         email = email.toLowerCase().trim();
         try (Connection conn = DBConnection.getConnection()) {
-            String sql = "SELECT id, first_name, last_name, email, password_hash, phone, role, created_at FROM users WHERE email = ?";
+            String sql = "SELECT id, name, email, password, phone_number, role, status, created_at, updated_at "
+                    + "FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, email);
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
-                        String storedHash = rs.getString("password_hash");
+                        String storedHash = rs.getString("password");
                         if (storedHash != null && storedHash.equals(hash(password))) {
-                            // build user (do not set passwordHash)
                             User u = new User();
                             u.setId(rs.getLong("id"));
-                            u.setFirstName(rs.getString("first_name"));
-                            u.setLastName(rs.getString("last_name"));
+                            u.setName(rs.getString("name"));
                             u.setEmail(rs.getString("email"));
-                            u.setPhone(rs.getString("phone"));
+                            u.setPhoneNumber(rs.getString("phone_number"));
                             u.setRole(rs.getString("role"));
-                            Timestamp t = rs.getTimestamp("created_at");
-                            if (t != null) u.setCreatedAt(t.toLocalDateTime());
+                            u.setStatus(rs.getString("status"));
+                            Timestamp c = rs.getTimestamp("created_at");
+                            Timestamp up = rs.getTimestamp("updated_at");
+                            if (c != null) u.setCreatedAt(c.toLocalDateTime());
+                            if (up != null) u.setUpdatedAt(up.toLocalDateTime());
                             return u;
                         }
                     }
@@ -91,17 +105,16 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
             }
             return null;
         } catch (SQLException ex) {
-            ex.printStackTrace();
             throw new RemoteException("Database error", ex);
         }
     }
 
     @Override
     public boolean requestPasswordReset(String email) throws RemoteException {
-        // For demo: return true if email exists
+        if (isBlank(email)) return false;
         email = email.toLowerCase().trim();
         try (Connection conn = DBConnection.getConnection()) {
-            String sql = "SELECT id FROM users WHERE email = ?";
+            String sql = "SELECT id FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, email);
                 try (ResultSet rs = ps.executeQuery()) {
@@ -109,29 +122,32 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                 }
             }
         } catch (SQLException ex) {
-            ex.printStackTrace();
             throw new RemoteException("Database error", ex);
         }
     }
 
     @Override
     public User getUserByEmail(String email) throws RemoteException {
+        if (isBlank(email)) return null;
         email = email.toLowerCase().trim();
         try (Connection conn = DBConnection.getConnection()) {
-            String sql = "SELECT id, first_name, last_name, email, phone, role, created_at FROM users WHERE email = ?";
+            String sql = "SELECT id, name, email, phone_number, role, status, created_at, updated_at "
+                    + "FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, email);
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         User u = new User();
                         u.setId(rs.getLong("id"));
-                        u.setFirstName(rs.getString("first_name"));
-                        u.setLastName(rs.getString("last_name"));
+                        u.setName(rs.getString("name"));
                         u.setEmail(rs.getString("email"));
-                        u.setPhone(rs.getString("phone"));
+                        u.setPhoneNumber(rs.getString("phone_number"));
                         u.setRole(rs.getString("role"));
-                        Timestamp t = rs.getTimestamp("created_at");
-                        if (t != null) u.setCreatedAt(t.toLocalDateTime());
+                        u.setStatus(rs.getString("status"));
+                        Timestamp c = rs.getTimestamp("created_at");
+                        Timestamp up = rs.getTimestamp("updated_at");
+                        if (c != null) u.setCreatedAt(c.toLocalDateTime());
+                        if (up != null) u.setUpdatedAt(up.toLocalDateTime());
                         return u;
                     } else {
                         return null;
@@ -139,7 +155,6 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                 }
             }
         } catch (SQLException ex) {
-            ex.printStackTrace();
             throw new RemoteException("Database error", ex);
         }
     }
@@ -156,6 +171,10 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 }
 

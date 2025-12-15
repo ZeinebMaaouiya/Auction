@@ -381,3 +381,219 @@ Unconditional classes:
 2025-12-14T23:00:11.887+01:00  INFO 84632 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2025-12-14T23:00:11.889+01:00  INFO 84632 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2025-12-14T23:00:11.897+01:00  INFO 84632 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2025-12-15T16:33:13.265+01:00  INFO 32220 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 32220 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T16:33:13.266+01:00 DEBUG 32220 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T16:33:13.267+01:00  INFO 32220 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T16:33:14.128+01:00  INFO 32220 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T16:33:14.564+01:00  INFO 32220 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T16:33:14.813+01:00  INFO 32220 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.794 seconds (process running for 2.754)
+2025-12-15T16:33:41.168+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 11688 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T16:33:41.169+01:00 DEBUG 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T16:33:41.169+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T16:33:41.192+01:00  INFO 11688 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-15T16:33:41.193+01:00  INFO 11688 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-15T16:33:41.946+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T16:33:41.956+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T16:33:41.956+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T16:33:41.988+01:00  INFO 11688 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 795 ms
+2025-12-15T16:33:42.062+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T16:33:42.339+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T16:33:42.458+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T16:33:42.461+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.537 seconds (process running for 1.95)
+2025-12-15T16:33:46.908+01:00  INFO 11688 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 18 class path changes (0 additions, 17 deletions, 1 modification)
+2025-12-15T16:33:46.912+01:00  INFO 11688 --- [web-client] [Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T16:33:46.916+01:00  INFO 11688 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T16:33:46.997+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 11688 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T16:33:46.998+01:00 DEBUG 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T16:33:46.998+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T16:33:47.173+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T16:33:47.174+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T16:33:47.174+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T16:33:47.196+01:00  INFO 11688 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 195 ms
+2025-12-15T16:33:47.227+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T16:33:47.321+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T16:33:47.324+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.354 seconds (process running for 6.813)
+2025-12-15T16:33:47.327+01:00  INFO 11688 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   OAuth2ClientWebSecurityAutoConfiguration.OAuth2SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-15T16:33:48.713+01:00  INFO 11688 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 17 class path changes (17 additions, 0 deletions, 0 modifications)
+2025-12-15T16:33:48.714+01:00  INFO 11688 --- [web-client] [Thread-5] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T16:33:48.718+01:00  INFO 11688 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T16:33:48.788+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 11688 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T16:33:48.788+01:00 DEBUG 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T16:33:48.788+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T16:33:48.968+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T16:33:48.969+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T16:33:48.969+01:00  INFO 11688 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T16:33:48.990+01:00  INFO 11688 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 200 ms
+2025-12-15T16:33:49.018+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T16:33:49.078+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T16:33:49.112+01:00  INFO 11688 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T16:33:49.113+01:00  INFO 11688 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 0.347 seconds (process running for 8.602)
+2025-12-15T16:33:49.114+01:00  INFO 11688 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+    None
+
+
+Negative matches:
+-----------------
+
+   OAuth2ClientWebSecurityAutoConfiguration.OAuth2SecurityFilterChainConfiguration:
+      Did not match:
+         - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' filterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) found beans named springSecurityFilterChain (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-15T16:33:49.722+01:00  INFO 11688 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-15T16:33:49.722+01:00  INFO 11688 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-15T16:33:49.723+01:00  INFO 11688 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-15T16:39:58.998+01:00  INFO 11688 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T16:39:59.001+01:00  INFO 11688 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T17:05:27.772+01:00  INFO 6416 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 6416 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T17:05:27.774+01:00 DEBUG 6416 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T17:05:27.774+01:00  INFO 6416 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T17:05:27.801+01:00  INFO 6416 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-15T17:05:27.801+01:00  INFO 6416 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-15T17:05:28.379+01:00  INFO 6416 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T17:05:28.388+01:00  INFO 6416 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T17:05:28.388+01:00  INFO 6416 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T17:05:28.414+01:00  INFO 6416 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 613 ms
+2025-12-15T17:05:28.523+01:00  INFO 6416 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T17:05:28.802+01:00  INFO 6416 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T17:05:28.939+01:00  INFO 6416 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T17:05:28.943+01:00  INFO 6416 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.418 seconds (process running for 1.893)
+2025-12-15T17:05:31.280+01:00  INFO 6416 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-15T17:05:31.280+01:00  INFO 6416 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-15T17:05:31.281+01:00  INFO 6416 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-15T17:13:37.422+01:00  INFO 6416 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T17:13:37.424+01:00  INFO 6416 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T18:02:24.324+01:00  INFO 36596 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 36596 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:02:24.325+01:00 DEBUG 36596 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:02:24.325+01:00  INFO 36596 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:02:25.101+01:00  WARN 36596 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to AuthService at localhost:2001 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:02:25.102+01:00  WARN 36596 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but AuthService features will be unavailable. Start auth-server to enable.
+2025-12-15T18:02:25.116+01:00  WARN 36596 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:02:25.116+01:00  WARN 36596 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-15T18:02:25.570+01:00  INFO 36596 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:02:25.817+01:00  INFO 36596 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.75 seconds (process running for 2.66)
+2025-12-15T18:03:01.991+01:00  INFO 24304 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 24304 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:03:01.993+01:00 DEBUG 24304 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:03:01.994+01:00  INFO 24304 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:03:02.038+01:00  INFO 24304 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-15T18:03:02.039+01:00  INFO 24304 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-15T18:03:02.697+01:00  INFO 24304 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T18:03:02.705+01:00  INFO 24304 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T18:03:02.706+01:00  INFO 24304 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T18:03:02.730+01:00  INFO 24304 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 691 ms
+2025-12-15T18:03:02.795+01:00  WARN 24304 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to AuthService at localhost:2001 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:03:02.795+01:00  WARN 24304 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but AuthService features will be unavailable. Start auth-server to enable.
+2025-12-15T18:03:02.803+01:00  WARN 24304 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:03:02.803+01:00  WARN 24304 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-15T18:03:03.089+01:00  INFO 24304 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:03:03.226+01:00  INFO 24304 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T18:03:03.229+01:00  INFO 24304 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.511 seconds (process running for 1.937)
+2025-12-15T18:03:23.563+01:00  INFO 24304 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T18:03:23.568+01:00  INFO 24304 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T18:03:37.940+01:00  INFO 31916 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 25.0.1 with PID 31916 (C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client\target\classes started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:03:37.942+01:00 DEBUG 31916 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:03:37.942+01:00  INFO 31916 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:03:37.969+01:00  INFO 31916 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-15T18:03:37.970+01:00  INFO 31916 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-15T18:03:38.514+01:00  INFO 31916 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-15T18:03:38.521+01:00  INFO 31916 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-15T18:03:38.521+01:00  INFO 31916 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-15T18:03:38.542+01:00  INFO 31916 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 572 ms
+2025-12-15T18:03:38.628+01:00  INFO 31916 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-15T18:03:38.653+01:00  INFO 31916 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T18:03:38.871+01:00  INFO 31916 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:03:38.990+01:00  INFO 31916 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-15T18:03:38.993+01:00  INFO 31916 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.275 seconds (process running for 1.659)
+2025-12-15T18:03:50.301+01:00  INFO 31916 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-15T18:03:50.301+01:00  INFO 31916 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-15T18:03:50.302+01:00  INFO 31916 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-15T18:04:18.509+01:00  INFO 31916 --- [web-client] [http-nio-8080-exec-9] com.auction.web.service.UserFacade       : Login...
+2025-12-15T18:04:43.134+01:00  INFO 31916 --- [web-client] [http-nio-8080-exec-3] com.auction.web.service.UserFacade       : Register...
+2025-12-15T18:04:50.765+01:00  INFO 31916 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-15T18:04:50.768+01:00  INFO 31916 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-15T18:05:12.881+01:00  INFO 9520 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 9520 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:05:12.882+01:00 DEBUG 9520 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:05:12.883+01:00  INFO 9520 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:05:13.617+01:00  INFO 9520 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-15T18:05:13.637+01:00  INFO 9520 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to UserService at localhost:1100
+2025-12-15T18:05:14.041+01:00  INFO 9520 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:05:14.274+01:00  INFO 9520 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.614 seconds (process running for 2.547)
+2025-12-15T18:05:47.599+01:00  INFO 6872 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 6872 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:05:47.600+01:00 DEBUG 6872 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:05:47.601+01:00  INFO 6872 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:05:48.326+01:00  INFO 6872 --- [web-client] [main] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-15T18:05:48.343+01:00  WARN 6872 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:05:48.343+01:00  WARN 6872 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-15T18:05:48.747+01:00  INFO 6872 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:05:48.963+01:00  INFO 6872 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.591 seconds (process running for 2.469)

@@ -13,7 +13,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.rmi.RemoteException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
@@ -53,15 +52,14 @@ public class UserController {
                          @RequestParam(name = "phone_number", required = false) String phoneNumber,
                          RedirectAttributes redirectAttributes) {
         User user = new User();
-        // Split name into firstName and lastName
-        String[] nameParts = name.split(" ", 2);
-        user.setFirstName(nameParts[0]);
-        user.setLastName(nameParts.length > 1 ? nameParts[1] : "");
+        user.setName(name);
         user.setEmail(email);
-        user.setPasswordHash(password); // Will be hashed by the service
+        user.setPassword(password);
         user.setRole(role);
-        user.setPhone(phoneNumber);
+        user.setStatus(status);
+        user.setPhoneNumber(phoneNumber);
         user.setCreatedAt(LocalDateTime.now());
+        user.setUpdatedAt(LocalDateTime.now());
 
         try {
             userFacade.createUser(user);
@@ -123,16 +121,15 @@ public class UserController {
                 return "redirect:/dashboard/users";
             }
 
-            // Split name into firstName and lastName
-            String[] nameParts = name.split(" ", 2);
-            existing.setFirstName(nameParts[0]);
-            existing.setLastName(nameParts.length > 1 ? nameParts[1] : "");
+            existing.setName(name);
             existing.setEmail(email);
             if (password != null && !password.isBlank()) {
-                existing.setPasswordHash(password); // Will be hashed by the service
+                existing.setPassword(password);
             }
             existing.setRole(role);
-            existing.setPhone(phoneNumber);
+            existing.setStatus(status);
+            existing.setPhoneNumber(phoneNumber);
+            existing.setUpdatedAt(LocalDateTime.now());
 
             userFacade.updateUser(existing);
             redirectAttributes.addFlashAttribute("success", "User updated successfully.");
