@@ -23,9 +23,15 @@ import java.util.List;
  */
 public class UserServiceImpl extends UnicastRemoteObject implements UserService {
 
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/doas_db";
+    private static final String DEFAULT_URL =
+            "jdbc:mysql://switchback.proxy.rlwy.net:25777/railway"
+                    + "?allowPublicKeyRetrieval=true"
+                    + "&useSSL=false"
+                    + "&serverTimezone=UTC";
+
     private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "";
+    private static final String DEFAULT_PASSWORD = "VvlXTXPWxpdolaubrqRWDGoMDWTjAeVc";
+
     
     private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
