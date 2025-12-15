@@ -69,11 +69,22 @@
         </nav>
 
         <div class="p-4 border-t border-white/10 bg-blackPearl">
-            <div class="flex items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Admin+User&background=C5A253&color=0D0D0D" alt="Admin" class="w-10 h-10 rounded-full border border-luxuryGold">
+            <div th:if="${session.user == null}" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-luxuryGold bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-user text-luxuryGold"></i>
+                </div>
                 <div>
-                    <p class="text-sm font-semibold text-white">Alexander V.</p>
-                    <p class="text-xs text-luxuryGold">Super Admin</p>
+                    <p class="text-sm font-semibold text-white">Guest</p>
+                    <a th:href="@{/login}" class="text-xs text-luxuryGold hover:text-white transition-colors">Sign In</a>
+                </div>
+            </div>
+            <div th:if="${session.user != null}" class="flex items-center gap-3">
+                <img th:src="'https://ui-avatars.com/api/?name=' + ${session.user.firstName} + '+' + ${session.user.lastName} + '&background=C5A253&color=0D0D0D'" 
+                     th:alt="${session.user.firstName}" 
+                     class="w-10 h-10 rounded-full border border-luxuryGold">
+                <div>
+                    <p class="text-sm font-semibold text-white" th:text="${session.user.firstName + ' ' + session.user.lastName}">User Name</p>
+                    <p class="text-xs text-luxuryGold" th:text="${session.user.role != null ? session.user.role : 'User'}">User</p>
                 </div>
             </div>
         </div>
@@ -97,6 +108,33 @@
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-burgundy rounded-full border border-blackPearl"></span>
                 </button>
+
+                <!-- Sign In / User Name Button -->
+                <div th:if="${session.user == null}" class="flex items-center">
+                    <a th:href="@{/login}" class="bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20 flex items-center gap-2">
+                        <i class="fa-solid fa-sign-in-alt"></i> Sign In
+                    </a>
+                </div>
+                <div th:if="${session.user != null}" class="flex items-center gap-3 relative group">
+                    <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-user-circle text-luxuryGold"></i>
+                        <span class="text-white font-medium" th:text="${session.user.firstName + ' ' + session.user.lastName}">User Name</span>
+                    </div>
+                    <div class="absolute top-full right-0 mt-2 w-48 bg-blackPearl border border-luxuryGold/20 rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                        <div class="p-2">
+                            <div class="px-3 py-2 text-white text-sm border-b border-white/10">
+                                <p class="font-semibold" th:text="${session.user.firstName + ' ' + session.user.lastName}">User Name</p>
+                                <p class="text-xs text-gray-400" th:text="${session.user.email}">user@email.com</p>
+                            </div>
+                            <a th:href="@{/profile}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
+                                <i class="fa-solid fa-user mr-2"></i> Profile
+                            </a>
+                            <a th:href="@{/logout}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
+                                <i class="fa-solid fa-sign-out-alt mr-2"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
                 <button class="hidden md:block bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20">
                     <i class="fa-solid fa-plus mr-2"></i> Create Auction

@@ -15,10 +15,13 @@ public class UserFacade {
 
     private static final Logger LOGGER = Logger.getLogger(UserFacade.class.getName());
 
-    @Autowired
+    @Autowired(required = false)
     private UserService userService;
 
     public List<User> listUsers() throws RemoteException {
+        if (userService == null) {
+            throw new RemoteException("UserService is not available. Please start the user-server.");
+        }
         try {
             LOGGER.info("Fetching all users from User Server");
             return userService.listUsers();
@@ -29,6 +32,9 @@ public class UserFacade {
     }
 
     public User getUserById(int id) throws RemoteException {
+        if (userService == null) {
+            throw new RemoteException("UserService is not available. Please start the user-server.");
+        }
         try {
             LOGGER.info("Fetching user with id: " + id);
             return userService.getUserById(id);

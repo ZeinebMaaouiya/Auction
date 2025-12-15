@@ -37,7 +37,7 @@ public class User implements Serializable {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
-    // getters and setters
+    // Getters & Setters
 
     public Long getId() {
         return id;
