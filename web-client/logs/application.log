@@ -882,3 +882,271 @@ Unconditional classes:
 2025-12-16T00:15:17.619+01:00  INFO 9857 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2025-12-16T00:15:17.620+01:00  INFO 9857 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
 2025-12-16T00:15:36.819+01:00  INFO 9857 --- [web-client] [http-nio-8080-exec-4] com.auction.web.service.UserFacade       : Login...
+2025-12-16T00:19:03.661+01:00  INFO 9857 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 57 class path changes (0 additions, 20 deletions, 37 modifications)
+2025-12-16T00:19:03.672+01:00  INFO 9857 --- [web-client] [Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:19:03.683+01:00  INFO 9857 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:19:03.886+01:00  INFO 9857 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 9857 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:19:03.886+01:00 DEBUG 9857 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:19:03.886+01:00  INFO 9857 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:19:04.601+01:00  INFO 9857 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:19:04.606+01:00  INFO 9857 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-16T00:19:04.607+01:00  INFO 9857 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-16T00:19:04.627+01:00  INFO 9857 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 713 ms
+2025-12-16T00:19:04.755+01:00  INFO 9857 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:19:05.165+01:00  INFO 9857 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:19:05.173+01:00  INFO 9857 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.38 seconds (process running for 407.411)
+2025-12-16T00:19:05.183+01:00  INFO 9857 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   OAuth2ClientWebSecurityAutoConfiguration.OAuth2SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-16T00:19:07.761+01:00  INFO 9857 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:19:07.766+01:00  INFO 9857 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:19:19.563+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 10698 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:19:19.567+01:00 DEBUG 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:19:19.568+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:19:19.645+01:00  INFO 10698 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-16T00:19:19.646+01:00  INFO 10698 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-16T00:19:21.033+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:19:21.051+01:00  INFO 10698 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-16T00:19:21.051+01:00  INFO 10698 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-16T00:19:21.098+01:00  INFO 10698 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1451 ms
+2025-12-16T00:19:21.233+01:00  INFO 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : === OAuth Configuration Status ===
+2025-12-16T00:19:21.233+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ Google OAuth: NOT CONFIGURED
+2025-12-16T00:19:21.233+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable Google OAuth:
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://console.cloud.google.com/
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create OAuth 2.0 credentials
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set redirect URI: http://localhost:8080/login/oauth2/code/google
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ GitHub OAuth: NOT CONFIGURED
+2025-12-16T00:19:21.234+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable GitHub OAuth:
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://github.com/settings/developers
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create a new OAuth App
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set callback URL: http://localhost:8080/login/oauth2/code/github
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET environment variables
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:19:21.235+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : 
+2025-12-16T00:19:21.236+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ OAuth is not configured. Users will see 'OAuth client was not found' errors.
+2025-12-16T00:19:21.236+01:00  WARN 10698 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   See OAUTH_SETUP_GUIDE.md for detailed setup instructions.
+2025-12-16T00:19:26.363+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-16T00:19:26.415+01:00  WARN 10698 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused
+2025-12-16T00:19:26.415+01:00  WARN 10698 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-16T00:19:27.050+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:19:27.352+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:19:27.361+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 8.459 seconds (process running for 9.079)
+2025-12-16T00:19:40.967+01:00  INFO 10698 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 57 class path changes (0 additions, 20 deletions, 37 modifications)
+2025-12-16T00:19:40.978+01:00  INFO 10698 --- [web-client] [Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:19:40.994+01:00  INFO 10698 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:19:41.226+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 10698 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:19:41.227+01:00 DEBUG 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:19:41.227+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:19:41.830+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:19:41.834+01:00  INFO 10698 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-16T00:19:41.835+01:00  INFO 10698 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-16T00:19:41.860+01:00  INFO 10698 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 625 ms
+2025-12-16T00:19:41.975+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:19:42.314+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:19:42.321+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.158 seconds (process running for 24.038)
+2025-12-16T00:19:42.329+01:00  INFO 10698 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   OAuth2ClientWebSecurityAutoConfiguration.OAuth2SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-16T00:19:44.546+01:00  INFO 10698 --- [web-client] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 20 class path changes (20 additions, 0 deletions, 0 modifications)
+2025-12-16T00:19:44.551+01:00  INFO 10698 --- [web-client] [Thread-5] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:19:44.554+01:00  INFO 10698 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:19:44.740+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 10698 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:19:44.740+01:00 DEBUG 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:19:44.740+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:19:45.219+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:19:45.244+01:00  INFO 10698 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 497 ms
+2025-12-16T00:19:45.462+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:19:45.689+01:00  INFO 10698 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:19:45.700+01:00  INFO 10698 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:19:45.701+01:00  INFO 10698 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 1.062 seconds (process running for 27.419)
+2025-12-16T00:19:45.704+01:00  INFO 10698 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:19:45.708+01:00  INFO 10698 --- [web-client] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+    None
+
+
+Negative matches:
+-----------------
+
+   OAuth2ClientWebSecurityAutoConfiguration.OAuth2SecurityFilterChainConfiguration:
+      Did not match:
+         - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' filterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   ServletWebSecurityAutoConfiguration.EnableWebSecurityConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) found beans named springSecurityFilterChain (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-16T00:19:56.722+01:00  INFO 10913 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 10913 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:19:56.724+01:00 DEBUG 10913 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:19:56.727+01:00  INFO 10913 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:19:56.803+01:00  INFO 10913 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-16T00:19:56.803+01:00  INFO 10913 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-16T00:19:58.221+01:00  INFO 10913 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:19:58.240+01:00  INFO 10913 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-16T00:19:58.242+01:00  INFO 10913 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-16T00:19:58.285+01:00  INFO 10913 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1481 ms
+2025-12-16T00:19:58.416+01:00  INFO 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : === OAuth Configuration Status ===
+2025-12-16T00:19:58.417+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ Google OAuth: NOT CONFIGURED
+2025-12-16T00:19:58.418+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable Google OAuth:
+2025-12-16T00:19:58.418+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://console.cloud.google.com/
+2025-12-16T00:19:58.418+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create OAuth 2.0 credentials
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set redirect URI: http://localhost:8080/login/oauth2/code/google
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ GitHub OAuth: NOT CONFIGURED
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable GitHub OAuth:
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://github.com/settings/developers
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create a new OAuth App
+2025-12-16T00:19:58.419+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set callback URL: http://localhost:8080/login/oauth2/code/github
+2025-12-16T00:19:58.420+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET environment variables
+2025-12-16T00:19:58.420+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:19:58.420+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : 
+2025-12-16T00:19:58.420+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ OAuth is not configured. Users will see 'OAuth client was not found' errors.
+2025-12-16T00:19:58.421+01:00  WARN 10913 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   See OAUTH_SETUP_GUIDE.md for detailed setup instructions.
+2025-12-16T00:20:03.540+01:00  INFO 10913 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-16T00:20:03.605+01:00  WARN 10913 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused
+2025-12-16T00:20:03.606+01:00  WARN 10913 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-16T00:20:04.258+01:00  INFO 10913 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:20:04.645+01:00  INFO 10913 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:20:04.654+01:00  INFO 10913 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 8.566 seconds (process running for 9.235)
+2025-12-16T00:20:22.990+01:00  INFO 10913 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-16T00:20:22.991+01:00  INFO 10913 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-16T00:20:22.994+01:00  INFO 10913 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2025-12-16T00:21:20.035+01:00  INFO 10913 --- [web-client] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-16T00:21:20.044+01:00  INFO 10913 --- [web-client] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2025-12-16T00:21:35.955+01:00  INFO 11263 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Starting WebClientApplication using Java 21.0.1 with PID 11263 (/Users/zeinebmaaouiya/git/Auction/web-client/target/classes started by zeinebmaaouiya in /Users/zeinebmaaouiya/git/Auction/web-client)
+2025-12-16T00:21:35.962+01:00 DEBUG 11263 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-16T00:21:35.963+01:00  INFO 11263 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-16T00:21:36.070+01:00  INFO 11263 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-16T00:21:36.071+01:00  INFO 11263 --- [web-client] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-16T00:21:37.525+01:00  INFO 11263 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2025-12-16T00:21:37.545+01:00  INFO 11263 --- [web-client] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-16T00:21:37.546+01:00  INFO 11263 --- [web-client] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.14]
+2025-12-16T00:21:37.593+01:00  INFO 11263 --- [web-client] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1522 ms
+2025-12-16T00:21:37.723+01:00  INFO 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : === OAuth Configuration Status ===
+2025-12-16T00:21:37.723+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ Google OAuth: NOT CONFIGURED
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable Google OAuth:
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://console.cloud.google.com/
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create OAuth 2.0 credentials
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set redirect URI: http://localhost:8080/login/oauth2/code/google
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:21:37.724+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ GitHub OAuth: NOT CONFIGURED
+2025-12-16T00:21:37.725+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   To enable GitHub OAuth:
+2025-12-16T00:21:37.725+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   1. Go to https://github.com/settings/developers
+2025-12-16T00:21:37.725+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   2. Create a new OAuth App
+2025-12-16T00:21:37.725+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   3. Set callback URL: http://localhost:8080/login/oauth2/code/github
+2025-12-16T00:21:37.726+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   4. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET environment variables
+2025-12-16T00:21:37.726+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :      OR update application.properties
+2025-12-16T00:21:37.727+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : 
+2025-12-16T00:21:37.728+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  : ⚠ OAuth is not configured. Users will see 'OAuth client was not found' errors.
+2025-12-16T00:21:37.728+01:00  WARN 11263 --- [web-client] [restartedMain] c.auction.web.config.OAuthConfigChecker  :   See OAUTH_SETUP_GUIDE.md for detailed setup instructions.
+2025-12-16T00:21:42.991+01:00  INFO 11263 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ✓ Connected to AuthService at localhost:2001
+2025-12-16T00:21:43.068+01:00  WARN 11263 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused
+2025-12-16T00:21:43.070+01:00  WARN 11263 --- [web-client] [restartedMain] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-16T00:21:43.732+01:00  INFO 11263 --- [web-client] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-16T00:21:44.022+01:00  INFO 11263 --- [web-client] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2025-12-16T00:21:44.031+01:00  INFO 11263 --- [web-client] [restartedMain] com.auction.web.WebClientApplication     : Started WebClientApplication in 8.749 seconds (process running for 9.398)
+2025-12-16T00:21:59.560+01:00  INFO 11263 --- [web-client] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-16T00:21:59.561+01:00  INFO 11263 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-16T00:21:59.563+01:00  INFO 11263 --- [web-client] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

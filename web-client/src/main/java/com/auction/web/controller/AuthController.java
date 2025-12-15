@@ -31,7 +31,18 @@ public class AuthController {
 
     // === LOGIN PAGE ===
     @GetMapping("/login")
-    public String loginPage(Model model) {
+    public String loginPage(Model model, HttpSession session) {
+        // If user is already logged in, redirect to appropriate page
+        User loggedInUser = (User) session.getAttribute("user");
+        if (loggedInUser != null) {
+            String role = loggedInUser.getRole();
+            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+                return "redirect:/dashboard";
+            } else {
+                return "redirect:/profile";
+            }
+        }
+        
         // Check if OAuth is configured
         boolean googleOAuthEnabled = googleClientId != null && !googleClientId.isEmpty() 
             && !googleClientId.equals("disabled");
@@ -77,7 +88,18 @@ public class AuthController {
 
     // === SIGN UP / REGISTER PAGE ===
     @GetMapping("/register")
-    public String registerPage(Model model) {
+    public String registerPage(Model model, HttpSession session) {
+        // If user is already logged in, redirect to appropriate page
+        User loggedInUser = (User) session.getAttribute("user");
+        if (loggedInUser != null) {
+            String role = loggedInUser.getRole();
+            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+                return "redirect:/dashboard";
+            } else {
+                return "redirect:/profile";
+            }
+        }
+        
         // Check if OAuth is configured
         boolean googleOAuthEnabled = googleClientId != null && !googleClientId.isEmpty() 
             && !googleClientId.equals("disabled");
@@ -130,7 +152,17 @@ public class AuthController {
 
     // === RESET PASSWORD PAGE ===
     @GetMapping("/reset-password")
-    public String resetPasswordPage() {
+    public String resetPasswordPage(HttpSession session) {
+        // If user is already logged in, redirect to appropriate page
+        User loggedInUser = (User) session.getAttribute("user");
+        if (loggedInUser != null) {
+            String role = loggedInUser.getRole();
+            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+                return "redirect:/dashboard";
+            } else {
+                return "redirect:/profile";
+            }
+        }
         return "reset-password";
     }
 

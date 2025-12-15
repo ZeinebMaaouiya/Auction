@@ -45,7 +45,12 @@
           Enthusiast collector of luxury watches and vintage automobiles.
         </div>
       </div>
-      <button class="edit">Edit Profile</button>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a th:href="@{/edit-profile}" class="edit" style="text-decoration: none; display: inline-block;">Edit Profile</a>
+        <a th:href="@{/logout}" class="logout-btn" style="text-decoration: none; display: inline-block;">
+          <span style="margin-right: 6px;">🚪</span>Logout
+        </a>
+      </div>
     </section>
 
     <!-- Tabs -->

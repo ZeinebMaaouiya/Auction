@@ -138,3 +138,4 @@ After configuring credentials:
 - Add `application.properties` to `.gitignore` if it contains secrets
 - Use Spring profiles for different environments (dev, prod)
 
+

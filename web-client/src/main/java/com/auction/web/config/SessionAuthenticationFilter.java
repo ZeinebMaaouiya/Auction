@@ -66,3 +66,4 @@ public class SessionAuthenticationFilter extends OncePerRequestFilter {
     }
 }
 
+
