@@ -6,16 +6,23 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    // Update these values to your local DB
-    // Try to get from system properties, environment variables, or use defaults
-    // Default matches web-client configuration (empty password)
+    // Railway database configuration
+    // Can be overridden via system properties or environment variables
+    private static final String DEFAULT_URL =
+            "jdbc:mysql://switchback.proxy.rlwy.net:25777/railway"
+                    + "?allowPublicKeyRetrieval=true"
+                    + "&useSSL=false"
+                    + "&serverTimezone=UTC";
+    
+    private static final String DEFAULT_USER = "root";
+    private static final String DEFAULT_PASSWORD = "VvlXTXPWxpdolaubrqRWDGoMDWTjAeVc";
+    
     private static final String DB_URL = System.getProperty("db.url", 
-        System.getenv("DB_URL") != null ? System.getenv("DB_URL") : 
-        "jdbc:mysql://localhost:3306/doas_db?useSSL=false&serverTimezone=UTC");
+        System.getenv("DB_URL") != null ? System.getenv("DB_URL") : DEFAULT_URL);
     private static final String DB_USER = System.getProperty("db.user", 
-        System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "root");
+        System.getenv("DB_USER") != null ? System.getenv("DB_USER") : DEFAULT_USER);
     private static final String DB_PASS = System.getProperty("db.pass", 
-        System.getenv("DB_PASS") != null ? System.getenv("DB_PASS") : ""); // Empty password to match web-client
+        System.getenv("DB_PASS") != null ? System.getenv("DB_PASS") : DEFAULT_PASSWORD);
 
     static {
         try {

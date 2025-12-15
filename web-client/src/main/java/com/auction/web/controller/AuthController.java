@@ -4,7 +4,9 @@ import com.auction.commons.models.User;
 import com.auction.web.service.AuthFacade;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,9 +23,23 @@ public class AuthController {
     @Autowired
     private AuthFacade authFacade;
 
+    @Value("${spring.security.oauth2.client.registration.google.client-id:disabled}")
+    private String googleClientId;
+
+    @Value("${spring.security.oauth2.client.registration.github.client-id:disabled}")
+    private String githubClientId;
+
     // === LOGIN PAGE ===
     @GetMapping("/login")
-    public String loginPage() {
+    public String loginPage(Model model) {
+        // Check if OAuth is configured
+        boolean googleOAuthEnabled = googleClientId != null && !googleClientId.isEmpty() 
+            && !googleClientId.equals("disabled");
+        boolean githubOAuthEnabled = githubClientId != null && !githubClientId.isEmpty()
+            && !githubClientId.equals("disabled");
+        
+        model.addAttribute("googleOAuthEnabled", googleOAuthEnabled);
+        model.addAttribute("githubOAuthEnabled", githubOAuthEnabled);
         return "signIn";
     }
 
@@ -61,7 +77,15 @@ public class AuthController {
 
     // === SIGN UP / REGISTER PAGE ===
     @GetMapping("/register")
-    public String registerPage() {
+    public String registerPage(Model model) {
+        // Check if OAuth is configured
+        boolean googleOAuthEnabled = googleClientId != null && !googleClientId.isEmpty() 
+            && !googleClientId.equals("disabled");
+        boolean githubOAuthEnabled = githubClientId != null && !githubClientId.isEmpty()
+            && !githubClientId.equals("disabled");
+        
+        model.addAttribute("googleOAuthEnabled", googleOAuthEnabled);
+        model.addAttribute("githubOAuthEnabled", githubOAuthEnabled);
         return "signUp";
     }
 
@@ -85,6 +109,7 @@ public class AuthController {
         user.setPhoneNumber(phone);
         user.setPassword(password); // Will be hashed by AuthServiceImpl
         user.setRole("bidder");
+        user.setStatus("active"); // Set default status
 
         try {
             boolean success = authFacade.register(user);
