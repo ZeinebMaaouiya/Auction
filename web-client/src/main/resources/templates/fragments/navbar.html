@@ -1,0 +1,19 @@
+<nav th:fragment="navbar" class="navbar">
+    <div class="nav-content">
+        <div class="logo">
+            <img th:src="@{/assets/images/Logo.svg}" alt="Logo">
+        </div>
+        <div class="nav-routes">
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/marketplace">Marketplace</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="/login" class="btn-login">Login</a>
+                <a href="/register" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</nav>
