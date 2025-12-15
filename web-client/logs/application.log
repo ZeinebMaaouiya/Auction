@@ -597,3 +597,14 @@ Unconditional classes:
 2025-12-15T18:05:48.343+01:00  WARN 6872 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
 2025-12-15T18:05:48.747+01:00  INFO 6872 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
 2025-12-15T18:05:48.963+01:00  INFO 6872 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.591 seconds (process running for 2.469)
+2025-12-15T18:14:23.038+01:00  INFO 35484 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Starting WebClientApplicationTests using Java 23.0.2 with PID 35484 (started by ULTRAPC in C:\Users\ULTRAPC\Desktop\DistributedAuctionSystem\web-client)
+2025-12-15T18:14:23.039+01:00 DEBUG 35484 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Running with Spring Boot v4.0.0, Spring v7.0.1
+2025-12-15T18:14:23.040+01:00  INFO 35484 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-12-15T18:14:23.730+01:00  WARN 35484 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to AuthService at localhost:2001 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:14:23.730+01:00  WARN 35484 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but AuthService features will be unavailable. Start auth-server to enable.
+2025-12-15T18:14:23.772+01:00  WARN 35484 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Failed to connect to UserService at localhost:1100 - Connection refused to host: localhost; nested exception is: 
+	java.net.ConnectException: Connection refused: connect
+2025-12-15T18:14:23.773+01:00  WARN 35484 --- [web-client] [main] com.auction.web.config.RmiConfig         : ⚠ Web-client will start but UserService features will be unavailable. Start user-server to enable.
+2025-12-15T18:14:24.166+01:00  INFO 35484 --- [web-client] [main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2025-12-15T18:14:24.367+01:00  INFO 35484 --- [web-client] [main] c.auction.web.WebClientApplicationTests  : Started WebClientApplicationTests in 1.548 seconds (process running for 2.45)
