@@ -26,19 +26,26 @@
             <p>sign in to your luxury auction account</p>
         </div>
         <div class="form-section">
-            <form action="">
+            <form action="/login" method="post" th:action="@{/login}">
+                <div th:if="${error}" class="error-message" style="color: red; margin-bottom: 10px;" th:text="${error}"></div>
+                <div th:if="${param.error}" class="error-message" style="color: red; margin-bottom: 10px;">
+                    <span th:if="${param.error[0] == 'oauth_401_invalid_credentials'}">OAuth Error: Invalid credentials. Please check your Google OAuth configuration.</span>
+                    <span th:if="${param.error[0] == 'oauth_redirect_uri_mismatch'}">OAuth Error: Redirect URI mismatch. Please check your Google OAuth redirect URI configuration.</span>
+                    <span th:if="${param.error[0] == 'oauth_error'}">OAuth authentication failed. Please try again.</span>
+                </div>
+                <div th:if="${success}" class="success-message" style="color: green; margin-bottom: 10px;" th:text="${success}"></div>
                 <div>
-                    <label >Email Adress</label>
+                    <label>Email Address</label>
                     <div class="input-container">
                         <i class="fa-light fa-envelope"></i>
-                        <input type="email" name="" placeholder="you@exemple.com">
+                        <input type="email" name="email" placeholder="you@exemple.com" required>
                     </div>
                 </div>
-                <div >
-                    <label >password</label>
+                <div>
+                    <label>Password</label>
                     <div class="input-container">
                         <i class="fa-light fa-lock"></i>
-                        <input type="password" name="" placeholder="********">
+                        <input type="password" name="password" placeholder="********" required>
                         <!-- <i class="d fa-thin fa-eye"></i> -->
                     </div>
                 </div>
@@ -56,14 +63,18 @@
                     <p>or continue with</p>
                 </div>
                 <div class="button">
-                    <button type="button"> 
-                        <i class="fa-brands fa-google"></i>
-                        Google
-                    </button>
-                    <button type="button">
-                        <i class="fa-brands fa-github"></i>
-                        GitHub
-                    </button>
+                    <a href="/oauth2/authorization/google" style="text-decoration: none;">
+                        <button type="button"> 
+                            <i class="fa-brands fa-google"></i>
+                            Google
+                        </button>
+                    </a>
+                    <a href="/oauth2/authorization/github" style="text-decoration: none;">
+                        <button type="button">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </button>
+                    </a>
                 </div>
                 <div class="button">
                     <p>don't have an account? <a href="/register">Sign up</a></p>
