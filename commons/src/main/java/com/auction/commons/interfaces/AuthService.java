@@ -26,3 +26,5 @@ public interface AuthService extends Remote {
     User getUserByEmail(String email) throws RemoteException;
 }
 
+
+
