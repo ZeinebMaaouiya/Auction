@@ -13,19 +13,17 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * RMI-based implementation that persists users in a relational database.
- * Defaults are compatible with the web-client MySQL config but can be
- * overridden via environment variables:
- *  - DB_URL (default: jdbc:mysql://localhost:3306/doas_db)
- *  - DB_USER (default: root)
- *  - DB_PASSWORD (default: "")
- */
-public class UserServiceImpl extends UnicastRemoteObject implements UserService {
 
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/doas_db";
+public class UserServiceImpl extends UnicastRemoteObject implements UserService {
+    // Railway database configuration
+    // Can be overridden via system properties or environment variables
+    private static final String DEFAULT_URL =
+            "jdbc:mysql://switchback.proxy.rlwy.net:25777/railway"
+                    + "?allowPublicKeyRetrieval=true"
+                    + "&useSSL=false"
+                    + "&serverTimezone=UTC";
     private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "";
+    private static final String DEFAULT_PASSWORD = "VvlXTXPWxpdolaubrqRWDGoMDWTjAeVc";
     
     private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
