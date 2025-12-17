@@ -12,6 +12,9 @@ public class AuthServer {
 
     public static void main(String[] args) {
         try {
+            // Set RMI hostname to localhost to ensure clients connect correctly
+            System.setProperty("java.rmi.server.hostname", "localhost");
+            
             // try to create registry; if exists, get it
             Registry registry;
             try {

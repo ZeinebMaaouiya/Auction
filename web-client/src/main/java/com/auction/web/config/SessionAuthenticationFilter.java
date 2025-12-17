@@ -1,6 +1,7 @@
 package com.auction.web.config;
 
 import com.auction.commons.models.User;
+import com.auction.web.util.RoleUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,14 +41,9 @@ public class SessionAuthenticationFilter extends OncePerRequestFilter {
             if (user != null) {
                 // Create authorities based on user role
                 Collection<GrantedAuthority> authorities = new ArrayList<>();
-                String role = user.getRole();
-                if (role != null) {
-                    if (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin")) {
-                        authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
-                        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
-                    } else {
-                        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
-                    }
+                if (RoleUtils.isAdmin(user)) {
+                    authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+                    authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 } else {
                     authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 }

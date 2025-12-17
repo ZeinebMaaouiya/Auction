@@ -1,4 +1,6 @@
 package com.auction.web.controller.Dashboard;
+
+import com.auction.web.util.RoleUtils;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,11 +14,11 @@ public class DashboardController {
     public String index(HttpSession session, RedirectAttributes redirectAttributes) {
         // Double-check: Only admins can access dashboard
         String userRole = (String) session.getAttribute("userRole");
-        if (userRole == null || (!userRole.equalsIgnoreCase("ADMIN") && !userRole.equalsIgnoreCase("admin"))) {
+        if (!RoleUtils.isAdmin(userRole)) {
             redirectAttributes.addFlashAttribute("error", "Access denied. Dashboard is only available for administrators.");
             return "redirect:/profile";
         }
-        return "/dashboard/index";
+        return "dashboard/index";
     }
 
     @GetMapping("/profile")
