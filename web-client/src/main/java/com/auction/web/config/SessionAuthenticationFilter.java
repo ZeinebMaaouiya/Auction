@@ -29,6 +29,12 @@ public class SessionAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         
+        String uri = request.getRequestURI();
+        if (uri.startsWith("/login") || uri.startsWith("/signin") || uri.startsWith("/register") || uri.startsWith("/reset-password")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+        
         HttpSession session = request.getSession(false);
         
         // Check if user is already authenticated by Spring Security

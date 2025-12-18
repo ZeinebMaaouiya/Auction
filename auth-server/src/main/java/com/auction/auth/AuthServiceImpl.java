@@ -3,16 +3,16 @@ package com.auction.auth;
 import com.auction.auth.utils.DBConnection;
 import com.auction.commons.interfaces.AuthService;
 import com.auction.commons.models.User;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.security.MessageDigest;
 import java.sql.*;
 import java.time.LocalDateTime;
 
 /**
- * Simple AuthServiceImpl using JDBC.
- * Password hashing uses SHA-256 (for demo). Replace with BCrypt in production.
+ * AuthServiceImpl using JDBC and BCrypt.
  */
 public class AuthServiceImpl extends UnicastRemoteObject implements AuthService {
 
@@ -20,9 +20,12 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
 
     // Table and column names are aligned with commons User entity (`user` table).
     private static final String TABLE = "user";
+    
+    private final PasswordEncoder passwordEncoder;
 
     public AuthServiceImpl() throws RemoteException {
         super();
+        this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
     @Override
@@ -35,7 +38,10 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
         String email = user.getEmail().toLowerCase().trim();
         String role = user.getRole() != null ? user.getRole() : "bidder";
         String status = user.getStatus() != null ? user.getStatus() : "active";
-        String passwordHash = hash(user.getPassword());
+        
+        // Use BCrypt for hashing
+        String passwordHash = passwordEncoder.encode(user.getPassword());
+        
         LocalDateTime now = LocalDateTime.now();
 
         String checkSql = "SELECT id FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
@@ -86,7 +92,9 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         String storedHash = rs.getString("password");
-                        if (storedHash != null && storedHash.equals(hash(password))) {
+                        
+                        // Use BCrypt to verify password
+                        if (storedHash != null && passwordEncoder.matches(password, storedHash)) {
                             User u = new User();
                             u.setId(rs.getLong("id"));
                             u.setName(rs.getString("name"));
@@ -159,19 +167,7 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
         }
     }
 
-    // SHA-256 hash function
-    private static String hash(String input) {
-        if (input == null) return null;
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] bytes = md.digest(input.getBytes("UTF-8"));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : bytes) sb.append(String.format("%02x", b));
-            return sb.toString();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
+
 
     private static boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();

@@ -63,13 +63,13 @@
                     <p>or continue with</p>
                 </div>
                 <div class="button">
-                    <a href="/oauth2/authorization/google" style="text-decoration: none;">
+                    <a href="/oauth2/authorization/google" style="text-decoration: none;" th:if="${googleOAuthEnabled}">
                         <button type="button"> 
                             <i class="fa-brands fa-google"></i>
                             Google
                         </button>
                     </a>
-                    <a href="/oauth2/authorization/github" style="text-decoration: none;">
+                    <a href="/oauth2/authorization/github" style="text-decoration: none;" th:if="${githubOAuthEnabled}">
                         <button type="button">
                             <i class="fa-brands fa-github"></i>
                             GitHub

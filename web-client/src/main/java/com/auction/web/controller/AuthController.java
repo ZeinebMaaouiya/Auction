@@ -31,19 +31,9 @@ public class AuthController {
     private String githubClientId;
 
     // === LOGIN PAGE ===
-    @GetMapping("/login")
+    @GetMapping({"/login", "/signin"})
     public String loginPage(Model model, HttpSession session) {
-        // If user is already logged in, redirect to appropriate page
-        User loggedInUser = (User) session.getAttribute("user");
-        if (loggedInUser != null) {
-            if (RoleUtils.isAdmin(loggedInUser)) {
-                return "redirect:/dashboard";
-            } else {
-                return "redirect:/profile";
-            }
-        }
         
-        // Check if OAuth is configured
         boolean googleOAuthEnabled = googleClientId != null && !googleClientId.isEmpty() 
             && !googleClientId.equals("disabled");
         boolean githubOAuthEnabled = githubClientId != null && !githubClientId.isEmpty()

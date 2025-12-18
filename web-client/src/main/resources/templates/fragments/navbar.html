@@ -10,9 +10,24 @@
                 <li><a href="/about">About</a></li>
                 <li><a href="/contact">Contact</a></li>
             </ul>
-            <div class="auth-buttons">
+            <div class="auth-buttons" th:if="${session.user == null}">
                 <a href="/login" class="btn-login">Login</a>
                 <a href="/register" class="btn-signup">Sign Up</a>
+            </div>
+            
+            <div class="user-menu-container" th:if="${session.user != null}">
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                         <img th:src="'https://ui-avatars.com/api/?name=' + ${session.user.name} + '&background=C5A253&color=0D0D0D'" alt="Profile" class="user-avatar">
+                         <span class="user-name" th:text="${session.user.name}">User</span>
+                         <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="/profile">Profile</a>
+                        <a href="/dashboard" th:if="${#strings.equalsIgnoreCase(session.user.role, 'admin')}">Dashboard</a>
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
