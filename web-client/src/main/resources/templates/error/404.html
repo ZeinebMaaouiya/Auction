@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found</title>
+  <link rel="stylesheet" th:href="@{/styles/global.css}" />
+  <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
+  <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+  <style>
+    .error-container { max-width: 900px; margin: 40px auto; padding: 40px; text-align: center; }
+    .error-title { font-family: "Prata", serif; font-size: 36px; margin-bottom: 10px; }
+    .error-subtitle { color: #666; margin-bottom: 20px; }
+    .error-actions a { display: inline-block; margin: 8px; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+    .btn-primary { background: var(--primary-color); color: #000; }
+    .btn-outline { border: 1px solid #ccc; color: #333; }
+  </style>
+</head>
+<body>
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+  <main class="error-container">
+    <h1 class="error-title">404 — Page Not Found</h1>
+    <p class="error-subtitle">The page you are looking for doesn’t exist or was moved.</p>
+    <div class="error-actions">
+      <a href="/" class="btn-primary">Go to Home</a>
+      <a href="/profile" class="btn-outline">Go to Profile</a>
+    </div>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

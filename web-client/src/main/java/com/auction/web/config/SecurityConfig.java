@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .requestMatchers("/styles/**", "/assets/**", "/js/**", "/static/**", "/css/**", "/images/**").permitAll()
                 
                 // Public pages
-                .requestMatchers("/marketplace", "/about", "/contact", "/contact/**").permitAll()
+                .requestMatchers("/marketplace", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
                 
                 // OAuth2 callback endpoints
                 .requestMatchers("/login/oauth2/**", "/oauth2/**").permitAll()
@@ -53,7 +53,7 @@ public class SecurityConfig {
                 .requestMatchers("/dashboard/**").hasRole("ADMIN")
                 
                 // Profile routes - require authentication
-                .requestMatchers("/profile", "/edit-profile").hasAnyRole("ADMIN", "USER", "BIDDER")
+                .requestMatchers("/profile/**").hasAnyRole("ADMIN", "USER", "BIDDER")
                 
                 // All other requests require authentication
                 .anyRequest().authenticated()
@@ -69,6 +69,8 @@ public class SecurityConfig {
             .successHandler(oAuth2SuccessHandler)
             .failureHandler(oAuth2FailureHandler)
         );
+        
+        
         
         http
             // Custom access denied handler

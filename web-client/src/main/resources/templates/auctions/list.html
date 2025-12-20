@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${pageTitle ?: 'All Auctions'}">Auctions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Auction System</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/auctions}">All Auctions</a>
+            <a class="nav-link" th:href="@{/auctions/active}">Active</a>
+            <a class="nav-link" th:href="@{/auctions/create}">Create Auction</a>
+            <span th:if="${loggedInUser != null}" class="nav-link">
+                    Welcome, <span th:text="${loggedInUser.name}">User</span>
+                </span>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <!-- Messages -->
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}">Success message</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+        <span th:text="${error}">Error message</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form th:action="@{/auctions}" method="get" class="d-flex">
+                <input type="text" name="search" class="form-control me-2"
+                       placeholder="Search auctions..." th:value="${searchQuery}">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auctions Grid -->
+    <div class="row">
+        <div th:each="auction : ${auctions}" class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img th:if="${auction.cover}" th:src="${auction.cover}"
+                     class="card-img-top" alt="Auction cover" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${auction.title}">Auction Title</h5>
+                    <p class="card-text text-muted small" th:text="${auction.description ?: 'No description'}">
+                        Auction description
+                    </p>
+                    <div class="mb-2">
+                        <span class="badge bg-primary" th:text="${auction.category}">Category</span>
+                        <!-- FIXED: Direct method call -->
+                        <span th:if="${auction.endTime != null && auction.endTime.isAfter(T(java.time.LocalDateTime).now())}"
+                              class="badge bg-success ms-1">Active</span>
+                        <span th:if="${auction.endTime != null && auction.endTime.isBefore(T(java.time.LocalDateTime).now())}"
+                              class="badge bg-secondary ms-1">Ended</span>
+                    </div>
+                    <p class="card-text">
+                        <strong>Current Price:</strong> $<span th:text="${#numbers.formatDecimal(auction.currentPrice, 1, 2)}">0.00</span>
+                    </p>
+                    <p class="card-text text-muted small">
+                            <span th:if="${auction.endTime != null}">
+                                Ends: <span th:text="${#temporals.format(auction.endTime, 'MMM dd, HH:mm')}">Date</span>
+                            </span>
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/auctions/{id}(id=${auction.id})}"
+                       class="btn btn-outline-primary btn-sm">View Details</a>
+                    <span th:if="${loggedInUser != null && loggedInUser.role == 'admin'}">
+                            <a th:href="@{/auctions/{id}/edit(id=${auction.id})}"
+                               class="btn btn-outline-warning btn-sm ms-1">Edit</a>
+                        </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${#lists.isEmpty(auctions)}" class="text-center py-5">
+        <h4>No auctions found</h4>
+        <p th:if="${searchQuery}">No results for "<span th:text="${searchQuery}"></span>"</p>
+        <a th:href="@{/auctions/create}" class="btn btn-primary">Create Your First Auction</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

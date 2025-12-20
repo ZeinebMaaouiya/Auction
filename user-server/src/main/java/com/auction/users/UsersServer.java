@@ -27,6 +27,17 @@ public class UsersServer {
             System.out.println("✓ UserService registered and ready for remote calls");
             System.out.println("✓ User Server started successfully on port " + RMI_PORT);
 
+            // Keep server running
+            System.out.println("User server is running. Press Ctrl+C to stop.");
+            Object keepAlive = new Object();
+            synchronized (keepAlive) {
+                try {
+                    keepAlive.wait(); // Keep server running indefinitely
+                } catch (InterruptedException e) {
+                    System.out.println("Server interrupted, shutting down...");
+                }
+            }
+
         } catch (RemoteException e) {
             System.out.println("✗ Failed to start User Server: " + e.getMessage());
             e.printStackTrace();
