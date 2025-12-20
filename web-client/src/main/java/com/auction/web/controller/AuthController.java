@@ -56,6 +56,7 @@ public class AuthController {
                         RedirectAttributes redirectAttributes) {
         try {
             User user = authFacade.login(email, password);
+            LOGGER.severe("Returned user: " + user);
             if (user != null) {
                 session.setAttribute("user", user);
                 session.setAttribute("userId", user.getId());

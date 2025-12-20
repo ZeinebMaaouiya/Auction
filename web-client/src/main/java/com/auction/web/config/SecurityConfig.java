@@ -37,14 +37,14 @@ public class SecurityConfig {
             
             .authorizeHttpRequests(auth -> auth
                 // Public pages - allow everyone
-                .requestMatchers("/", "/login", "/register", "/reset-password").permitAll()
+                .requestMatchers("/login", "/register", "/reset-password").permitAll()
                 .requestMatchers("/login/**", "/register/**", "/reset-password/**").permitAll()
                 
                 // Static resources - allow everyone
                 .requestMatchers("/styles/**", "/assets/**", "/js/**", "/static/**", "/css/**", "/images/**").permitAll()
                 
                 // Public pages
-                .requestMatchers("/marketplace", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
+                .requestMatchers("/", "/marketplace", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
                 
                 // OAuth2 callback endpoints
                 .requestMatchers("/login/oauth2/**", "/oauth2/**").permitAll()
