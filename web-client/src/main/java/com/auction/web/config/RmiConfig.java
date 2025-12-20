@@ -1,5 +1,6 @@
 package com.auction.web.config;
 
+import com.auction.commons.interfaces.AuctionService;
 import com.auction.commons.interfaces.AuthService;
 import com.auction.commons.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Value;
@@ -59,6 +60,21 @@ public class RmiConfig {
         } catch (RemoteException | NotBoundException e) {
             LOGGER.warning("⚠ Failed to connect to AuthService at " + authHost + ":" + authPort + " - " + e.getMessage());
             LOGGER.warning("⚠ Web-client will start but AuthService features will be unavailable. Start auth-server to enable.");
+            // Return null - AuthFacade will need to handle null checks
+            return null;
+        }
+    }
+
+    @Bean
+    public AuctionService auctionService() {
+        try {
+            Registry registry = LocateRegistry.getRegistry(auctionHost, auctionPort);
+            AuctionService service = (AuctionService) registry.lookup("AuctionService");
+            LOGGER.info("✓ Connected to AuctionService at " + auctionHost + ":" + auctionPort);
+            return service;
+        } catch (RemoteException | NotBoundException e) {
+            LOGGER.warning("⚠ Failed to connect to AuctionService at " + auctionHost + ":" + auctionPort + " - " + e.getMessage());
+            LOGGER.warning("⚠ Web-client will start but AuctionService features will be unavailable. Start auth-server to enable.");
             // Return null - AuthFacade will need to handle null checks
             return null;
         }

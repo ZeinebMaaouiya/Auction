@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .requestMatchers("/styles/**", "/assets/**", "/js/**", "/static/**", "/css/**", "/images/**").permitAll()
                 
                 // Public pages
-                .requestMatchers("/marketplace", "/about", "/contact", "/contact/**").permitAll()
+                .requestMatchers("/marketplace", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
                 
                 // OAuth2 callback endpoints
                 .requestMatchers("/login/oauth2/**", "/oauth2/**").permitAll()
