@@ -54,7 +54,7 @@ public class AuthFacade {
         }
     }
 
-    public boolean requestPasswordReset(String email) throws RemoteException {
+    public String requestPasswordReset(String email) throws RemoteException {
         if (authService == null) {
             throw new RemoteException("AuthService is not available. Please start the auth-server.");
         }
@@ -63,6 +63,19 @@ public class AuthFacade {
             return authService.requestPasswordReset(email);
         } catch (Exception e) {
             LOGGER.severe("Error listing authentication: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public boolean resetPassword(String token, String newPassword) throws RemoteException {
+        if (authService == null) {
+            throw new RemoteException("AuthService is not available. Please start the auth-server.");
+        }
+        try {
+            LOGGER.info("Resetting password with token...");
+            return authService.resetPassword(token, newPassword);
+        } catch (Exception e) {
+            LOGGER.severe("Error resetting password: " + e.getMessage());
             throw e;
         }
     }

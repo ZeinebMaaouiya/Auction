@@ -16,9 +16,15 @@ public interface AuthService extends Remote {
     User login(String email, String password) throws RemoteException;
 
     /**
-     * Request password reset (sends email in real life). Here returns true if email exists.
+     * Request password reset. Returns the reset token if email exists, null otherwise.
+     * The token should be sent to the user via email.
      */
-    boolean requestPasswordReset(String email) throws RemoteException;
+    String requestPasswordReset(String email) throws RemoteException;
+
+    /**
+     * Reset password using a token. Returns true if successful, false if token is invalid or expired.
+     */
+    boolean resetPassword(String token, String newPassword) throws RemoteException;
 
     /**
      * Fetch user by email (for internal use, or client can use).

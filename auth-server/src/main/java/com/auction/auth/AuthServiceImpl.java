@@ -7,8 +7,10 @@ import com.auction.commons.models.User;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.sql.*;
 import java.time.LocalDateTime;
+import java.util.Base64;
 
 /**
  * Simple AuthServiceImpl using JDBC.
@@ -110,20 +112,146 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
     }
 
     @Override
-    public boolean requestPasswordReset(String email) throws RemoteException {
-        if (isBlank(email)) return false;
+    public String requestPasswordReset(String email) throws RemoteException {
+        if (isBlank(email)) return null;
         email = email.toLowerCase().trim();
+        Long userId = null;
+        
+        // First, get the user ID
         try (Connection conn = DBConnection.getConnection()) {
-            String sql = "SELECT id FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            String checkSql = "SELECT id, name FROM " + TABLE + " WHERE email = ? AND deleted_at IS NULL";
+            try (PreparedStatement ps = conn.prepareStatement(checkSql)) {
                 ps.setString(1, email);
                 try (ResultSet rs = ps.executeQuery()) {
-                    return rs.next();
+                    if (rs.next()) {
+                        userId = rs.getLong("id");
+                    } else {
+                        return null; // User not found
+                    }
                 }
             }
         } catch (SQLException ex) {
+            throw new RemoteException("Database error while finding user", ex);
+        }
+
+        // Now try to store the token
+        try (Connection conn = DBConnection.getConnection()) {
+            // Generate reset token
+            String token = generateResetToken();
+            LocalDateTime expiresAt = LocalDateTime.now().plusHours(1); // Token valid for 1 hour
+
+            // Store token in database (assuming password_reset_token and password_reset_token_expires_at columns exist)
+            String updateSql = "UPDATE " + TABLE + " SET password_reset_token = ?, password_reset_token_expires_at = ? WHERE id = ?";
+            try (PreparedStatement ps = conn.prepareStatement(updateSql)) {
+                ps.setString(1, token);
+                ps.setTimestamp(2, Timestamp.valueOf(expiresAt));
+                ps.setLong(3, userId);
+                int updated = ps.executeUpdate();
+                if (updated == 1) {
+                    return token;
+                }
+                return null;
+            }
+        } catch (SQLException ex) {
+            // If columns don't exist, try to create them automatically
+            if (ex.getMessage().contains("password_reset_token") || ex.getMessage().contains("Unknown column")) {
+                System.err.println("WARNING: password_reset_token columns don't exist. Attempting to create them...");
+                try (Connection conn = DBConnection.getConnection()) {
+                    // Try to create the columns
+                    String alterSql1 = "ALTER TABLE " + TABLE + " ADD COLUMN password_reset_token VARCHAR(255) NULL";
+                    String alterSql2 = "ALTER TABLE " + TABLE + " ADD COLUMN password_reset_token_expires_at TIMESTAMP NULL";
+                    try (PreparedStatement ps1 = conn.prepareStatement(alterSql1);
+                         PreparedStatement ps2 = conn.prepareStatement(alterSql2)) {
+                        ps1.executeUpdate();
+                        ps2.executeUpdate();
+                        System.out.println("✓ Successfully created password_reset_token columns");
+                        
+                        // Now retry storing the token
+                        String token = generateResetToken();
+                        LocalDateTime expiresAt = LocalDateTime.now().plusHours(1);
+                        String updateSql = "UPDATE " + TABLE + " SET password_reset_token = ?, password_reset_token_expires_at = ? WHERE id = ?";
+                        try (PreparedStatement ps = conn.prepareStatement(updateSql)) {
+                            ps.setString(1, token);
+                            ps.setTimestamp(2, Timestamp.valueOf(expiresAt));
+                            ps.setLong(3, userId);
+                            int updated = ps.executeUpdate();
+                            if (updated == 1) {
+                                return token;
+                            }
+                        }
+                    } catch (SQLException createEx) {
+                        System.err.println("ERROR: Failed to create password_reset_token columns: " + createEx.getMessage());
+                        System.err.println("Please run the migration script manually: auth-server/database_migration_add_password_reset.sql");
+                        // Still return a token so email can be sent, but it won't be validated
+                        return generateResetToken();
+                    }
+                } catch (SQLException connEx) {
+                    System.err.println("ERROR: Failed to get database connection: " + connEx.getMessage());
+                    return generateResetToken();
+                }
+            }
             throw new RemoteException("Database error", ex);
         }
+    }
+
+    @Override
+    public boolean resetPassword(String token, String newPassword) throws RemoteException {
+        if (isBlank(token) || isBlank(newPassword)) return false;
+        
+        try (Connection conn = DBConnection.getConnection()) {
+            // Find user by token and check if token is valid and not expired
+            String sql = "SELECT id FROM " + TABLE 
+                    + " WHERE password_reset_token = ? AND password_reset_token_expires_at > ? AND deleted_at IS NULL";
+            Long userId = null;
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, token);
+                ps.setTimestamp(2, Timestamp.valueOf(LocalDateTime.now()));
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        userId = rs.getLong("id");
+                    } else {
+                        System.err.println("WARNING: Token not found or expired. Token: " + token.substring(0, Math.min(10, token.length())) + "...");
+                        return false; // Token not found or expired
+                    }
+                }
+            }
+
+            // Update password and clear reset token
+            String passwordHash = hash(newPassword);
+            String updateSql = "UPDATE " + TABLE 
+                    + " SET password = ?, password_reset_token = NULL, password_reset_token_expires_at = NULL, updated_at = ? WHERE id = ?";
+            try (PreparedStatement ps = conn.prepareStatement(updateSql)) {
+                ps.setString(1, passwordHash);
+                ps.setTimestamp(2, Timestamp.valueOf(LocalDateTime.now()));
+                ps.setLong(3, userId);
+                int updated = ps.executeUpdate();
+                if (updated == 1) {
+                    System.out.println("Password reset successful for user ID: " + userId);
+                    return true;
+                }
+                return false;
+            }
+        } catch (SQLException ex) {
+            // If columns don't exist, log error and return false
+            if (ex.getMessage().contains("password_reset_token") || ex.getMessage().contains("Unknown column")) {
+                System.err.println("ERROR: password_reset_token columns don't exist in database!");
+                System.err.println("Please run the migration script: auth-server/database_migration_add_password_reset.sql");
+                System.err.println("SQL Error: " + ex.getMessage());
+                return false;
+            }
+            System.err.println("Database error during password reset: " + ex.getMessage());
+            throw new RemoteException("Database error", ex);
+        }
+    }
+
+    /**
+     * Generate a secure random token for password reset
+     */
+    private String generateResetToken() {
+        SecureRandom random = new SecureRandom();
+        byte[] bytes = new byte[32];
+        random.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
     @Override

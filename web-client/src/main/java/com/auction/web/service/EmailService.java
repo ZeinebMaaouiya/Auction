@@ -5,9 +5,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
+import java.util.logging.Logger;
 
 @Service
 public class EmailService {
+    
+    private static final Logger LOGGER = Logger.getLogger(EmailService.class.getName());
     
     @Autowired
     private JavaMailSender mailSender;
@@ -19,12 +22,21 @@ public class EmailService {
     private String supportEmail;
 
     public void sendEmail(String to, String subject, String body) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(fromEmail);
-        message.setTo(to);
-        message.setSubject(subject);
-        message.setText(body);
-        mailSender.send(message);
+        try {
+            LOGGER.info("Attempting to send email to: " + to);
+            LOGGER.info("From email: " + fromEmail);
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(fromEmail);
+            message.setTo(to);
+            message.setSubject(subject);
+            message.setText(body);
+            mailSender.send(message);
+            LOGGER.info("Email sent successfully to: " + to);
+        } catch (Exception e) {
+            LOGGER.severe("Failed to send email to " + to + ": " + e.getMessage());
+            e.printStackTrace();
+            throw e; // Re-throw to let caller handle
+        }
     }
     
     public void sendContactFormEmail(String firstName, String lastName, String email, 
@@ -66,6 +78,27 @@ public class EmailService {
             "Best regards,\n" +
             "AuctionHub Support Team",
             firstName, subject
+        );
+    }
+    
+    public void sendPasswordResetEmail(String to, String name, String resetToken) {
+        String subject = "Password Reset Request - AuctionHub";
+        String resetUrl = "http://localhost:8080/reset-password?token=" + resetToken;
+        String body = buildPasswordResetEmailBody(name, resetUrl);
+        sendEmail(to, subject, body);
+    }
+    
+    private String buildPasswordResetEmailBody(String name, String resetUrl) {
+        return String.format(
+            "Dear %s,\n\n" +
+            "You have requested to reset your password for your AuctionHub account.\n\n" +
+            "Click the link below to reset your password:\n" +
+            "%s\n\n" +
+            "This link will expire in 1 hour.\n\n" +
+            "If you did not request a password reset, please ignore this email.\n\n" +
+            "Best regards,\n" +
+            "AuctionHub Support Team",
+            name != null ? name : "User", resetUrl
         );
     }
 }
