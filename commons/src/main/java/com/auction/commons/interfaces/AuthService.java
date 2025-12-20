@@ -24,6 +24,11 @@ public interface AuthService extends Remote {
      * Fetch user by email (for internal use, or client can use).
      */
     User getUserByEmail(String email) throws RemoteException;
+
+    /**
+     * Update password for a user by email. Returns true if updated successfully.
+     */
+    boolean updatePassword(String email, String newPassword) throws RemoteException;
 }
 
 

@@ -167,7 +167,32 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
         }
     }
 
+    @Override
+    public boolean updatePassword(String email, String newPassword) throws RemoteException {
+        if (isBlank(email)) {
+            throw new RemoteException("Email cannot be null or empty");
+        }
+        if (isBlank(newPassword)) {
+            throw new RemoteException("Password cannot be null or empty");
+        }
 
+        email = email.toLowerCase().trim();
+        String passwordHash = passwordEncoder.encode(newPassword);
+        LocalDateTime now = LocalDateTime.now();
+
+        try (Connection conn = DBConnection.getConnection()) {
+            String sql = "UPDATE " + TABLE + " SET password = ?, updated_at = ? WHERE email = ? AND deleted_at IS NULL";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, passwordHash);
+                ps.setTimestamp(2, Timestamp.valueOf(now));
+                ps.setString(3, email);
+                int affected = ps.executeUpdate();
+                return affected == 1;
+            }
+        } catch (SQLException ex) {
+            throw new RemoteException("Database error", ex);
+        }
+    }
 
     private static boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();
