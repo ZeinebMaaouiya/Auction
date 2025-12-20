@@ -3,6 +3,7 @@ package com.auction.auth;
 import com.auction.auth.utils.DBConnection;
 import com.auction.commons.interfaces.AuthService;
 import com.auction.commons.models.User;
+import com.auction.commons.models.Wallet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -22,12 +23,11 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
 
     // Table and column names are aligned with commons User entity (`user` table).
     private static final String TABLE = "user";
-    
-    private final PasswordEncoder passwordEncoder;
+
+    private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public AuthServiceImpl() throws RemoteException {
         super();
-        this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
     @Override
@@ -72,6 +72,16 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                 ps.setTimestamp(7, Timestamp.valueOf(now));
                 ps.setTimestamp(8, Timestamp.valueOf(now));
                 int affected = ps.executeUpdate();
+
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        long userId = keys.getLong(1);
+                        user.setId(userId);
+
+                        // Auto-create wallet for new user
+                        createWallet(userId);
+                    }
+                }
                 return affected == 1;
             }
         } catch (SQLException ex) {
@@ -94,7 +104,7 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         String storedHash = rs.getString("password");
-                        
+
                         // Use BCrypt to verify password
                         if (storedHash != null && passwordEncoder.matches(password, storedHash)) {
                             User u = new User();
@@ -111,12 +121,16 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
                             return u;
                         }
                     }
+                }catch(SQLException ex){
+                    throw new RemoteException("Database error", ex);
                 }
+            }catch(SQLException ex){
+                throw new RemoteException("Database error", ex);
             }
-            return null;
         } catch (SQLException ex) {
             throw new RemoteException("Database error", ex);
         }
+        return null;
     }
 
     @Override
@@ -324,6 +338,39 @@ public class AuthServiceImpl extends UnicastRemoteObject implements AuthService 
 
     private static boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();
+    }
+
+    private Wallet createWallet(Long userId) throws SQLException {
+        String sql = "INSERT INTO wallet (owner_id, balance, held_balance, created_at, updated_at) VALUES (?, 0, 0, ?, ?)";
+        LocalDateTime now = LocalDateTime.now();
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setLong(1, userId);
+            ps.setTimestamp(2, toTimestamp(now));
+            ps.setTimestamp(3, toTimestamp(now));
+
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    Wallet wallet = new Wallet();
+                    wallet.setId(keys.getLong(1));
+                    wallet.setOwnerId(userId);
+                    wallet.setBalance(0F);
+                    wallet.setHeldBalance(0F);
+                    wallet.setCreatedAt(now);
+                    wallet.setUpdatedAt(now);
+                    return wallet;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Timestamp toTimestamp(LocalDateTime value) {
+        return value == null ? null : Timestamp.valueOf(value);
     }
 }
 

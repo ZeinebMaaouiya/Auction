@@ -8,14 +8,9 @@ public class DBConnection {
 
     // Railway database configuration
     // Can be overridden via system properties or environment variables
-    private static final String DEFAULT_URL =
-            "jdbc:mysql://switchback.proxy.rlwy.net:25777/railway"
-                    + "?allowPublicKeyRetrieval=true"
-                    + "&useSSL=false"
-                    + "&serverTimezone=UTC";
-    
+    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/doas_db";
     private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "VvlXTXPWxpdolaubrqRWDGoMDWTjAeVc";
+    private static final String DEFAULT_PASSWORD = "";
     
     private static final String DB_URL = System.getProperty("db.url", 
         System.getenv("DB_URL") != null ? System.getenv("DB_URL") : DEFAULT_URL);

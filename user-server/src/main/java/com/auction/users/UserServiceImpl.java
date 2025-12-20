@@ -16,8 +16,6 @@ import java.util.List;
 
 public class UserServiceImpl extends UnicastRemoteObject implements UserService {
 
-    // Railway database configuration
-    // Can be overridden via system properties or environment variables
     private static final String DEFAULT_URL =
             "jdbc:mysql://switchback.proxy.rlwy.net:25777/railway"
                     + "?allowPublicKeyRetrieval=true"

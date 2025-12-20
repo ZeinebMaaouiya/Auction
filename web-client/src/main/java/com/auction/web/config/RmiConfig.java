@@ -75,7 +75,7 @@ public class RmiConfig {
         } catch (RemoteException | NotBoundException e) {
             LOGGER.warning("⚠ Failed to connect to AuctionService at " + auctionHost + ":" + auctionPort + " - " + e.getMessage());
             LOGGER.warning("⚠ Web-client will start but AuctionService features will be unavailable. Start auth-server to enable.");
-            // Return null - AuthFacade will need to handle null checks
+            // Return null - AuctionFacade will need to handle null checks
             return null;
         }
     }
