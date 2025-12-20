@@ -2,6 +2,7 @@ package com.auction.web.controller;
 
 import com.auction.commons.models.User;
 import com.auction.web.service.AuthFacade;
+import com.auction.web.util.RoleUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -47,9 +48,8 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
                 session.setAttribute("userEmail", user.getEmail());
                 session.setAttribute("userRole", user.getRole());
                 
-                // Redirect based on user role
-                String role = user.getRole();
-                if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+                // Redirect based on user role: admin -> dashboard, others -> profile
+                if (RoleUtils.isAdmin(user)) {
                     getRedirectStrategy().sendRedirect(request, response, "/dashboard");
                     return;
                 } else {

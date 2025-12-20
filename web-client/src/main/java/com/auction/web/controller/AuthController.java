@@ -2,6 +2,7 @@ package com.auction.web.controller;
 
 import com.auction.commons.models.User;
 import com.auction.web.service.AuthFacade;
+import com.auction.web.util.RoleUtils;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,8 +36,7 @@ public class AuthController {
         // If user is already logged in, redirect to appropriate page
         User loggedInUser = (User) session.getAttribute("user");
         if (loggedInUser != null) {
-            String role = loggedInUser.getRole();
-            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+            if (RoleUtils.isAdmin(loggedInUser)) {
                 return "redirect:/dashboard";
             } else {
                 return "redirect:/profile";
@@ -68,8 +68,8 @@ public class AuthController {
                 session.setAttribute("userEmail", user.getEmail());
                 session.setAttribute("userRole", user.getRole());
 
-                String role = user.getRole();
-                if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+                // Redirect based on role: admin -> dashboard, others -> profile
+                if (RoleUtils.isAdmin(user)) {
                     return "redirect:/dashboard";
                 } else {
                     return "redirect:/profile";
@@ -92,8 +92,7 @@ public class AuthController {
         // If user is already logged in, redirect to appropriate page
         User loggedInUser = (User) session.getAttribute("user");
         if (loggedInUser != null) {
-            String role = loggedInUser.getRole();
-            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+            if (RoleUtils.isAdmin(loggedInUser)) {
                 return "redirect:/dashboard";
             } else {
                 return "redirect:/profile";
@@ -156,8 +155,7 @@ public class AuthController {
         // If user is already logged in, redirect to appropriate page
         User loggedInUser = (User) session.getAttribute("user");
         if (loggedInUser != null) {
-            String role = loggedInUser.getRole();
-            if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("admin"))) {
+            if (RoleUtils.isAdmin(loggedInUser)) {
                 return "redirect:/dashboard";
             } else {
                 return "redirect:/profile";
