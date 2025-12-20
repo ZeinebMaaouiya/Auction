@@ -2,6 +2,7 @@ package com.auction.web.controller;
 
 import com.auction.commons.models.User;
 import com.auction.web.service.AuthFacade;
+import com.auction.web.service.EmailService;
 import com.auction.web.util.RoleUtils;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,9 @@ public class AuthController {
 
     @Autowired
     private AuthFacade authFacade;
+
+    @Autowired
+    private EmailService emailService;
 
     @Value("${spring.security.oauth2.client.registration.google.client-id:disabled}")
     private String googleClientId;
@@ -141,7 +145,9 @@ public class AuthController {
 
     // === RESET PASSWORD PAGE ===
     @GetMapping("/reset-password")
-    public String resetPasswordPage(HttpSession session) {
+    public String resetPasswordPage(@RequestParam(required = false) String token,
+                                    Model model,
+                                    HttpSession session) {
         // If user is already logged in, redirect to appropriate page
         User loggedInUser = (User) session.getAttribute("user");
         if (loggedInUser != null) {
@@ -151,17 +157,40 @@ public class AuthController {
                 return "redirect:/profile";
             }
         }
+        
+        // If token is provided, show reset password form
+        if (token != null && !token.isEmpty()) {
+            model.addAttribute("token", token);
+            return "reset-password-form";
+        }
+        
+        // Otherwise show request reset form
         return "reset-password";
     }
 
-    // === RESET PASSWORD POST ===
+    // === RESET PASSWORD POST (REQUEST RESET) ===
     @PostMapping("/reset-password")
     public String resetPassword(@RequestParam String email,
                                 RedirectAttributes redirectAttributes) {
         try {
-            boolean success = authFacade.requestPasswordReset(email);
-            if (success) {
-                redirectAttributes.addFlashAttribute("success", "Password reset link sent to your email");
+            String token = authFacade.requestPasswordReset(email);
+            if (token != null) {
+                // Get user to send email with their name
+                User user = authFacade.getUserByEmail(email);
+                String userName = user != null ? user.getName() : "User";
+                
+                // Send password reset email
+                try {
+                    LOGGER.info("Sending password reset email to: " + email);
+                    emailService.sendPasswordResetEmail(email, userName, token);
+                    LOGGER.info("Password reset email sent successfully to: " + email);
+                    redirectAttributes.addFlashAttribute("success", "Password reset link sent to your email");
+                } catch (Exception e) {
+                    LOGGER.severe("Failed to send password reset email to " + email + ": " + e.getMessage());
+                    e.printStackTrace();
+                    redirectAttributes.addFlashAttribute("error", 
+                            "Password reset token generated but email could not be sent: " + e.getMessage() + ". Please contact support.");
+                }
             } else {
                 redirectAttributes.addFlashAttribute("error", "Email not found");
             }
@@ -171,6 +200,41 @@ public class AuthController {
             redirectAttributes.addFlashAttribute("error",
                     "Authentication service is unavailable. Please try again later.");
             return "redirect:/reset-password";
+        }
+    }
+
+    // === RESET PASSWORD WITH TOKEN (POST) ===
+    @PostMapping("/reset-password/confirm")
+    public String confirmResetPassword(@RequestParam String token,
+                                        @RequestParam String password,
+                                        @RequestParam String confirmPassword,
+                                        RedirectAttributes redirectAttributes) {
+        if (!password.equals(confirmPassword)) {
+            redirectAttributes.addFlashAttribute("error", "Passwords do not match");
+            redirectAttributes.addFlashAttribute("token", token);
+            return "redirect:/reset-password?token=" + token;
+        }
+
+        if (password.length() < 6) {
+            redirectAttributes.addFlashAttribute("error", "Password must be at least 6 characters long");
+            redirectAttributes.addFlashAttribute("token", token);
+            return "redirect:/reset-password?token=" + token;
+        }
+
+        try {
+            boolean success = authFacade.resetPassword(token, password);
+            if (success) {
+                redirectAttributes.addFlashAttribute("success", "Password reset successful! Please login with your new password.");
+                return "redirect:/login";
+            } else {
+                redirectAttributes.addFlashAttribute("error", "Invalid or expired reset token");
+                return "redirect:/reset-password";
+            }
+        } catch (RemoteException e) {
+            LOGGER.severe("Password reset failed due to remote error: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error",
+                    "Authentication service is unavailable. Please try again later.");
+            return "redirect:/reset-password?token=" + token;
         }
     }
 
