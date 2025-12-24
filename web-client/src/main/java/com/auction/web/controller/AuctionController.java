@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 @Controller
-@RequestMapping("/auctions")
+@RequestMapping("/dashboard/auctions")
 public class AuctionController {
 
     private static final Logger LOGGER = Logger.getLogger(AuctionController.class.getName());
@@ -83,7 +83,7 @@ public class AuctionController {
             User user = (User) session.getAttribute("user");
             model.addAttribute("loggedInUser", user);
 
-            return "auctions/list";
+            return "dashboard/auctions/list";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch auctions: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error",
@@ -101,7 +101,7 @@ public class AuctionController {
 
             if (auction == null) {
                 redirectAttributes.addFlashAttribute("error", "Auction not found.");
-                return "redirect:/auctions";
+                return "redirect:dashboard/auctions";
             }
 
             model.addAttribute("auction", auction);
@@ -129,11 +129,11 @@ public class AuctionController {
                 model.addAttribute("isWinner", isWinner);
             }
 
-            return "auctions/view";
+            return "dashboard/auctions/view";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch auction with id " + id + ": " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Auction not found or service unavailable.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 
@@ -149,7 +149,7 @@ public class AuctionController {
         // Check if user has permission (e.g., seller role)
         if (!user.getRole().equalsIgnoreCase("seller") && !user.getRole().equalsIgnoreCase("admin")) {
             redirectAttributes.addFlashAttribute("error", "You need seller privileges to create auctions.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
 
         model.addAttribute("auction", new Auction());
@@ -163,7 +163,7 @@ public class AuctionController {
         LocalDateTime defaultEndTime = LocalDateTime.now().plusWeeks(1);
         model.addAttribute("defaultEndTime", defaultEndTime.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
 
-        return "auctions/create";
+        return "dashboard/auctions/create";
     }
 
     // === CREATE AUCTION POST ===
@@ -195,12 +195,12 @@ public class AuctionController {
 
             redirectAttributes.addFlashAttribute("success",
                     "Auction '" + createdAuction.getTitle() + "' created successfully!");
-            return "redirect:/auctions/" + createdAuction.getId();
+            return "redirect:dashboard/auctions/" + createdAuction.getId();
         } catch (Exception e) {
             LOGGER.severe("Failed to create auction: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to create auction: " + e.getMessage());
             redirectAttributes.addFlashAttribute("auction", auction);
-            return "redirect:/auctions/create";
+            return "redirect:dashboard/auctions/create";
         }
     }
 
@@ -221,7 +221,7 @@ public class AuctionController {
             // In a real app, you might check if user is the creator or admin
             if (!user.getRole().equalsIgnoreCase("admin")) {
                 redirectAttributes.addFlashAttribute("error", "You don't have permission to edit this auction.");
-                return "redirect:/auctions/" + id;
+                return "redirect:dashboard/auctions/" + id;
             }
 
             model.addAttribute("auction", auction);
@@ -232,11 +232,11 @@ public class AuctionController {
             model.addAttribute("formattedStartTime", auction.getStartTime().format(formatter));
             model.addAttribute("formattedEndTime", auction.getEndTime().format(formatter));
 
-            return "auctions/edit";
+            return "dashboard/auctions/edit";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch auction for editing: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Auction not found or service unavailable.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 
@@ -270,11 +270,11 @@ public class AuctionController {
 
             redirectAttributes.addFlashAttribute("success",
                     "Auction '" + updatedAuction.getTitle() + "' updated successfully!");
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         } catch (Exception e) {
             LOGGER.severe("Failed to update auction: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to update auction: " + e.getMessage());
-            return "redirect:/auctions/" + id + "/edit";
+            return "redirect:dashboard/auctions/" + id + "/edit";
         }
     }
 
@@ -292,17 +292,17 @@ public class AuctionController {
         // Check if user has permission (admin only for safety)
         if (!user.getRole().equalsIgnoreCase("admin")) {
             redirectAttributes.addFlashAttribute("error", "Only administrators can delete auctions.");
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         }
 
         try {
             auctionFacade.softDelete(id);
             redirectAttributes.addFlashAttribute("success", "Auction deleted successfully.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to delete auction: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to delete auction: " + e.getMessage());
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         }
     }
 
@@ -322,7 +322,7 @@ public class AuctionController {
             // Check if auction is active
             if (!auctionFacade.isAuctionActive(id)) {
                 redirectAttributes.addFlashAttribute("error", "Cannot bid on inactive or ended auction.");
-                return "redirect:/auctions/" + id;
+                return "redirect:dashboard/auctions/" + id;
             }
 
             // Get current auction for validation
@@ -330,7 +330,7 @@ public class AuctionController {
             if (bidAmount <= auction.getCurrentPrice()) {
                 redirectAttributes.addFlashAttribute("error",
                         "Bid must be higher than current price: $" + auction.getCurrentPrice());
-                return "redirect:/auctions/" + id;
+                return "redirect:dashboard/auctions/" + id;
             }
 
             // Place bid
@@ -342,11 +342,11 @@ public class AuctionController {
                 redirectAttributes.addFlashAttribute("error", "Failed to place bid.");
             }
 
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         } catch (RemoteException e) {
             LOGGER.severe("Failed to place bid: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to place bid: " + e.getMessage());
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         }
     }
 
@@ -359,17 +359,17 @@ public class AuctionController {
         User user = (User) session.getAttribute("user");
         if (user == null || !user.getRole().equalsIgnoreCase("admin")) {
             redirectAttributes.addFlashAttribute("error", "Administrator access required.");
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         }
 
         try {
             auctionFacade.setWinner(id, winnerId);
             redirectAttributes.addFlashAttribute("success", "Winner set successfully.");
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         } catch (RemoteException e) {
             LOGGER.severe("Failed to set winner: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to set winner: " + e.getMessage());
-            return "redirect:/auctions/" + id;
+            return "redirect:dashboard/auctions/" + id;
         }
     }
 
@@ -384,12 +384,12 @@ public class AuctionController {
             User user = (User) session.getAttribute("user");
             model.addAttribute("loggedInUser", user);
 
-            return "auctions/list";
+            return "dashboard/auctions/list";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch active auctions: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error",
                     "Auction service is unavailable. Please try again later.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 
@@ -404,12 +404,12 @@ public class AuctionController {
             User user = (User) session.getAttribute("user");
             model.addAttribute("loggedInUser", user);
 
-            return "auctions/list";
+            return "dashboard/auctions/list";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch ending soon auctions: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error",
                     "Auction service is unavailable. Please try again later.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 
@@ -436,12 +436,12 @@ public class AuctionController {
             model.addAttribute("pageTitle", "My Winning Auctions");
             model.addAttribute("loggedInUser", user);
 
-            return "auctions/list";
+            return "dashboard/auctions/list";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to fetch user auctions: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error",
                     "Auction service is unavailable. Please try again later.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 
@@ -461,11 +461,11 @@ public class AuctionController {
             User user = (User) session.getAttribute("user");
             model.addAttribute("loggedInUser", user);
 
-            return "auctions/list";
+            return "dashboard/auctions/list";
         } catch (RemoteException e) {
             LOGGER.severe("Search failed: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Search service unavailable.");
-            return "redirect:/auctions";
+            return "redirect:dashboard/auctions";
         }
     }
 }

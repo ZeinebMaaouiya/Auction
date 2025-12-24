@@ -14,9 +14,9 @@ import java.util.Optional;
 
 public class AuctionServiceImpl extends UnicastRemoteObject implements AuctionService {
     // Railway database configuration
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/doas_db";
-    private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "";
+    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/daos_db";
+    private static final String DEFAULT_USER = "springstudent";
+    private static final String DEFAULT_PASSWORD = "springstudent";
 
     protected AuctionServiceImpl() throws RemoteException {
         super();

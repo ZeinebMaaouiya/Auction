@@ -7,8 +7,8 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/}">Auction System</a>
-        <a class="nav-link" th:href="@{/auctions}">Back to Auctions</a>
+        <a class="navbar-brand" th:href="@{/static}">Auction System</a>
+        <a class="nav-link" th:href="@{/templates/dashboard/auctions}">Back to Auctions</a>
     </div>
 </nav>
 
@@ -69,7 +69,7 @@
                     <h5 class="mb-0">Place a Bid</h5>
                 </div>
                 <div class="card-body">
-                    <form th:action="@{/auctions/{id}/bid(id=${auction.id})}" method="post">
+                    <form th:action="@{/templates/dashboard/auctions/{id}/bid(id=${auction.id})}" method="post">
                         <div class="mb-3">
                             <label class="form-label">Your Bid ($)</label>
                             <input type="number" name="bidAmount" class="form-control"
@@ -92,7 +92,7 @@
                 </div>
                 <div class="card-body">
                     <!-- Set Winner Form -->
-                    <form th:action="@{/auctions/{id}/set-winner(id=${auction.id})}" method="post" class="mb-3">
+                    <form th:action="@{/templates/dashboard/auctions/{id}/set-winner(id=${auction.id})}" method="post" class="mb-3">
                         <div class="mb-2">
                             <label class="form-label">Set Winner ID</label>
                             <input type="number" name="winnerId" class="form-control"
@@ -103,9 +103,9 @@
 
                     <!-- Edit/Delete -->
                     <div class="d-grid gap-2">
-                        <a th:href="@{/auctions/{id}/edit(id=${auction.id})}"
+                        <a th:href="@{/templates/dashboard/auctions/{id}/edit(id=${auction.id})}"
                            class="btn btn-outline-warning">Edit Auction</a>
-                        <form th:action="@{/auctions/{id}/delete(id=${auction.id})}" method="post"
+                        <form th:action="@{/templates/dashboard/auctions/{id}/delete(id=${auction.id})}" method="post"
                               onsubmit="return confirm('Are you sure you want to delete this auction?')">
                             <button type="submit" class="btn btn-outline-danger w-100">Delete Auction</button>
                         </form>

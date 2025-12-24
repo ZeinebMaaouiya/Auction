@@ -8,11 +8,11 @@
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/}">Auction System</a>
+        <a class="navbar-brand" th:href="@{/static}">Auction System</a>
         <div class="navbar-nav ms-auto">
-            <a class="nav-link" th:href="@{/auctions}">All Auctions</a>
-            <a class="nav-link" th:href="@{/auctions/active}">Active</a>
-            <a class="nav-link" th:href="@{/auctions/create}">Create Auction</a>
+            <a class="nav-link" th:href="@{/dashboard/auctions}">All Auctions</a>
+            <a class="nav-link" th:href="@{/dashboard/auctions/active}">Active</a>
+            <a class="nav-link" th:href="@{/dashboard/auctions/create}">Create Auction</a>
             <span th:if="${loggedInUser != null}" class="nav-link">
                     Welcome, <span th:text="${loggedInUser.name}">User</span>
                 </span>
@@ -34,7 +34,7 @@
     <!-- Search & Filter -->
     <div class="row mb-4">
         <div class="col-md-8">
-            <form th:action="@{/auctions}" method="get" class="d-flex">
+            <form th:action="@{/templates/dashboard/auctions}" method="get" class="d-flex">
                 <input type="text" name="search" class="form-control me-2"
                        placeholder="Search auctions..." th:value="${searchQuery}">
                 <button type="submit" class="btn btn-primary">Search</button>
@@ -71,10 +71,10 @@
                     </p>
                 </div>
                 <div class="card-footer">
-                    <a th:href="@{/auctions/{id}(id=${auction.id})}"
+                    <a th:href="@{/dashboard/auctions/{id}(id=${auction.id})}"
                        class="btn btn-outline-primary btn-sm">View Details</a>
-                    <span th:if="${loggedInUser != null && loggedInUser.role == 'admin'}">
-                            <a th:href="@{/auctions/{id}/edit(id=${auction.id})}"
+                    <span >
+                            <a th:href="@{/dashboard/auctions/{id}/edit(id=${auction.id})}"
                                class="btn btn-outline-warning btn-sm ms-1">Edit</a>
                         </span>
                 </div>
@@ -86,7 +86,7 @@
     <div th:if="${#lists.isEmpty(auctions)}" class="text-center py-5">
         <h4>No auctions found</h4>
         <p th:if="${searchQuery}">No results for "<span th:text="${searchQuery}"></span>"</p>
-        <a th:href="@{/auctions/create}" class="btn btn-primary">Create Your First Auction</a>
+        <a th:href="@{/dashboard/auctions/create}" class="btn btn-primary">Create Your First Auction</a>
     </div>
 </div>
 

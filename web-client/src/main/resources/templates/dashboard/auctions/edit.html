@@ -7,7 +7,7 @@
 <body>
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/}">Auction System</a>
+        <a class="navbar-brand" th:href="@{/static}">Auction System</a>
         <a class="nav-link text-light" th:href="@{'/auctions/' + ${auction.id}}">Back to Auction</a>
     </div>
 </nav>
@@ -25,7 +25,7 @@
                         <span th:text="${error}"></span>
                     </div>
 
-                    <form th:action="@{/auctions/{id}/edit(id=${auction.id})}" method="post">
+                    <form th:action="@{/templates/dashboard/auctions/{id}/edit(id=${auction.id})}" method="post">
                         <!-- Title -->
                         <div class="mb-3">
                             <label class="form-label">Auction Title *</label>

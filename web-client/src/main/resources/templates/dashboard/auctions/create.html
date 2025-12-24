@@ -7,8 +7,8 @@
 <body>
 <nav class="navbar navbar-dark bg-dark">
   <div class="container">
-    <a class="navbar-brand" th:href="@{/}">Auction System</a>
-    <a class="nav-link text-light" th:href="@{/auctions}">Back to Auctions</a>
+    <a class="navbar-brand" th:href="@{/static}">Auction System</a>
+    <a class="nav-link text-light" th:href="@{/templates/dashboard/auctions}">Back to Auctions</a>
   </div>
 </nav>
 
@@ -25,7 +25,7 @@
             <span th:text="${error}"></span>
           </div>
 
-          <form th:action="@{/auctions/create}" method="post">
+          <form th:action="@{/templates/dashboard/auctions/create}" method="post">
             <!-- Title -->
             <div class="mb-3">
               <label class="form-label">Auction Title *</label>
@@ -84,7 +84,7 @@
 
             <div class="d-grid gap-2">
               <button type="submit" class="btn btn-primary">Create Auction</button>
-              <a th:href="@{/auctions}" class="btn btn-outline-secondary">Cancel</a>
+              <a th:href="@{/templates/dashboard/auctions}" class="btn btn-outline-secondary">Cancel</a>
             </div>
           </form>
         </div>

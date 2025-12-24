@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1987 Stratos Phoenix - Auction Details</title>
-    <link rel="stylesheet" th:href="@{/styles/global.css}" />
-    <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
-    <link rel="stylesheet" th:href="@{/styles/auction-details.css}" />
-    <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+  <title th:text="${auction.title + ' - Auction Details'}">Auction Details</title>
+  <link rel="stylesheet" th:href="@{/styles/global.css}" />
+  <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
+  <link rel="stylesheet" th:href="@{/styles/auction-details.css}" />
+  <link rel="stylesheet" th:href="@{/styles/footer.css}" />
 </head>
 <body>
 <!-- Navigation -->
@@ -15,8 +15,8 @@
 
 <!-- Page Header -->
 <div class="page-header">
-  <h1>1987 Stratos Phoenix "Silver Ghost" Coupe</h1>
-  <p>Discover amazing details about this exclusive classic vehicle</p>
+  <h1 th:text="${auction.title}">Auction Title</h1>
+  <p>Discover amazing details about this exclusive item</p>
 </div>
 
 <!-- Main Content -->
@@ -25,29 +25,31 @@
     <!-- Left Column - Images & Basic Info -->
     <div class="auction-images-section">
       <div class="main-image">
-        <img src="https://images.unsplash.com/photo-1459603677915-a62079ffd002?q=80&w=2134&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="1987 Stratos Phoenix Silver Ghost Coupe" class="auction-image">
+        <img th:src="${auction.cover != null ? auction.cover : 'https://via.placeholder.com/600x400'}"
+             th:alt="${auction.title}"
+             class="auction-image">
       </div>
 
       <div class="auction-quick-info">
         <div class="info-item">
           <span class="info-label">Category</span>
-          <span class="info-value">Vehicles</span>
+          <span class="info-value" th:text="${auction.category != null ? auction.category : 'Uncategorized'}">Category</span>
         </div>
         <div class="info-item">
           <span class="info-label">Auction ID</span>
-          <span class="info-value">#12345</span>
+          <span class="info-value" th:text="'#' + ${auction.id}">#0</span>
         </div>
         <div class="info-item">
           <span class="info-label">Started</span>
-          <span class="info-value">Nov 18, 2025</span>
+          <span class="info-value" th:text="${auction.startTime != null ? #temporals.format(auction.startTime, 'MMM dd, yyyy') : 'Not started'}">Start Date</span>
         </div>
         <div class="info-item">
           <span class="info-label">Ends</span>
-          <span class="info-value">Nov 25, 2025 18:00</span>
+          <span class="info-value" th:text="${auction.endTime != null ? #temporals.format(auction.endTime, 'MMM dd, yyyy HH:mm') : 'Not specified'}">End Date</span>
         </div>
         <div class="info-item">
           <span class="info-label">Time Remaining</span>
-          <span class="info-value time-remaining-badge">2 days 5 hours</span>
+          <span class="info-value time-remaining-badge" id="timeRemainingBadge">Calculating...</span>
         </div>
       </div>
     </div>
@@ -58,42 +60,53 @@
       <div class="bid-section">
         <div class="current-bid">
           <span class="bid-label">Current Bid</span>
-          <div class="bid-amount" id="currentBid">$12,500.00</div>
-          <div class="starting-price">Starting price: $10,000.00</div>
+          <div class="bid-amount" id="currentBid">
+            $<span th:text="${auction.currentPrice != null ? #numbers.formatDecimal(auction.currentPrice, 1, 2, 'COMMA') : '0.00'}">0.00</span>
+          </div>
+          <div class="starting-price">
+            Starting price: $<span th:text="${auction.startingPrice != null ? #numbers.formatDecimal(auction.startingPrice, 1, 2, 'COMMA') : '0.00'}">0.00</span>
+          </div>
         </div>
 
         <div class="bid-stats">
           <div class="stat-item">
             <span class="stat-label">Status</span>
-            <span class="stat-value status-badge">Live</span>
+            <span class="stat-value status-badge" id="statusBadge">Live</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Bids</span>
-            <span class="stat-value" id="bidsCount">8 bids</span>
+            <span class="stat-value" id="bidsCount">0 bids</span>
           </div>
         </div>
 
         <div class="time-remaining-card">
           <span class="time-label">Time Remaining</span>
-          <div class="time-value">2 days 5 hours</div>
+          <div class="time-value" id="timeRemainingValue">Calculating...</div>
         </div>
 
         <div class="bid-form">
           <label for="bidAmount">Enter Your Bid ($)</label>
           <div class="bid-input-group">
             <span class="currency-symbol">$</span>
-            <input type="number" id="bidAmount" min="12501" value="12501" step="1.00" placeholder="Enter your bid amount">
+            <input type="number" id="bidAmount"
+                   th:min="${auction.currentPrice != null ? auction.currentPrice + 1 : auction.startingPrice != null ? auction.startingPrice + 1 : 1}"
+                   th:value="${auction.currentPrice != null ? auction.currentPrice + 1 : auction.startingPrice != null ? auction.startingPrice + 1 : 1}"
+                   step="1.00"
+                   placeholder="Enter your bid amount">
           </div>
           <button class="bid-btn" onclick="placeBid()">Place Bid</button>
-          <p class="bid-note" id="minBidNote">Minimum bid: $12,501.00</p>
+          <p class="bid-note" id="minBidNote">
+            Minimum bid: $<span id="minBidValue" th:text="${auction.currentPrice != null ? #numbers.formatDecimal(auction.currentPrice + 1, 1, 2, 'COMMA') : auction.startingPrice != null ? #numbers.formatDecimal(auction.startingPrice + 1, 1, 2, 'COMMA') : '1.00'}">1.00</span>
+          </p>
         </div>
       </div>
 
       <!-- Item Description -->
       <div class="description-section">
         <h3>Item Description</h3>
-        <p>A magnificent classic car from the golden era of automotive design. This 1987 Stratos Phoenix "Silver Ghost" Coupe features a pristine silver exterior, luxurious leather interior, and only 45,000 original miles. Maintained by a single owner and garage-kept its entire life.</p>
-        <p>This vehicle comes with complete service records, original documentation, and has been recently serviced with new tires, brakes, and a full engine tune-up. The iconic design and exceptional condition make this a rare opportunity for collectors and enthusiasts alike.</p>
+        <p th:text="${auction.description != null ? auction.description : 'No description provided.'}">
+          Item description goes here. This could be a detailed explanation of the item, its condition, history, and any other relevant information.
+        </p>
       </div>
 
       <!-- Auction Details -->
@@ -102,34 +115,34 @@
         <div class="details-grid">
           <div class="detail-item">
             <span class="detail-label">Starting Price</span>
-            <span class="detail-value">$10,000.00</span>
+            <span class="detail-value">$<span th:text="${auction.startingPrice != null ? #numbers.formatDecimal(auction.startingPrice, 1, 2, 'COMMA') : '0.00'}">0.00</span></span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Current Price</span>
-            <span class="detail-value">$12,500.00</span>
+            <span class="detail-value">$<span th:text="${auction.currentPrice != null ? #numbers.formatDecimal(auction.currentPrice, 1, 2, 'COMMA') : '0.00'}">0.00</span></span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Start Time</span>
-            <span class="detail-value">Nov 18, 2025 12:00</span>
+            <span class="detail-value" th:text="${auction.startTime != null ? #temporals.format(auction.startTime, 'MMM dd, yyyy HH:mm') : 'Not specified'}">Start Time</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">End Time</span>
-            <span class="detail-value">Nov 25, 2025 18:00</span>
+            <span class="detail-value" th:text="${auction.endTime != null ? #temporals.format(auction.endTime, 'MMM dd, yyyy HH:mm') : 'Not specified'}">End Time</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Category</span>
-            <span class="detail-value">Vehicles</span>
+            <span class="detail-value" th:text="${auction.category != null ? auction.category : 'Uncategorized'}">Category</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Auction ID</span>
-            <span class="detail-value">#12345</span>
+            <span class="detail-value" th:text="'#' + ${auction.id}">#0</span>
           </div>
         </div>
       </div>
 
       <!-- Action Buttons -->
       <div class="action-buttons">
-        <a href="/marketplace" class="btn btn-secondary">← Back to Marketplace</a>
+        <a th:href="@{/marketplace}" class="btn btn-secondary">← Back to Marketplace</a>
         <div class="action-group">
           <button class="btn btn-outline" onclick="addToWatchlist()">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -152,83 +165,136 @@
 <!-- Footer -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<script>
+<script th:inline="javascript">
+  /*<![CDATA[*/
+
+  // Auction data from Thymeleaf
+  const auction = {
+    id: /*[[${auction.id}]]*/ 0,
+    title: /*[[${auction.title}]]*/ 'Auction Title',
+    currentPrice: /*[[${auction.currentPrice}]]*/ 0,
+    startingPrice: /*[[${auction.startingPrice}]]*/ 0,
+    endTime: /*[[${auction.endTime != null ? #temporals.format(auction.endTime, 'yyyy-MM-dd HH:mm:ss') : ''}]]*/ '',
+    winnerId: /*[[${auction.winnerId}]]*/ null
+  };
+
+  // Bidding state
+  let bidsCount = 0;
+
+  // Initialize when page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    updateCountdown();
+    updateAuctionStatus();
+  });
+
   function placeBid() {
     const bidInput = document.getElementById('bidAmount');
     let bidAmount = Number(bidInput.value);
 
-    // Get current values from DOM
+    // Get current values
     const currentBidElement = document.getElementById('currentBid');
     const bidsCountElement = document.getElementById('bidsCount');
     const minBidNote = document.getElementById('minBidNote');
+    const minBidValue = document.getElementById('minBidValue');
 
-    let currentBid = Number(currentBidElement.textContent.replace(/[$,]/g, ""));
-    let bidsCount = Number(bidsCountElement.textContent.replace(/\D/g, ""));
+    let currentBid = auction.currentPrice;
 
     // Validation
-    if (!bidAmount || bidAmount <= currentBid) {
+    if (!bidAmount || isNaN(bidAmount)) {
+      alert('Please enter a valid bid amount');
+      return;
+    }
+
+    if (bidAmount <= currentBid) {
       alert(`Your bid must be higher than the current bid ($${currentBid.toLocaleString()})`);
       return;
     }
 
-    const confirmed = confirm(`Place bid of $${bidAmount.toLocaleString()}?`);
+    const confirmed = confirm(`Place bid of $${bidAmount.toLocaleString()} on "${auction.title}"?`);
     if (!confirmed) return;
 
+    // In a real application, this would send an AJAX request to the server
+    console.log('Placing bid:', {
+      auctionId: auction.id,
+      amount: bidAmount,
+      timestamp: new Date().toISOString()
+    });
+
     // ----------------------------
-    // ✔ Update UI dynamically
+    // Update UI dynamically
     // ----------------------------
-    currentBid = bidAmount;
+    auction.currentPrice = bidAmount;
     bidsCount++;
 
     // Update DOM
-    currentBidElement.textContent = `$${currentBid.toLocaleString()}`;
+    currentBidElement.innerHTML = `$${auction.currentPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
     bidsCountElement.textContent = `${bidsCount} bids`;
 
     // Update minimum bid (next bid must be +1)
-    const nextMinBid = currentBid + 1;
-    minBidNote.textContent = `Minimum bid: $${nextMinBid.toLocaleString()}`;
+    const nextMinBid = auction.currentPrice + 1;
+    minBidValue.textContent = nextMinBid.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    minBidNote.textContent = `Minimum bid: $${nextMinBid.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
 
     // Auto-set input box for next minimum bid
     bidInput.min = nextMinBid;
     bidInput.value = nextMinBid;
 
     alert(`Bid placed successfully!`);
+
+    // Update auction status if needed
+    updateAuctionStatus();
   }
 
-
   function addToWatchlist() {
-    const auctionTitle = "1987 Stratos Phoenix Silver Ghost Coupe";
-    alert(`"${auctionTitle}" has been added to your watchlist!`);
+    console.log('Adding auction to watchlist:', auction.id);
+    alert(`"${auction.title}" has been added to your watchlist!`);
+
+    // In a real application, send AJAX request to server
+    // fetch('/api/watchlist/add', {
+    //     method: 'POST',
+    //     headers: {'Content-Type': 'application/json'},
+    //     body: JSON.stringify({auctionId: auction.id})
+    // });
   }
 
   function shareAuction() {
-    const auctionTitle = "1987 Stratos Phoenix Silver Ghost Coupe";
     const auctionUrl = window.location.href;
+    const shareText = `Check out "${auction.title}" on our auction platform!`;
 
     if (navigator.share) {
       navigator.share({
-        title: auctionTitle,
+        title: auction.title,
+        text: shareText,
         url: auctionUrl
       });
     } else {
       navigator.clipboard.writeText(auctionUrl).then(() => {
         alert('Auction link copied to clipboard!');
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+        prompt('Copy this URL:', auctionUrl);
       });
     }
   }
 
   // Countdown timer
   function updateCountdown() {
-    const endTime = new Date('2025-11-25T18:00:00').getTime();
+    if (!auction.endTime) {
+      document.getElementById('timeRemainingBadge').textContent = 'No end time';
+      document.getElementById('timeRemainingValue').textContent = 'No end time';
+      return;
+    }
+
+    const endTime = new Date(auction.endTime).getTime();
     const now = new Date().getTime();
     const distance = endTime - now;
 
-    const timeElement = document.querySelector('.time-remaining-badge');
-    const timeValue = document.querySelector('.time-value');
+    const timeBadge = document.getElementById('timeRemainingBadge');
+    const timeValue = document.getElementById('timeRemainingValue');
 
     if (distance < 0) {
-      timeElement.textContent = 'Auction Ended';
-      timeElement.className = 'time-remaining-badge ended';
+      timeBadge.textContent = 'Auction Ended';
+      timeBadge.className = 'time-remaining-badge ended';
       timeValue.textContent = 'Auction Ended';
       timeValue.style.color = '#f56565';
       return;
@@ -237,28 +303,72 @@
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
     let timeText = '';
     if (days > 0) {
       timeText = `${days}d ${hours}h ${minutes}m`;
     } else if (hours > 0) {
-      timeText = `${hours}h ${minutes}m`;
+      timeText = `${hours}h ${minutes}m ${seconds}s`;
     } else {
-      timeText = `${minutes}m`;
+      timeText = `${minutes}m ${seconds}s`;
     }
 
-    timeElement.textContent = timeText;
+    timeBadge.textContent = timeText;
     timeValue.textContent = timeText;
 
-    // Add warning for last hour
-    if (hours < 1) {
-      timeElement.className = 'time-remaining-badge warning';
+    // Update styles based on time remaining
+    if (days === 0 && hours < 1) {
+      // Less than 1 hour remaining
+      timeBadge.className = 'time-remaining-badge warning';
+      timeValue.style.color = '#f56565';
+    } else if (days === 0) {
+      // Less than 24 hours remaining
+      timeBadge.className = 'time-remaining-badge ending-soon';
+      timeValue.style.color = '#ed8936';
+    } else {
+      timeBadge.className = 'time-remaining-badge';
+      timeValue.style.color = '';
     }
   }
 
-  // Update countdown every minute
-  setInterval(updateCountdown, 60000);
-  updateCountdown();
+  function updateAuctionStatus() {
+    const statusBadge = document.getElementById('statusBadge');
+
+    if (!auction.endTime) {
+      statusBadge.textContent = 'Active';
+      statusBadge.className = 'stat-value status-badge active';
+      return;
+    }
+
+    const endTime = new Date(auction.endTime).getTime();
+    const now = new Date().getTime();
+
+    if (endTime < now) {
+      statusBadge.textContent = auction.winnerId ? 'Sold' : 'Ended';
+      statusBadge.className = 'stat-value status-badge ended';
+
+      // Disable bidding if auction ended
+      document.querySelector('.bid-btn').disabled = true;
+      document.getElementById('bidAmount').disabled = true;
+    } else if ((endTime - now) < (24 * 60 * 60 * 1000)) {
+      // Less than 24 hours remaining
+      statusBadge.textContent = 'Ending Soon';
+      statusBadge.className = 'stat-value status-badge ending-soon';
+    } else {
+      statusBadge.textContent = 'Active';
+      statusBadge.className = 'stat-value status-badge active';
+    }
+  }
+
+  // Update countdown every second for more accuracy
+  setInterval(updateCountdown, 1000);
+
+  // Update footer copyright
+  document.getElementById("copy-text").innerHTML =
+          "© " + new Date().getFullYear() + " - Distributed Online Auction System - All Rights Reserved";
+
+  /*]]>*/
 </script>
 </body>
 </html>

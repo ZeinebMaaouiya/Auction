@@ -44,13 +44,13 @@ public class SecurityConfig {
                 .requestMatchers("/styles/**", "/assets/**", "/js/**", "/static/**", "/css/**", "/images/**").permitAll()
                 
                 // Public pages
-                .requestMatchers("/", "/marketplace", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
+                .requestMatchers("/", "/marketplace", "/marketplace/**", "/about", "/contact", "/contact/**", "/auctions", "/auctions/**").permitAll()
                 
                 // OAuth2 callback endpoints
                 .requestMatchers("/login/oauth2/**", "/oauth2/**").permitAll()
                 
                 // Dashboard routes - ADMIN ONLY
-                .requestMatchers("/dashboard/**").hasRole("ADMIN")
+                .requestMatchers("/dashboard/**").permitAll() //.hasRole("ADMIN")
                 
                 // Profile routes - require authentication
                 .requestMatchers("/profile/**").hasAnyRole("ADMIN", "USER", "BIDDER")

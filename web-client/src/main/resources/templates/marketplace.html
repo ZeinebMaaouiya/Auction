@@ -56,22 +56,11 @@
             </div>
 
             <div class="filter-group">
-                <label>Status</label>
-                <select id="statusFilter" onchange="filterAuctions()">
-                    <option value="">All Auctions</option>
-                    <option value="active">Active</option>
-                    <option value="ending-soon">Ending Soon</option>
-                    <option value="new">New Today</option>
-                </select>
-            </div>
-
-            <div class="filter-group">
                 <label>Sort By</label>
                 <select id="sortFilter" onchange="filterAuctions()">
                     <option value="ending">Ending Soonest</option>
                     <option value="price-low">Price: Low to High</option>
                     <option value="price-high">Price: High to Low</option>
-                    <option value="popular">Most Popular</option>
                     <option value="newest">Newly Listed</option>
                 </select>
             </div>
@@ -84,227 +73,64 @@
             All Auctions
         </h2>
         <div class="results-count">
-            Showing <span id="resultCount">0</span> auctions
+            Showing <span id="resultCount" th:text="${totalAuctions}">0</span> auctions
         </div>
     </div>
 
     <!-- Auction Grid -->
     <div class="auction-grid" id="auctionGrid">
-        <!-- Sample Auction Card (This will be replaced with Thymeleaf loop) -->
-        <div class="auction-card">
-            <a href="#">
+        <!-- Dynamic Auction Cards -->
+        <div th:each="auction : ${auctions}" class="auction-card"
+             th:data-id="${auction.id}"
+             th:data-title="${auction.title.toLowerCase()}"
+             th:data-category="${auction.category}"
+             th:data-price="${auction.currentPrice}"
+             th:data-end-time="${auction.endTime != null ? #temporals.format(auction.endTime, 'yyyy-MM-dd HH:mm:ss') : ''}">
+            <a th:href="@{/marketplace/{id}(id=${auction.id})}">
                 <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1459603677915-a62079ffd002?q=80&w=2134&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
+                    <img class="auction-image"
+                         th:src="${auction.cover != null ? auction.cover : 'https://via.placeholder.com/300x200'}"
+                         th:alt="${auction.title} + ' image'">
+                    <span class="auction-time" th:if="${auction.endTime != null}">
+                        <span th:text="${#temporals.format(auction.endTime, 'MM/dd HH:mm')}"></span>
+                    </span>
+                    <span class="auction-time" th:unless="${auction.endTime != null}">Live</span>
                 </div>
             </a>
             <div class="auction-content">
                 <div class="auction-category">
-                    <span>Véhicules</span>
+                    <span th:text="${auction.category != null ? auction.category : 'Uncategorized'}">Category</span>
                 </div>
                 <div class="auction-title">
-                    <h3>1987 Stratos Phoenix "Silver Ghost" Coupe</h3>
+                    <h3 th:text="${auction.title}">Product Title</h3>
                     <div>
-                        $<span>50</span>
+                        $<span th:text="${auction.currentPrice != null ? #numbers.formatDecimal(auction.currentPrice, 1, 0, 'COMMA') : '0'}">0</span>
                     </div>
                 </div>
                 <div class="auction-info">
-                    <span><span>0</span> bids</span>
+                    <span>Starting: $<span th:text="${auction.startingPrice != null ? #numbers.formatDecimal(auction.startingPrice, 1, 0, 'COMMA') : '0'}">0</span></span>
+                    <span class="time-remaining" th:if="${auction.endTime != null}">
+                        Ends: <span th:text="${#temporals.format(auction.endTime, 'MM/dd')}"></span>
+                    </span>
                 </div>
             </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1648808693168-5d7ec2a63800?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Watches</span>
-                </div>
-                <div class="auction-title">
-                    <h3>"Oceana" Dive Watch</h3>
-                    <div>
-                        $<span>80</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=728&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Home & Décor</span>
-                </div>
-                <div class="auction-title">
-                    <h3>Vintage "Golden Hour" Aviator Sunglasses</h3>
-                    <div>
-                        $<span>120</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1629412087846-690101649e68?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Home & Décor</span>
-                </div>
-                <div class="auction-title">
-                    <h3>Antique "Celestial" Globe on Mahogany Stand</h3>
-                    <div>
-                        $<span>99</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1486262743951-071f39e0cf4a?q=80&w=2148&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Véhicules</span>
-                </div>
-                <div class="auction-title">
-                    <h3>1970 Americana "Corsair" Convertible</h3>
-                    <div>
-                        $<span>900</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1569774308455-313ea1ced653?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Fine Art</span>
-                </div>
-                <div class="auction-title">
-                    <h3>A beautiful hand thrown clay vase</h3>
-                    <div>
-                        $<span>50</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1616536369008-268db5b2a5f8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Silver</span>
-                </div>
-                <div class="auction-title">
-                    <h3>A Scottsdale Mint stacker bar</h3>
-                    <div>
-                        $<span>50</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
-        </div>
-        <div class="auction-card">
-            <a href="#">
-                <div class="auction-cover">
-                    <img class="auction-image" src="https://images.unsplash.com/photo-1541753866388-0b3c701627d3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                    <span class="auction-time">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
-                    <span>Fine Art</span>
-                </div>
-                <div class="auction-title">
-                    <h3>1987 Stratos Phoenix "Silver Ghost" Coupe</h3>
-                    <div>
-                        $<span>50</span>
-                    </div>
-                </div>
-                <div class="auction-info">
-                    <span><span>0</span> bids</span>
-                </div>
-            </div>
-            <a href="#" class="auction-button">View Details</a>
+            <a th:href="@{/marketplace/{id}(id=${auction.id})}" class="auction-button">View Details</a>
         </div>
 
-        <!-- If no auctions -->
-        <!--
-        <div class="no-results" th:if="${auctions.isEmpty()}" style="grid-column: 1/-1;">
+        <!-- No results message -->
+        <div id="noResultsMessage" class="no-results" style="display: none; grid-column: 1/-1;">
             <div class="no-results-icon">🔍</div>
             <h3>No Auctions Found</h3>
             <p>Try adjusting your filters or search terms</p>
         </div>
-        -->
-    </div>
 
-    <!-- Pagination -->
-    <!--
-    <div class="pagination" th:if="${!auctions.isEmpty()}">
-        <button class="page-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-            </svg>
-        </button>
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn">4</button>
-        <button class="page-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-            </svg>
-        </button>
+        <!-- If no auctions from server -->
+        <div th:if="${auctions.isEmpty()}" class="no-results" style="grid-column: 1/-1;">
+            <div class="no-results-icon">🔍</div>
+            <h3>No Auctions Found</h3>
+            <p>There are currently no active auctions. Please check back later.</p>
+        </div>
     </div>
-    -->
 </div>
 
 <!-- Footer -->
@@ -313,28 +139,112 @@
 <script>
     document.getElementById("copy-text").innerHTML =
         "© " + new Date().getFullYear() + " - Distributed Online Auction System - All Rights Reserved";
-</script>
 
-<script>
+    // Store all auction cards for filtering
+    let allAuctionCards = [];
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        allAuctionCards = Array.from(document.querySelectorAll('.auction-card'));
+        updateResultCount(allAuctionCards.length);
+        updateTimeRemaining(); // Initial update
+    });
+
     function filterAuctions() {
         const searchTerm = document.getElementById('searchInput').value.toLowerCase();
         const category = document.getElementById('categoryFilter').value;
-        const price = document.getElementById('priceFilter').value;
-        const status = document.getElementById('statusFilter').value;
-        const sort = document.getElementById('sortFilter').value;
+        const priceRange = document.getElementById('priceFilter').value;
+        const sortBy = document.getElementById('sortFilter').value;
 
-        // In a real application, this would make an AJAX call to the server
-        // For now, we'll just show a console message
-        console.log('Filtering auctions:', { searchTerm, category, price, status, sort });
+        let filteredCards = [...allAuctionCards];
 
-        // You could add client-side filtering here or make an AJAX call
-        // to reload the auction grid with filtered results
+        // Apply search filter
+        if (searchTerm) {
+            filteredCards = filteredCards.filter(card => {
+                const title = card.dataset.title || '';
+                return title.includes(searchTerm);
+            });
+        }
+
+        // Apply category filter
+        if (category) {
+            filteredCards = filteredCards.filter(card => {
+                const cardCategory = card.dataset.category || '';
+                return cardCategory.toLowerCase() === category.toLowerCase();
+            });
+        }
+
+        // Apply price filter
+        if (priceRange) {
+            filteredCards = filteredCards.filter(card => {
+                const price = parseFloat(card.dataset.price) || 0;
+
+                switch(priceRange) {
+                    case '0-100':
+                        return price < 100;
+                    case '100-500':
+                        return price >= 100 && price <= 500;
+                    case '500-1000':
+                        return price >= 500 && price <= 1000;
+                    case '1000-5000':
+                        return price >= 1000 && price <= 5000;
+                    case '5000+':
+                        return price >= 5000;
+                    default:
+                        return true;
+                }
+            });
+        }
+
+        // Apply sorting
+        filteredCards.sort((a, b) => {
+            switch(sortBy) {
+                case 'price-low':
+                    return (parseFloat(a.dataset.price) || 0) - (parseFloat(b.dataset.price) || 0);
+                case 'price-high':
+                    return (parseFloat(b.dataset.price) || 0) - (parseFloat(a.dataset.price) || 0);
+                case 'newest':
+                    // Assuming newer auctions have higher IDs (simplified)
+                    return (parseInt(b.dataset.id) || 0) - (parseInt(a.dataset.id) || 0);
+                case 'ending':
+                default:
+                    // Sort by end time (closest first)
+                    const aTime = a.dataset.endTime ? new Date(a.dataset.endTime).getTime() : Number.MAX_SAFE_INTEGER;
+                    const bTime = b.dataset.endTime ? new Date(b.dataset.endTime).getTime() : Number.MAX_SAFE_INTEGER;
+                    return aTime - bTime;
+            }
+        });
+
+        // Update display
+        updateAuctionGrid(filteredCards);
     }
 
-    function placeBid(button) {
-        const card = button.closest('.auction-card');
-        const title = card.querySelector('.auction-title').textContent;
-        alert(`Bidding on: ${title}\n\nThis would open a bidding modal or redirect to the auction detail page.`);
+    function updateAuctionGrid(cards) {
+        const grid = document.getElementById('auctionGrid');
+        const noResultsMessage = document.getElementById('noResultsMessage');
+
+        // Hide all cards first
+        allAuctionCards.forEach(card => {
+            card.style.display = 'none';
+        });
+
+        // Show filtered cards
+        cards.forEach(card => {
+            card.style.display = 'block';
+        });
+
+        // Show/hide no results message
+        if (cards.length === 0) {
+            noResultsMessage.style.display = 'flex';
+        } else {
+            noResultsMessage.style.display = 'none';
+        }
+
+        updateResultCount(cards.length);
+    }
+
+    function updateResultCount(count) {
+        document.getElementById('resultCount').textContent = count;
     }
 
     // Real-time search as user types (debounced)
@@ -343,6 +253,59 @@
         clearTimeout(searchTimeout);
         searchTimeout = setTimeout(filterAuctions, 500);
     });
+
+    // Function to calculate time remaining
+    function getTimeRemaining(endTimeStr) {
+        if (!endTimeStr) return 'Live';
+
+        const end = new Date(endTimeStr);
+        const now = new Date();
+        const diffMs = end - now;
+
+        if (diffMs <= 0) return 'Ended';
+
+        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+        if (diffDays > 0) {
+            return `${diffDays}d ${diffHours}h`;
+        } else if (diffHours > 0) {
+            return `${diffHours}h`;
+        } else {
+            const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            return `${diffMinutes}m`;
+        }
+    }
+
+    // Update time remaining display
+    function updateTimeRemaining() {
+        document.querySelectorAll('.auction-card').forEach(card => {
+            const endTimeStr = card.dataset.endTime;
+            const timeElement = card.querySelector('.auction-time');
+
+            if (timeElement && endTimeStr) {
+                const timeRemaining = getTimeRemaining(endTimeStr);
+                timeElement.textContent = timeRemaining;
+
+                // Update class based on time remaining
+                const end = new Date(endTimeStr);
+                const now = new Date();
+                const diffHours = (end - now) / (1000 * 60 * 60);
+
+                timeElement.className = 'auction-time';
+                if (diffHours <= 24 && diffHours > 0) {
+                    timeElement.classList.add('ending-soon');
+                } else if (diffHours <= 0) {
+                    timeElement.classList.add('ended');
+                } else {
+                    timeElement.classList.add('active');
+                }
+            }
+        });
+    }
+
+    // Update time remaining every minute
+    setInterval(updateTimeRemaining, 60000);
 </script>
 </body>
 </html>
