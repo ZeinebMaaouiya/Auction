@@ -1,0 +1,47 @@
+<aside th:fragment="sidebar" class="w-64 bg-blackPearl flex-shrink-0 hidden md:flex flex-col shadow-2xl relative z-20">
+    <div class="h-20 flex items-center justify-center border-b border-white/10">
+        <h1 class="font-serif text-2xl font-bold text-white tracking-wider">
+            <span class="text-luxuryGold">LUXE</span>AUCTION
+        </h1>
+    </div>
+
+    <nav class="flex-1 py-6 space-y-2 overflow-y-auto">
+        <a href="/dashboard" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+            <i class="fa-solid fa-chart-line w-6 text-luxuryGold"></i>
+            <span class="font-medium">Dashboard</span>
+        </a>
+        <a href="/dashboard/auctions" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+            <i class="fa-solid fa-gavel w-6 text-luxuryGold"></i>
+            <span class="font-medium">Auctions</span>
+        </a>
+        <a href="/dashboard/users" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+            <i class="fa-solid fa-users w-6 text-luxuryGold"></i>
+            <span class="font-medium">Users</span>
+        </a>
+        <a href="/dashboard/wallets" class="flex items-center px-6 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent hover:border-luxuryGold transition-all duration-200">
+            <i class="fa-solid fa-wallet w-6 text-luxuryGold"></i>
+            <span class="font-medium">Wallets</span>
+        </a>
+    </nav>
+
+    <div class="p-4 border-t border-white/10 bg-blackPearl">
+        <div th:if="${session.user == null}" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-luxuryGold bg-white/10 flex items-center justify-center">
+                <i class="fa-solid fa-user text-luxuryGold"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-white">Guest</p>
+                <a th:href="@{/login}" class="text-xs text-luxuryGold hover:text-white transition-colors">Sign In</a>
+            </div>
+        </div>
+        <div th:if="${session.user != null}" class="flex items-center gap-3">
+            <img th:src="'https://ui-avatars.com/api/?name=' + ${session.user.name != null ? session.user.name : 'User'} + '&background=C5A253&color=0D0D0D'"
+                 th:alt="${session.user.name != null ? session.user.name : 'User'}"
+                 class="w-10 h-10 rounded-full border border-luxuryGold">
+            <div>
+                <p class="text-sm font-semibold text-white" th:text="${session.user.name != null ? session.user.name : 'User'}">User Name</p>
+                <p class="text-xs text-luxuryGold" th:text="${session.user.role != null ? session.user.role : 'User'}">User</p>
+            </div>
+        </div>
+    </div>
+</aside>

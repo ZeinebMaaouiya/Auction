@@ -35,12 +35,12 @@ public class UserController {
             model.addAttribute("users", null);
             model.addAttribute("error", "Failed to load users: " + e.getMessage());
         }
-        return "dashboard/users";
+        return "dashboard/users/list";
     }
 
     @GetMapping("/dashboard/users/add")
     public String addForm() {
-        return "dashboard/add_user";
+        return "dashboard/users/add";
     }
 
     @PostMapping("/dashboard/users")
@@ -80,7 +80,7 @@ public class UserController {
                 return "redirect:/dashboard/users";
             }
             model.addAttribute("user", user);
-            return "dashboard/user_profile";
+            return "dashboard/users/view";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to load user: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to load user: " + e.getMessage());
@@ -97,7 +97,7 @@ public class UserController {
                 return "redirect:/dashboard/users";
             }
             model.addAttribute("user", user);
-            return "dashboard/edit_user";
+            return "dashboard/users/edit";
         } catch (RemoteException e) {
             LOGGER.severe("Failed to load user: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to load user: " + e.getMessage());
