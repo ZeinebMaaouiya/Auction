@@ -201,18 +201,14 @@
     padding: 3px 8px;
 }
 
+
 .auction-time {
     position: absolute;
     top: 8px;
-    right: 8px;
+    left: 8px;
     font-size: 12px;
     font-weight: 400;
-    color: white;
-    background: #f56565;
-    padding: 3px 10px;
-    border-radius: 50px;
 }
-
 .auction-title {
     display: flex;
     justify-content: space-between;

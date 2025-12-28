@@ -8,6 +8,20 @@
   <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
   <link rel="stylesheet" th:href="@{/styles/auction-details.css}" />
   <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blackPearl: '#0D0D0D', luxuryGold: '#C5A253', ivory: '#FAF7F2',
+                        deepGreen: '#1E5631', burgundy: '#7A1E1E', darkSlate: '#2B2F38', softGray: '#F2F2F2',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
 </head>
 <body>
 <!-- Navigation -->
@@ -56,7 +70,11 @@
 
     <!-- Right Column - Bidding & Details -->
     <div class="auction-info-section">
-      <!-- Current Bid Section -->
+        <!-- Alerts -->
+        <div th:if="${success}" class="mb-4 p-4 bg-deepGreen/10 border border-deepGreen/20 text-deepGreen rounded-sm" th:text="${success}"></div>
+        <div th:if="${error}" class="mb-4 p-4 bg-burgundy/10 border border-burgundy/20 text-burgundy rounded-sm" th:text="${error}"></div>
+
+        <!-- Current Bid Section -->
       <div class="bid-section">
         <div class="current-bid">
           <span class="bid-label">Current Bid</span>
@@ -174,6 +192,7 @@
     title: /*[[${auction.title}]]*/ 'Auction Title',
     currentPrice: /*[[${auction.currentPrice}]]*/ 0,
     startingPrice: /*[[${auction.startingPrice}]]*/ 0,
+    startTime: /*[[${auction.startTime != null ? #temporals.format(auction.startTime, 'yyyy-MM-dd HH:mm:ss') : ''}]]*/ '',
     endTime: /*[[${auction.endTime != null ? #temporals.format(auction.endTime, 'yyyy-MM-dd HH:mm:ss') : ''}]]*/ '',
     winnerId: /*[[${auction.winnerId}]]*/ null
   };
@@ -191,70 +210,32 @@
     const bidInput = document.getElementById('bidAmount');
     let bidAmount = Number(bidInput.value);
 
-    // Get current values
-    const currentBidElement = document.getElementById('currentBid');
-    const bidsCountElement = document.getElementById('bidsCount');
-    const minBidNote = document.getElementById('minBidNote');
-    const minBidValue = document.getElementById('minBidValue');
-
-    let currentBid = auction.currentPrice;
-
-    // Validation
     if (!bidAmount || isNaN(bidAmount)) {
       alert('Please enter a valid bid amount');
-      return;
-    }
-
-    if (bidAmount <= currentBid) {
-      alert(`Your bid must be higher than the current bid ($${currentBid.toLocaleString()})`);
       return;
     }
 
     const confirmed = confirm(`Place bid of $${bidAmount.toLocaleString()} on "${auction.title}"?`);
     if (!confirmed) return;
 
-    // In a real application, this would send an AJAX request to the server
-    console.log('Placing bid:', {
-      auctionId: auction.id,
-      amount: bidAmount,
-      timestamp: new Date().toISOString()
-    });
+    // Create a form and submit it (simplest way to trigger the controller)
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `/marketplace/${auction.id}/bid`;
 
-    // ----------------------------
-    // Update UI dynamically
-    // ----------------------------
-    auction.currentPrice = bidAmount;
-    bidsCount++;
+    const amountInput = document.createElement('input');
+    amountInput.type = 'hidden';
+    amountInput.name = 'bidAmount';
+    amountInput.value = bidAmount;
 
-    // Update DOM
-    currentBidElement.innerHTML = `$${auction.currentPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-    bidsCountElement.textContent = `${bidsCount} bids`;
-
-    // Update minimum bid (next bid must be +1)
-    const nextMinBid = auction.currentPrice + 1;
-    minBidValue.textContent = nextMinBid.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    minBidNote.textContent = `Minimum bid: $${nextMinBid.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-
-    // Auto-set input box for next minimum bid
-    bidInput.min = nextMinBid;
-    bidInput.value = nextMinBid;
-
-    alert(`Bid placed successfully!`);
-
-    // Update auction status if needed
-    updateAuctionStatus();
+    form.appendChild(amountInput);
+    document.body.appendChild(form);
+    form.submit();
   }
 
   function addToWatchlist() {
     console.log('Adding auction to watchlist:', auction.id);
     alert(`"${auction.title}" has been added to your watchlist!`);
-
-    // In a real application, send AJAX request to server
-    // fetch('/api/watchlist/add', {
-    //     method: 'POST',
-    //     headers: {'Content-Type': 'application/json'},
-    //     body: JSON.stringify({auctionId: auction.id})
-    // });
   }
 
   function shareAuction() {
@@ -279,18 +260,34 @@
 
   // Countdown timer
   function updateCountdown() {
-    if (!auction.endTime) {
-      document.getElementById('timeRemainingBadge').textContent = 'No end time';
-      document.getElementById('timeRemainingValue').textContent = 'No end time';
+    if (!auction.endTime || !auction.startTime) {
+      document.getElementById('timeRemainingBadge').textContent = 'Date not set';
+      document.getElementById('timeRemainingValue').textContent = 'Date not set';
       return;
     }
 
+    const startTime = new Date(auction.startTime).getTime();
     const endTime = new Date(auction.endTime).getTime();
     const now = new Date().getTime();
-    const distance = endTime - now;
 
     const timeBadge = document.getElementById('timeRemainingBadge');
     const timeValue = document.getElementById('timeRemainingValue');
+
+    if (now < startTime) {
+      const distance = startTime - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      let text = `Starts in: ${days > 0 ? days + 'd ' : ''}${hours}h ${minutes}m`;
+      timeBadge.textContent = text;
+      timeBadge.className = 'time-remaining-badge upcoming';
+      timeValue.textContent = text;
+      timeValue.style.color = '#3182ce'; // Blue for upcoming
+      return;
+    }
+
+    const distance = endTime - now;
 
     if (distance < 0) {
       timeBadge.textContent = 'Auction Ended';
@@ -334,23 +331,32 @@
 
   function updateAuctionStatus() {
     const statusBadge = document.getElementById('statusBadge');
+    const bidBtn = document.querySelector('.bid-btn');
+    const bidInput = document.getElementById('bidAmount');
 
-    if (!auction.endTime) {
+    if (!auction.endTime || !auction.startTime) {
       statusBadge.textContent = 'Active';
       statusBadge.className = 'stat-value status-badge active';
       return;
     }
 
+    const startTime = new Date(auction.startTime).getTime();
     const endTime = new Date(auction.endTime).getTime();
     const now = new Date().getTime();
 
-    if (endTime < now) {
+    if (now < startTime) {
+      statusBadge.textContent = 'Upcoming';
+      statusBadge.className = 'stat-value status-badge upcoming';
+      if (bidBtn) bidBtn.disabled = true;
+      if (bidInput) bidInput.disabled = true;
+      if (bidBtn) bidBtn.title = "Auction hasn't started yet";
+    } else if (endTime < now) {
       statusBadge.textContent = auction.winnerId ? 'Sold' : 'Ended';
       statusBadge.className = 'stat-value status-badge ended';
 
       // Disable bidding if auction ended
-      document.querySelector('.bid-btn').disabled = true;
-      document.getElementById('bidAmount').disabled = true;
+      if (bidBtn) bidBtn.disabled = true;
+      if (bidInput) bidInput.disabled = true;
     } else if ((endTime - now) < (24 * 60 * 60 * 1000)) {
       // Less than 24 hours remaining
       statusBadge.textContent = 'Ending Soon';

@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            theme: { extend: { colors: { blackPearl: '#0D0D0D', luxuryGold: '#C5A253', ivory: '#FAF7F2', darkSlate: '#2B2F38' }, fontFamily: { sans: ['Inter','sans-serif'], serif: ['Playfair Display','serif'] } } }
+            theme: { extend: { colors: { blackPearl: '#0D0D0D', luxuryGold: '#C5A253', ivory: '#FAF7F2', darkSlate: '#2B2F38', deepGreen: '#1E5631', burgundy: '#7A1E1E' }, fontFamily: { sans: ['Inter','sans-serif'], serif: ['Playfair Display','serif'] } } }
         }
     </script>
     <link th:href="@{/styles/dashboard/dashboard.css}" rel="stylesheet" />
@@ -17,60 +17,16 @@
 <div class="flex h-screen overflow-hidden">
     <div th:replace="~{dashboard/fragments/sidebar :: sidebar}"></div>
     <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
-        <header class="h-20 bg-blackPearl flex items-center justify-between px-8 shadow-md z-10">
-            <button class="md:hidden text-white text-xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            <div class="hidden md:flex items-center relative w-96">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 text-gray-400 z-10"></i>
-                <input type="text" placeholder="Search auctions, users, or IDs..."
-                       class="w-full bg-white/10 text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-sm border border-transparent focus:border-luxuryGold focus:outline-none transition-all focus:bg-white/20">
-            </div>
-
-            <div class="flex items-center gap-6">
-                <button class="relative text-white hover:text-luxuryGold transition-colors">
-                    <i class="fa-regular fa-bell text-xl"></i>
-                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-burgundy rounded-full border border-blackPearl"></span>
-                </button>
-
-                <!-- Sign In / User Name Button -->
-                <div th:if="${session.user == null}" class="flex items-center">
-                    <a th:href="@{/login}" class="bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20 flex items-center gap-2">
-                        <i class="fa-solid fa-sign-in-alt"></i> Sign In
-                    </a>
-                </div>
-                <div th:if="${session.user != null}" class="flex items-center gap-3 relative group">
-                    <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-sm transition-all cursor-pointer">
-                        <i class="fa-solid fa-user-circle text-luxuryGold"></i>
-                        <span class="text-white font-medium" th:text="${session.user.name != null ? session.user.name : 'User'}">User Name</span>
-                    </div>
-                    <div class="absolute top-full right-0 mt-2 w-48 bg-blackPearl border border-luxuryGold/20 rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                        <div class="p-2">
-                            <div class="px-3 py-2 text-white text-sm border-b border-white/10">
-                                <p class="font-semibold" th:text="${session.user.name != null ? session.user.name : 'User'}">User Name</p>
-                                <p class="text-xs text-gray-400" th:text="${session.user.email}">user@email.com</p>
-                            </div>
-                            <a th:href="@{/profile}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
-                                <i class="fa-solid fa-user mr-2"></i> Profile
-                            </a>
-                            <a th:href="@{/logout}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
-                                <i class="fa-solid fa-sign-out-alt mr-2"></i> Logout
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="hidden md:block bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20">
-                    <i class="fa-solid fa-plus mr-2"></i> Create Auction
-                </button>
-            </div>
-        </header>
+        <div th:replace="~{dashboard/fragments/header :: header}"></div>
         <main class="flex-1 overflow-x-hidden overflow-y-auto bg-ivory p-8">
             <div class="mb-6">
                 <h2 class="font-serif text-3xl font-bold text-blackPearl">Create New Auction</h2>
                 <p class="text-darkSlate mt-1">List a new luxury item for bidding.</p>
             </div>
+
+            <!-- Alerts -->
+            <div th:if="${success}" class="max-w-4xl mb-4 p-4 bg-deepGreen/10 border border-deepGreen/20 text-deepGreen rounded-sm" th:text="${success}"></div>
+            <div th:if="${error}" class="max-w-4xl mb-4 p-4 bg-burgundy/10 border border-burgundy/20 text-burgundy rounded-sm" th:text="${error}"></div>
 
             <div class="bg-white p-8 rounded-sm shadow-sm border border-gray-100 max-w-4xl">
                 <form th:action="@{/dashboard/auctions/create}" method="post" class="space-y-6">
@@ -80,15 +36,36 @@
                             <input name="title" th:value="${auction?.title}" required class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none" />
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-gray-700">Description</label>
-                            <textarea name="description" rows="4" class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none" th:text="${auction?.description}"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Category *</label>
-                            <input name="category" th:value="${auction?.category}" required class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Starting Price ($) *</label>
+                            <label class="block text-sm font-medium text-gray-700">
+                                    Description
+                                </label>
+                                <textarea name="description"
+                                          rows="4"
+                                          class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none"
+                                          th:text="${auction.description}">
+                                </textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">
+                                    Category *
+                                </label>
+                                <select name="category" required class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none bg-white">
+                                    <option value="Collectible" th:selected="${auction.category == 'Collectible'}">Collectible</option>
+                                    <option value="Watches" th:selected="${auction.category == 'Watches'}">Watches</option>
+                                    <option value="Electronics" th:selected="${auction.category == 'Electronics'}">Electronics</option>
+                                    <option value="Art" th:selected="${auction.category == 'Art'}">Art</option>
+                                    <option value="Books" th:selected="${auction.category == 'Books'}">Books</option>
+                                    <option value="Jewelry" th:selected="${auction.category == 'Jewelry'}">Jewelry</option>
+                                    <option value="Automobiles" th:selected="${auction.category == 'Automobiles'}">Automobiles</option>
+                                    <option value="Real Estate" th:selected="${auction.category == 'Real Estate'}">Real Estate</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">
+                                    Starting Price ($) *
+                                </label>
                             <input name="startingPrice" type="number" step="0.01" th:value="${auction?.startingPrice}" required class="mt-1 block w-full border border-gray-200 rounded-sm px-3 py-2 focus:border-luxuryGold focus:outline-none" />
                         </div>
                         <div class="md:col-span-2">

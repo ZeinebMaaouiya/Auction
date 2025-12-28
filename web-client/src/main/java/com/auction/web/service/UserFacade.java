@@ -135,6 +135,26 @@ public class UserFacade {
         }
     }
 
+    public Wallet holdBalanceForBid(Long userId, Float amount, Long auctionId) throws RemoteException {
+        try {
+            LOGGER.info("Holding balance for a bid: " + userId);
+            return userService.holdBalanceForBid(userId, amount, auctionId);
+        } catch (RemoteException e) {
+            LOGGER.severe("Error holding balance for a bid: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public Wallet releaseHeldBalance(Long userId, Float amount, Long auctionId) throws RemoteException {
+        try {
+            LOGGER.info("Releasing held balance for user: " + userId);
+            return userService.releaseHeldBalance(userId, amount, auctionId);
+        } catch (RemoteException e) {
+            LOGGER.severe("Error releasing held balance: " + e.getMessage());
+            throw e;
+        }
+    }
+
     public Float getAvailableBalance(Long userId) throws RemoteException {
         try {
             return userService.getAvailableBalance(userId);

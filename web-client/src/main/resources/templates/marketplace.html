@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
     <link rel="stylesheet" th:href="@{/styles/marketplace.css}" />
     <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
 <!-- Navigation -->
@@ -85,20 +86,34 @@
              th:data-title="${auction.title.toLowerCase()}"
              th:data-category="${auction.category}"
              th:data-price="${auction.currentPrice}"
+             th:data-start-time="${auction.startTime != null ? #temporals.format(auction.startTime, 'yyyy-MM-dd HH:mm:ss') : ''}"
              th:data-end-time="${auction.endTime != null ? #temporals.format(auction.endTime, 'yyyy-MM-dd HH:mm:ss') : ''}">
-            <a th:href="@{/marketplace/{id}(id=${auction.id})}">
-                <div class="auction-cover">
-                    <img class="auction-image"
-                         th:src="${auction.cover != null ? auction.cover : 'https://via.placeholder.com/300x200'}"
-                         th:alt="${auction.title} + ' image'">
-                    <span class="auction-time" th:if="${auction.endTime != null}">
-                        <span th:text="${#temporals.format(auction.endTime, 'MM/dd HH:mm')}"></span>
-                    </span>
-                    <span class="auction-time" th:unless="${auction.endTime != null}">Live</span>
-                </div>
-            </a>
-            <div class="auction-content">
-                <div class="auction-category">
+                <a th:href="@{/marketplace/{id}(id=${auction.id})}">
+                    <div class="auction-cover">
+                        <img class="auction-image"
+                             th:src="${auction.cover != null ? auction.cover : 'https://via.placeholder.com/300x200'}"
+                             th:alt="${auction.title} + ' image'">
+                        
+                        <!-- Status Badge -->
+                        <span class="auction-time">
+                            <th:block th:with="now=${T(java.time.LocalDateTime).now()}">
+                                <!-- Upcoming: Gray -->
+                                <span th:if="${auction.startTime != null && auction.startTime.isAfter(now)}" 
+                                      style="background-color: oklch(70.5% 0.015 286.067); color: white; padding: 2px 8px; border-radius: 50px;">Upcoming</span>
+                                
+                                <!-- Live: Green -->
+                                <span th:if="${auction.startTime != null && auction.endTime != null && auction.startTime.isBefore(now) && auction.endTime.isAfter(now)}" 
+                                      style="background-color: oklch(69.6% 0.17 162.48); color: white; padding: 2px 8px; border-radius: 50px;">Live</span>
+                                
+                                <!-- Ended: Red -->
+                                <span th:if="${auction.endTime != null && auction.endTime.isBefore(now)}" 
+                                      style="background-color: oklch(70.4% 0.191 22.216); color: white; padding: 2px 8px; border-radius: 50px;">Ended</span>
+                            </th:block>
+                        </span>
+                    </div>
+                </a>
+                <div class="auction-content">
+                <div class="auction-category mt-1">
                     <span th:text="${auction.category != null ? auction.category : 'Uncategorized'}">Category</span>
                 </div>
                 <div class="auction-title">
@@ -254,55 +269,62 @@
         searchTimeout = setTimeout(filterAuctions, 500);
     });
 
-    // Function to calculate time remaining
-    function getTimeRemaining(endTimeStr) {
-        if (!endTimeStr) return 'Live';
+        // Function to calculate time remaining or status
+        function getTimeRemaining(startTimeStr, endTimeStr) {
+            const now = new Date();
+            const start = startTimeStr ? new Date(startTimeStr) : null;
+            const end = endTimeStr ? new Date(endTimeStr) : null;
 
-        const end = new Date(endTimeStr);
-        const now = new Date();
-        const diffMs = end - now;
-
-        if (diffMs <= 0) return 'Ended';
-
-        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-
-        if (diffDays > 0) {
-            return `${diffDays}d ${diffHours}h`;
-        } else if (diffHours > 0) {
-            return `${diffHours}h`;
-        } else {
-            const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-            return `${diffMinutes}m`;
-        }
-    }
-
-    // Update time remaining display
-    function updateTimeRemaining() {
-        document.querySelectorAll('.auction-card').forEach(card => {
-            const endTimeStr = card.dataset.endTime;
-            const timeElement = card.querySelector('.auction-time');
-
-            if (timeElement && endTimeStr) {
-                const timeRemaining = getTimeRemaining(endTimeStr);
-                timeElement.textContent = timeRemaining;
-
-                // Update class based on time remaining
-                const end = new Date(endTimeStr);
-                const now = new Date();
-                const diffHours = (end - now) / (1000 * 60 * 60);
-
-                timeElement.className = 'auction-time';
-                if (diffHours <= 24 && diffHours > 0) {
-                    timeElement.classList.add('ending-soon');
-                } else if (diffHours <= 0) {
-                    timeElement.classList.add('ended');
-                } else {
-                    timeElement.classList.add('active');
-                }
+            if (start && start > now) {
+                return 'Upcoming';
             }
-        });
-    }
+
+            if (!end) return 'Live';
+            if (end <= now) return 'Ended';
+
+            const diffMs = end - now;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            if (diffDays > 0) {
+                return `${diffDays}d ${diffHours}h`;
+            } else if (diffHours > 0) {
+                return `${diffHours}h`;
+            } else {
+                const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+                return `${diffMinutes}m`;
+            }
+        }
+
+        // Update time remaining display
+        function updateTimeRemaining() {
+            document.querySelectorAll('.auction-card').forEach(card => {
+                const startTimeStr = card.dataset.startTime;
+                const endTimeStr = card.dataset.endTime;
+                const timeElement = card.querySelector('.auction-time span');
+
+                if (timeElement) {
+                    const statusText = getTimeRemaining(startTimeStr, endTimeStr);
+                    timeElement.textContent = statusText;
+
+                    // Update class based on status
+                    const now = new Date();
+                    const start = startTimeStr ? new Date(startTimeStr) : null;
+                    const end = endTimeStr ? new Date(endTimeStr) : null;
+
+                    timeElement.parentElement.className = 'auction-time';
+                    if (start && start > now) {
+                        timeElement.parentElement.classList.add('upcoming');
+                    } else if (end && end <= now) {
+                        timeElement.parentElement.classList.add('ended');
+                    } else if (end && (end - now) / (1000 * 60 * 60) <= 24) {
+                        timeElement.parentElement.classList.add('ending-soon');
+                    } else {
+                        timeElement.parentElement.classList.add('active');
+                    }
+                }
+            });
+        }
 
     // Update time remaining every minute
     setInterval(updateTimeRemaining, 60000);
