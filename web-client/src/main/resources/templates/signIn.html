@@ -9,17 +9,32 @@
     <link rel="stylesheet" th:href="@{/styles/global.css}" />
     <link rel="stylesheet" th:href="@{/styles/navbar.css}" />
     <link rel="stylesheet" th:href="@{/styles/footer.css}" />
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-        <link rel="stylesheet" 
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
-        
-        <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.1.1/css/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.1.1/css/all.css">
+    <style>
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.3s ease-out;
+        }
+    </style>
 </head>
 <body class="auth-page">
     <!-- Navigation -->
     <div th:replace="~{fragments/navbar :: navbar}"></div>
- 
+
     <main>
         <div class="welcome-section">
             <h2>Welcome Back</h2>
@@ -27,13 +42,32 @@
         </div>
         <div class="form-section">
             <form action="/login" method="post" th:action="@{/login}">
-                <div th:if="${error}" class="error-message" style="color: red; margin-bottom: 10px;" th:text="${error}"></div>
-                <div th:if="${param.error}" class="error-message" style="color: red; margin-bottom: 10px;">
-                    <span th:if="${param.error[0] == 'oauth_401_invalid_credentials'}">OAuth Error: Invalid credentials. Please check your Google OAuth configuration.</span>
-                    <span th:if="${param.error[0] == 'oauth_redirect_uri_mismatch'}">OAuth Error: Redirect URI mismatch. Please check your Google OAuth redirect URI configuration.</span>
-                    <span th:if="${param.error[0] == 'oauth_error'}">OAuth authentication failed. Please try again.</span>
+                <!-- Error Messages -->
+                <div th:if="${error}" class="animate-slide-down flex items-center gap-3 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
                 </div>
-                <div th:if="${success}" class="success-message" style="color: green; margin-bottom: 10px;" th:text="${success}"></div>
+
+                <div th:if="${param.error}" class="animate-slide-down space-y-2">
+                    <div th:if="${param.error[0] == 'oauth_401_invalid_credentials'}" class="flex items-center gap-3 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>OAuth Error: Invalid credentials. Please check your Google OAuth configuration.</span>
+                    </div>
+                    <div th:if="${param.error[0] == 'oauth_redirect_uri_mismatch'}" class="flex items-center gap-3 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>OAuth Error: Redirect URI mismatch. Please check your Google OAuth redirect URI configuration.</span>
+                    </div>
+                    <div th:if="${param.error[0] == 'oauth_error'}" class="flex items-center gap-3 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>OAuth authentication failed. Please try again.</span>
+                    </div>
+                </div>
+
+                <!-- Success Messages -->
+                <div th:if="${success}" class="animate-slide-down flex items-center gap-3 p-3 bg-green-100 border-l-4 border-green-500 text-green-700 text-sm rounded">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
                 <div>
                     <label>Email Address</label>
                     <div class="input-container">
@@ -64,7 +98,7 @@
                 </div>
                 <div class="button">
                     <a href="/oauth2/authorization/google" style="text-decoration: none;" th:if="${googleOAuthEnabled}">
-                        <button type="button"> 
+                        <button type="button">
                             <i class="fa-brands fa-google"></i>
                             Google
                         </button>

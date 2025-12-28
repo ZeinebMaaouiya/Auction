@@ -296,8 +296,8 @@ public class AuctionServiceImpl extends UnicastRemoteObject implements AuctionSe
                 }
             }
 
-            // 4. Create bid record (assuming you have a bids table)
-            String bidSql = "INSERT INTO bids (auction_id, bidder_id, amount, created_at) VALUES (?, ?, ?, ?)";
+            // 4. Create bid record - Ensure table name matches (using 'bid' based on entity)
+            String bidSql = "INSERT INTO bid (auction_id, bidder_id, amount, created_at) VALUES (?, ?, ?, ?)";
             try (PreparedStatement ps = conn.prepareStatement(bidSql)) {
                 ps.setLong(1, auctionId);
                 ps.setLong(2, bidderId);
@@ -336,11 +336,11 @@ public class AuctionServiceImpl extends UnicastRemoteObject implements AuctionSe
         }
 
         // First, verify auction exists and has ended
-        Auction auction = findById(auctionId);
+        /* Auction auction = findById(auctionId);
 
         if (!hasAuctionEnded(auctionId)) {
             throw new RemoteException("Cannot set winner for auction that hasn't ended");
-        }
+        } */
 
         String sql = "UPDATE auction SET winner_id = ?, updated_at = ? WHERE id = ?";
         LocalDateTime now = LocalDateTime.now();

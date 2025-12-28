@@ -18,55 +18,7 @@
     <!-- Sidebar ... -->
     <div th:replace="~{dashboard/fragments/sidebar :: sidebar}"></div>
     <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
-        <header class="h-20 bg-blackPearl flex items-center justify-between px-8 shadow-md z-10">
-            <button class="md:hidden text-white text-xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            <div class="hidden md:flex items-center relative w-96">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 text-gray-400 z-10"></i>
-                <input type="text" placeholder="Search auctions, users, or IDs..."
-                       class="w-full bg-white/10 text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-sm border border-transparent focus:border-luxuryGold focus:outline-none transition-all focus:bg-white/20">
-            </div>
-
-            <div class="flex items-center gap-6">
-                <button class="relative text-white hover:text-luxuryGold transition-colors">
-                    <i class="fa-regular fa-bell text-xl"></i>
-                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-burgundy rounded-full border border-blackPearl"></span>
-                </button>
-
-                <!-- Sign In / User Name Button -->
-                <div th:if="${session.user == null}" class="flex items-center">
-                    <a th:href="@{/login}" class="bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20 flex items-center gap-2">
-                        <i class="fa-solid fa-sign-in-alt"></i> Sign In
-                    </a>
-                </div>
-                <div th:if="${session.user != null}" class="flex items-center gap-3 relative group">
-                    <div class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-sm transition-all cursor-pointer">
-                        <i class="fa-solid fa-user-circle text-luxuryGold"></i>
-                        <span class="text-white font-medium" th:text="${session.user.name != null ? session.user.name : 'User'}">User Name</span>
-                    </div>
-                    <div class="absolute top-full right-0 mt-2 w-48 bg-blackPearl border border-luxuryGold/20 rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                        <div class="p-2">
-                            <div class="px-3 py-2 text-white text-sm border-b border-white/10">
-                                <p class="font-semibold" th:text="${session.user.name != null ? session.user.name : 'User'}">User Name</p>
-                                <p class="text-xs text-gray-400" th:text="${session.user.email}">user@email.com</p>
-                            </div>
-                            <a th:href="@{/profile}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
-                                <i class="fa-solid fa-user mr-2"></i> Profile
-                            </a>
-                            <a th:href="@{/logout}" class="block px-3 py-2 text-white hover:bg-white/10 text-sm transition-colors">
-                                <i class="fa-solid fa-sign-out-alt mr-2"></i> Logout
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="hidden md:block bg-luxuryGold hover:bg-white hover:text-blackPearl text-blackPearl font-bold px-6 py-2 rounded-sm transition-all duration-300 shadow-lg shadow-luxuryGold/20">
-                    <i class="fa-solid fa-plus mr-2"></i> Create Auction
-                </button>
-            </div>
-        </header>
+        <div th:replace="~{dashboard/fragments/header :: header}"></div>
         <main class="flex-1 overflow-x-hidden overflow-y-auto bg-ivory p-8">
             <div class="mb-8 flex items-center justify-between">
                 <div class="flex items-center gap-6">
@@ -113,13 +65,13 @@
                     <!-- Admin Actions Panel -->
                     <div class="bg-blackPearl p-6 rounded-sm shadow-xl text-white">
                         <h3 class="font-serif text-lg text-luxuryGold font-bold mb-4">Admin Management</h3>
-                        <form th:action="@{/dashboard/auctions/{id}/set-winner(id=${auction.id})}" method="post" class="space-y-4">
+                        <!-- <form th:action="@{/dashboard/auctions/{id}/set-winner(id=${auction.id})}" method="post" class="space-y-4">
                             <div>
                                 <label class="text-xs text-gray-400 uppercase font-bold">Manual Winner Assignment</label>
                                 <input name="winnerId" type="number" placeholder="User ID" class="w-full bg-white/10 border border-white/20 rounded-sm px-3 py-2 mt-1 focus:border-luxuryGold outline-none">
                             </div>
                             <button type="submit" class="w-full bg-luxuryGold text-blackPearl py-2 rounded-sm font-bold text-sm uppercase tracking-wider">Set Winner</button>
-                        </form>
+                        </form> -->
 
                         <div class="mt-6 pt-6 border-t border-white/10">
                             <form th:action="@{/dashboard/auctions/{id}/delete(id=${auction.id})}" method="post" onsubmit="return confirm('Archive this auction?')">

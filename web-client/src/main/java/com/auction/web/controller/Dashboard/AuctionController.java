@@ -241,10 +241,9 @@ public class AuctionController {
     }
 
     // === EDIT AUCTION POST ===
-    @PostMapping("/{id}/edit")
-    public String editAuction(@PathVariable Long id,
+    @PostMapping("/update")
+    public String editAuction(@RequestParam Long id,
                               @ModelAttribute Auction auction,
-                              @RequestParam String startTimeStr,
                               @RequestParam String endTimeStr,
                               HttpSession session,
                               RedirectAttributes redirectAttributes) {
@@ -255,11 +254,17 @@ public class AuctionController {
         }
 
         try {
+            // Fetch the existing auction to preserve fields like startTime
+            Auction existingAuction = auctionFacade.getAuctionById(id);
+            if (existingAuction == null) {
+                redirectAttributes.addFlashAttribute("error", "Auction not found.");
+                return "redirect:/dashboard/auctions";
+            }
+
             // Parse date strings
-            LocalDateTime startTime = LocalDateTime.parse(startTimeStr);
             LocalDateTime endTime = LocalDateTime.parse(endTimeStr);
 
-            auction.setStartTime(startTime);
+            auction.setStartTime(existingAuction.getStartTime());
             auction.setEndTime(endTime);
 
             // Validate auction
@@ -302,50 +307,6 @@ public class AuctionController {
         } catch (RemoteException e) {
             LOGGER.severe("Failed to delete auction: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to delete auction: " + e.getMessage());
-            return "redirect:/dashboard/auctions/" + id;
-        }
-    }
-
-    // === PLACE BID ===
-    @PostMapping("/{id}/bid")
-    public String placeBid(@PathVariable Long id,
-                           @RequestParam Double bidAmount,
-                           HttpSession session,
-                           RedirectAttributes redirectAttributes) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            redirectAttributes.addFlashAttribute("error", "Please login to place a bid.");
-            return "redirect:/login";
-        }
-
-        try {
-            // Check if auction is active
-            if (!auctionFacade.isAuctionActive(id)) {
-                redirectAttributes.addFlashAttribute("error", "Cannot bid on inactive or ended auction.");
-                return "redirect:/dashboard/auctions/" + id;
-            }
-
-            // Get current auction for validation
-            Auction auction = auctionFacade.getAuctionById(id);
-            if (bidAmount <= auction.getCurrentPrice()) {
-                redirectAttributes.addFlashAttribute("error",
-                        "Bid must be higher than current price: $" + auction.getCurrentPrice());
-                return "redirect:/dashboard/auctions/" + id;
-            }
-
-            // Place bid
-            boolean success = auctionFacade.placeBid(id, bidAmount, user.getId());
-            if (success) {
-                redirectAttributes.addFlashAttribute("success",
-                        "Bid of $" + bidAmount + " placed successfully!");
-            } else {
-                redirectAttributes.addFlashAttribute("error", "Failed to place bid.");
-            }
-
-            return "redirect:/dashboard/auctions/" + id;
-        } catch (RemoteException e) {
-            LOGGER.severe("Failed to place bid: " + e.getMessage());
-            redirectAttributes.addFlashAttribute("error", "Failed to place bid: " + e.getMessage());
             return "redirect:/dashboard/auctions/" + id;
         }
     }

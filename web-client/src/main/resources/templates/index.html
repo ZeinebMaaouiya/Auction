@@ -38,79 +38,40 @@
         </div>
 
         <div class="auction-grid">
-            <div class="auction-card">
-                    <a href="#">
-                        <div class="auction-cover">
-                            <img class="auction-image" src="https://images.unsplash.com/photo-1459603677915-a62079ffd002?q=80&w=2134&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                            <span class="auction-time">Live</span>
-                        </div>
-                    </a>
-                <div class="auction-content">
-                    <div class="auction-title">
-                        <h3>1987 Stratos Phoenix "Silver Ghost" Coupe</h3>
-                        <div>
-                            $<span>50</span>
-                        </div>
-                    </div>
-                    <div class="auction-info">
-                        <span><span>0</span> bids</span>
-                    </div>
-                </div>
-            </div>
-            <div class="auction-card">
-                <a href="#">
+            <div th:each="auction : ${latestAuctions}" class="auction-card">
+                <a th:href="@{/marketplace/{id}(id=${auction.id})}">
                     <div class="auction-cover">
-                        <img class="auction-image" src="https://images.unsplash.com/photo-1648808693168-5d7ec2a63800?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                        <span class="auction-time">Live</span>
+                        <img class="auction-image" th:src="${auction.cover != null ? auction.cover : 'https://via.placeholder.com/300x200'}" th:alt="${auction.title}">
+
+                        <!-- Dynamic status badge -->
+                        <span class="auction-time">
+                                <th:block th:with="now=${T(java.time.LocalDateTime).now()}">
+                                    <!-- Upcoming: Gray -->
+                                <span th:if="${auction.startTime != null && auction.startTime.isAfter(now)}"
+                                      style="background-color: oklch(70.5% 0.015 286.067); color: white; padding: 2px 8px; border-radius: 50px;">Upcoming</span>
+
+                                    <!-- Live: Green -->
+                                <span th:if="${auction.startTime != null && auction.endTime != null && auction.startTime.isBefore(now) && auction.endTime.isAfter(now)}"
+                                      style="background-color: oklch(69.6% 0.17 162.48); color: white; padding: 2px 8px; border-radius: 50px;">Live</span>
+
+                                    <!-- Ended: Red -->
+                                <span th:if="${auction.endTime != null && auction.endTime.isBefore(now)}"
+                                      style="background-color: oklch(70.4% 0.191 22.216); color: white; padding: 2px 8px; border-radius: 50px;">Ended</span>
+                                </th:block>
+                            </span>
                     </div>
                 </a>
                 <div class="auction-content">
-                    <div class="auction-title">
-                        <h3>"Oceana" Dive Watch</h3>
-                        <div>
-                            $<span>80</span>
+                        <div class="auction-title">
+                            <h3 th:text="${auction.title}">Product Title</h3>
+                            <div>
+                                $<span th:text="${auction.currentPrice != null ? #numbers.formatDecimal(auction.currentPrice, 1, 0, 'COMMA') : '0'}">0</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="auction-info">
-                        <span><span>0</span> bids</span>
-                    </div>
-                </div>
-            </div>
-            <div class="auction-card">
-                <a href="#">
-                    <div class="auction-cover">
-                        <img class="auction-image" src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=728&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                        <span class="auction-time">Live</span>
-                    </div>
-                </a>
-                <div class="auction-content">
-                    <div class="auction-title">
-                        <h3>Vintage "Golden Hour" Aviator Sunglasses</h3>
-                        <div>
-                            $<span>120</span>
+                        <div class="auction-info">
+                            <!-- Placeholder for bids count if you have that logic, otherwise showing starting price -->
+                            <span th:text="'Category: ' + ${auction.category}">Category</span>
                         </div>
-                    </div>
-                    <div class="auction-info">
-                        <span><span>0</span> bids</span>
-                    </div>
-                </div>
-            </div>
-            <div class="auction-card">
-                <a href="#">
-                    <div class="auction-cover">
-                        <img class="auction-image" src="https://images.unsplash.com/photo-1629412087846-690101649e68?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product Cover">
-                        <span class="auction-time">Live</span>
-                    </div>
-                </a>
-                <div class="auction-content">
-                    <div class="auction-title">
-                        <h3>Antique "Celestial" Globe on Mahogany Stand</h3>
-                        <div>
-                            $<span>99</span>
-                        </div>
-                    </div>
-                    <div class="auction-info">
-                        <span><span>0</span> bids</span>
                     </div>
                 </div>
             </div>
