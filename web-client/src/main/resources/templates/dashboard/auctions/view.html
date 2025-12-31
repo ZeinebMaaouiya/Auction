@@ -50,12 +50,16 @@
                             <p class="text-2xl font-serif font-bold text-gray-400 mt-1" th:text="'$' + ${#numbers.formatDecimal(auction.startingPrice, 1, 2)}">$0.00</p>
                         </div>
                         <div class="bg-white p-6 border-t-2 border-gray-200 shadow-sm">
-                            <p class="text-xs uppercase text-gray-500 font-bold">Winner ID</p>
-                            <p class="text-2xl font-serif font-bold text-blackPearl mt-1" th:text="${auction.winnerId ?: '--'}">--</p>
+                                <p class="text-xs uppercase text-gray-500 font-bold">Winner Information</p>
+                                <div th:if="${winner != null}" class="mt-1">
+                                    <p class="text-lg font-serif font-bold text-blackPearl" th:text="${winner.name}">Winner Name</p>
+                                    <p class="text-xs text-gray-500 font-medium" th:text="${winner.email}">winner@email.com</p>
+                                </div>
+                                <p th:if="${winner == null}" class="text-2xl font-serif font-bold text-blackPearl mt-1">--</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="bg-white p-8 rounded-sm shadow-sm border border-gray-100">
+                        <div class="bg-white p-8 rounded-sm shadow-sm border border-gray-100">
                         <h3 class="font-serif text-xl font-bold text-blackPearl mb-4">Description</h3>
                         <p class="text-darkSlate leading-relaxed" th:text="${auction.description}">Description goes here.</p>
                     </div>

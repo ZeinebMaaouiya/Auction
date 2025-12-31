@@ -3,6 +3,7 @@ package com.auction.web.controller.Dashboard;
 import com.auction.commons.models.Auction;
 import com.auction.commons.models.User;
 import com.auction.web.service.AuctionFacade;
+import com.auction.web.service.UserFacade;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -27,6 +28,8 @@ public class AuctionController {
 
     @Autowired
     private AuctionFacade auctionFacade;
+    @Autowired
+    private UserFacade userFacade;
 
     // === LIST ALL AUCTIONS ===
     @GetMapping
@@ -105,6 +108,16 @@ public class AuctionController {
             }
 
             model.addAttribute("auction", auction);
+
+            // Fetch winner details if exists
+            if (auction.getWinnerId() != null) {
+                try {
+                    User winner = userFacade.getUserById(Math.toIntExact((Long) auction.getWinnerId()));
+                    model.addAttribute("winner", winner);
+                } catch (Exception e) {
+                    LOGGER.warning("Could not fetch winner details: " + e.getMessage());
+                }
+            }
 
             // Check if auction is active
             boolean isActive = auctionFacade.isAuctionActive(id);
@@ -244,7 +257,7 @@ public class AuctionController {
     @PostMapping("/update")
     public String editAuction(@RequestParam Long id,
                               @ModelAttribute Auction auction,
-                              @RequestParam String endTimeStr,
+                              @RequestParam(required = false) String endTimeStr,
                               HttpSession session,
                               RedirectAttributes redirectAttributes) {
         User user = (User) session.getAttribute("user");
@@ -254,23 +267,13 @@ public class AuctionController {
         }
 
         try {
-            // Fetch the existing auction to preserve fields like startTime
-            Auction existingAuction = auctionFacade.getAuctionById(id);
-            if (existingAuction == null) {
-                redirectAttributes.addFlashAttribute("error", "Auction not found.");
-                return "redirect:/dashboard/auctions";
+            // Parse date strings only if provided
+            if (endTimeStr != null && !endTimeStr.isEmpty()) {
+                LocalDateTime endTime = LocalDateTime.parse(endTimeStr);
+                auction.setEndTime(endTime);
             }
 
-            // Parse date strings
-            LocalDateTime endTime = LocalDateTime.parse(endTimeStr);
-
-            auction.setStartTime(existingAuction.getStartTime());
-            auction.setEndTime(endTime);
-
-            // Validate auction
-            auctionFacade.validateAuction(auction);
-
-            // Update auction
+            // Update auction - The service implementation already handles null fields by keeping previous values
             Auction updatedAuction = auctionFacade.update(id, auction);
 
             redirectAttributes.addFlashAttribute("success",
