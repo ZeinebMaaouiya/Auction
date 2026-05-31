@@ -1,0 +1,30 @@
+/* Custom Scrollbar for a cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+    background: #C5A253;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0D0D0D;
+}
+
+.gold-gradient-text {
+    background: linear-gradient(45deg, #C5A253, #E5C575, #C5A253);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Table Row Hover Animation */
+.table-row-hover {
+    transition: all 0.2s ease-in-out;
+}
+.table-row-hover:hover {
+    transform: scale(1.005);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}

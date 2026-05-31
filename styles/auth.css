@@ -1,0 +1,233 @@
+.auth-page a{
+    text-decoration: none;
+    color: inherit;
+}
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #faf7f3;
+    color:black;
+}
+.auth-page main{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 100px 0;
+}
+
+.auth-page main .welcome-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-page main .welcome-section h2 {
+    font-family: Prata, sans-serif;
+    font-weight: 500;
+    font-size: 2.5rem;
+}
+
+.auth-page main .welcome-section p {
+    opacity: 70%;
+}
+
+
+.auth-page .form-section form{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background-color:#f2f2f2 ;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+}
+.auth-page form>div{
+   width: 100%;
+}
+.auth-page .form-section form .input-container input{
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.auth-page .form-section form .input-container {
+    position: relative;
+    width: 300px;
+    margin-right: 40px;
+}
+
+.auth-page .form-section form .input-container {
+    width: 100%;
+}
+
+.auth-page .form-section form .input-container input {
+    width: 100%;
+    padding-left: 35px;
+}
+
+.auth-page .form-section form .input-container i {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #505050;
+}
+.auth-page .button, .button-submit{
+    display: flex;
+    justify-content: center;
+    gap: 25%;
+}
+.auth-page .button-submit button{
+    background-color:#0d0d0d;
+    color: #f2f2f2;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+.auth-page .form-section form button{
+    width: 150px;
+    height: 40px;   
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.auth-page .button button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border-radius: 10px;
+    background-color:#faf7f3;
+    color: #0d0d0d;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+.auth-page .checkbox-container{
+    display: flex;
+    justify-content: space-between;
+
+}
+.auth-page .checkbox-container div{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.auth-page .checkbox-container label{
+    font-size: 15px;
+    
+}
+.auth-page .checkbox-container input{
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+.auth-page .checkbox-container a{
+    font-size: 15px;
+    color: #c5a253;
+
+}
+.auth-page .button a{
+    color: #c5a253;
+}
+.auth-page .button p{
+    color: #8e929a;
+}
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #999999;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+  }
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.divider:not(:empty)::before {
+  margin-right: 12px;
+}
+
+.divider:not(:empty)::after {
+  margin-left: 12px;
+}
+
+
+/*           sgin up                  */
+.name-container{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 20px;
+}
+
+.name-container .first-name{
+    display: flex;
+    flex-direction: column;
+}
+.input-container1{
+    position: relative;
+    width: 100%;
+}
+
+ .last-name .input-container1 input {
+   padding: 10px 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+
+}
+.first-name .input-container1 input {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    padding: 10px 30px;
+}
+.input-container1 i {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #505050;
+
+}
+.checkboxcontainer{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.checkboxcontainer a{
+    color: #c5a253;
+}
+.button-reset button{
+    background-color: #0d0d0d;
+    color: #faf7f3;
+    width: 100%!important;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+.back{
+    text-align: center;
+    color: #8e929a;
+    font-size: 18px;
+}
+button:hover{
+    opacity: 0.8;
+    transition: all 0.3s ease;
+
+}
+.form-section main  a:hover{
+    color: black;
+}
+
+.button button:hover{
+    background-color: #ccc;
+}

@@ -1,0 +1,97 @@
+.footer {
+    width: 100%;
+    background: rgba(0,0,0,0.05);
+    border-top: 1px solid rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 10px 20px;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1600px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+@media (min-width: 1024px) {
+    .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.footer-about {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo {
+    max-height: 30px;
+}
+
+.footer-text {
+    max-width: 400px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-column a {
+    font-size: 14px;
+    text-decoration: none;
+    color: black;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-column a svg {
+    width: 16px;
+    height: 16px;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-family: "Prata", sans-serif;
+    font-weight: 600;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.icon-link {
+    display: flex;
+    align-items: center;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 13px;
+}
